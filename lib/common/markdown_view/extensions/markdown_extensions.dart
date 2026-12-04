@@ -15,6 +15,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:pull_down_button/pull_down_button.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 part 'a_extension.dart';
 part 'code_extension.dart';
@@ -126,7 +127,7 @@ class MyWidgetFactory extends WidgetFactory {
                   ),
                   PullDownMenuItem(
                     onTap: () => copyToClipboard(tree.element.text),
-                    title: 'Copy',
+                    title: context.l10n.t('Copy'),
                     icon: MdiIcons.contentCopy,
                   ),
                 ],
@@ -362,7 +363,7 @@ class _CodeViewState extends State<CodeView> {
             });
           },
           selected: wrapText,
-          title: 'Wrap',
+          title: context.l10n.t('Wrap'),
           icon: MdiIcons.wrap,
         ),
         PullDownMenuActionsRow.medium(
@@ -371,7 +372,7 @@ class _CodeViewState extends State<CodeView> {
               onTap: () async {
                 await copyToClipboard(widget.data);
               },
-              title: 'Copy',
+              title: context.l10n.t('Copy'),
               icon: MdiIcons.contentCopy,
             ),
             PullDownMenuItem(
@@ -384,7 +385,7 @@ class _CodeViewState extends State<CodeView> {
                   ),
                 );
               },
-              title: 'Select',
+              title: context.l10n.t('Select'),
               icon: MdiIcons.cursorText,
             ),
           ],

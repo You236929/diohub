@@ -4,6 +4,7 @@ import 'package:diohub/common/misc/info_card.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class FontSettingCard extends StatefulWidget {
   const FontSettingCard({super.key});
@@ -23,13 +24,13 @@ class FontSettingCardState extends State<FontSettingCard> {
 
   @override
   Widget build(final BuildContext context) => InfoCard(
-        title: 'App Font',
+        title: context.l10n.t('App Font'),
         trailing: const Icon(Icons.edit_rounded),
         onTap: () async {
           await showDialog(
             context: context,
             builder: (final BuildContext context) => AppDialog(
-              title: 'App Font',
+              title: context.l10n.t('App Font'),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,

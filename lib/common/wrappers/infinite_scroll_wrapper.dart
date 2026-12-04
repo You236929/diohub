@@ -10,6 +10,7 @@ import 'package:flutter_scroll_to_top/flutter_scroll_to_top.dart';
 import 'package:flutter_scroll_to_top/modified_scroll_view.dart' as scrollview;
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Controller for [InfiniteScrollWrapper].
 class InfiniteScrollWrapperController {
@@ -590,7 +591,7 @@ class _FirstPageErrorIndicator extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => _FirstPageExceptionIndicator(
-        title: 'Something went wrong',
+        title: context.l10n.t('Something went wrong'),
         message: error is Error
             ? (error! as Error).stackTrace.toString()
             : error.toString(),

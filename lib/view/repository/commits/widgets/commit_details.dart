@@ -32,7 +32,7 @@ class CommitDetails extends StatelessWidget {
             height: 24,
           ),
           InfoCard(
-            title: 'Message',
+            title: context.l10n.t('Message'),
             child: Row(
               children: <Widget>[
                 Flexible(
@@ -44,7 +44,7 @@ class CommitDetails extends StatelessWidget {
             ),
           ),
           InfoCard(
-            title: 'Made by',
+            title: context.l10n.t('Made by'),
             child: Row(
               children: <Widget>[
                 Flexible(
@@ -58,7 +58,7 @@ class CommitDetails extends StatelessWidget {
             ),
           ),
           InfoCard(
-            title: 'Committed',
+            title: context.l10n.t('Committed'),
             child: Row(
               children: <Widget>[
                 Text(
@@ -71,7 +71,7 @@ class CommitDetails extends StatelessWidget {
             ),
           ),
           InfoCard(
-            title: 'Parents',
+            title: context.l10n.t('Parents'),
             child: (parents == null || parents.isEmpty)
                 ? Row(
                     children: <Widget>[
@@ -97,7 +97,7 @@ class CommitDetails extends StatelessWidget {
                   ),
           ),
           InfoCard(
-            title: 'Stats',
+            title: context.l10n.t('Stats'),
             child: Row(
               children: <Widget>[
                 Column(
@@ -124,7 +124,7 @@ class CommitDetails extends StatelessWidget {
             ),
           ),
           InfoCard(
-            title: 'Repo',
+            title: context.l10n.t('Repo'),
             child: RepoCardLoading(
               _repoURLFromCommitURL(commitUrl),
               _repoNameFromCommitURL(commitUrl),

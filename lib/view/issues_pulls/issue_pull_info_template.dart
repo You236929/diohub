@@ -36,6 +36,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class IssuePullInfoTemplate extends StatefulWidget {
   const IssuePullInfoTemplate({
@@ -236,7 +237,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
     final List<Widget> alwaysVisibleTiles = [
       // Repository
       DetailTile(
-        title: 'Repository',
+        title: context.l10n.t('Repository'),
         actionType: DetailTileActionType.navigation,
         onTap: () async {
           await context.router.push(
@@ -254,7 +255,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
       ),
       // Created date
       DetailTile(
-        title: 'Created',
+        title: context.l10n.t('Created'),
         actionType: DetailTileActionType.none,
         child: DetailTileText(
           getDate(widget.createdAt.toString(), shorten: false),
@@ -263,7 +264,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
       // Author
       if (widget.createdBy != null)
         DetailTile(
-          title: 'Author',
+          title: context.l10n.t('Author'),
           actionType: DetailTileActionType.navigation,
           onTap: () {
             navigateToProfile(
@@ -333,7 +334,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
                           (e) => NodeWithPaginationInfo<Gactor>.fromEdge(e!),
                         )
                         .toList(),
-                title: 'Assignees',
+                title: context.l10n.t('Assignees'),
               ).openSheet(context);
             }
           : assigneeList.totalCount == 1
@@ -361,7 +362,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
 
   Widget _buildParticipantsDetailTile(BuildContext context) {
     return DetailTile(
-      title: 'Participants',
+      title: context.l10n.t('Participants'),
       actionType: DetailTileActionType.bottomSheet,
       onTap: () async {
         await BottomSheetPagination<NodeWithPaginationInfo<Gactor>>(
@@ -370,7 +371,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
               context.issueProvider(listen: false).getParticipants(
                     after: data.lastItem?.cursor,
                   ),
-          title: 'Participants',
+          title: context.l10n.t('Participants'),
         ).openSheet(context);
       },
       child: DetailTileUserStack(
@@ -396,7 +397,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
         final node = nodes.first;
         tiles.add(
           DetailTile(
-            title: 'Linked issue',
+            title: context.l10n.t('Linked issue'),
             actionType: DetailTileActionType.navigation,
             onTap: () async {
               await context.router.push(
@@ -414,7 +415,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
       } else if (nodes.isNotEmpty) {
         tiles.add(
           DetailTile(
-            title: 'Linked issues',
+            title: context.l10n.t('Linked issues'),
             actionType: DetailTileActionType.bottomSheet,
             onTap: () async {
               await BottomSheetPagination<GissueInfo_trackedIssues_nodes>(
@@ -442,7 +443,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
                   ),
                 ),
                 paginationFuture: (data) async => nodes,
-                title: 'Linked issues',
+                title: context.l10n.t('Linked issues'),
               ).openSheet(context);
             },
             child: DetailTileLinkedIssuesStack(
@@ -464,7 +465,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
         final node = nodes.first;
         tiles.add(
           DetailTile(
-            title: 'Tracked in',
+            title: context.l10n.t('Tracked in'),
             actionType: DetailTileActionType.navigation,
             onTap: () async {
               await context.router.push(
@@ -482,7 +483,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
       } else if (nodes.isNotEmpty) {
         tiles.add(
           DetailTile(
-            title: 'Tracked in',
+            title: context.l10n.t('Tracked in'),
             actionType: DetailTileActionType.bottomSheet,
             onTap: () async {
               await BottomSheetPagination<GissueInfo_trackedInIssues_nodes>(
@@ -510,7 +511,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
                   ),
                 ),
                 paginationFuture: (data) async => nodes,
-                title: 'Tracked in',
+                title: context.l10n.t('Tracked in'),
               ).openSheet(context);
             },
             child: DetailTileLinkedIssuesStack(
@@ -541,7 +542,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
       final node = nodes.first;
       return [
         DetailTile(
-          title: 'Closes',
+          title: context.l10n.t('Closes'),
           actionType: DetailTileActionType.navigation,
           onTap: () async {
             await context.router.push(
@@ -559,7 +560,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
     } else {
       return [
         DetailTile(
-          title: 'Closes',
+          title: context.l10n.t('Closes'),
           actionType: DetailTileActionType.bottomSheet,
           onTap: () async {
             await BottomSheetPagination<
@@ -588,7 +589,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
                 ),
               ),
               paginationFuture: (data) async => nodes,
-              title: 'Closes',
+              title: context.l10n.t('Closes'),
             ).openSheet(context);
           },
           child: DetailTileLinkedIssuesStack(
@@ -658,7 +659,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
       ),
       MinorActionButton(
         icon: Octicons.pencil,
-        label: 'Edit',
+        label: context.l10n.t('Edit'),
         enabled: widget.viewerCanReact,
         onTap: () {},
       ),
@@ -668,7 +669,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
     final secondaryActions = <ActionButtonData>[
       MinorActionButton(
         icon: Octicons.lock,
-        label: 'Lock',
+        label: context.l10n.t('Lock'),
         enabled: widget.viewerCanReact,
         onTap: () {},
       ),

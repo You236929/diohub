@@ -10,6 +10,7 @@ import 'package:flutter_material_design_icons/flutter_material_design_icons.dart
 import 'package:pull_down_button/pull_down_button.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class URLActions {
   URLActions({

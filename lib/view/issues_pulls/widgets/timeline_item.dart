@@ -179,7 +179,7 @@ class TimelineItem extends StatelessWidget {
         leading: Octicons.pencil,
         date: item.createdAt,
         headerText: <TextSpan>[
-          const TextSpan(text: 'Renamed this.'),
+          TextSpan(text: context.l10n.t('Renamed this.')),
         ],
         content: Text.rich(
           TextSpan(

@@ -32,7 +32,7 @@ Widget buildDetailTilesSection(
   if (ownerLogin != null) {
     alwaysVisibleTiles.add(
       DetailTile(
-        title: 'Owner',
+        title: context.l10n.t('Owner'),
         actionType: DetailTileActionType.navigation,
         onTap: () {
           navigateToProfile(
@@ -52,7 +52,7 @@ Widget buildDetailTilesSection(
   if (repo.primaryLanguage != null) {
     alwaysVisibleTiles.add(
       DetailTile(
-        title: 'Language',
+        title: context.l10n.t('Language'),
         actionType: DetailTileActionType.tab,
         onTap: () => tabController.openTab('Code'),
         child: Row(
@@ -81,7 +81,7 @@ Widget buildDetailTilesSection(
   if (repo.createdAt != null) {
     alwaysVisibleTiles.add(
       DetailTile(
-        title: 'Created',
+        title: context.l10n.t('Created'),
         child: DetailTileText(
           getDate(repo.createdAt!.toIso8601String(), shorten: false),
         ),
@@ -96,7 +96,7 @@ Widget buildDetailTilesSection(
   if (repo.licenseInfo != null) {
     expandableTiles.add(
       DetailTile(
-        title: 'License',
+        title: context.l10n.t('License'),
         child: DetailTileText(repo.licenseInfo!.name ?? 'Unknown'),
       ),
     );
@@ -105,7 +105,7 @@ Widget buildDetailTilesSection(
   // Stats (Open Issues, Forks, Watchers)
   expandableTiles.add(
     DetailTile(
-      title: 'Stats',
+      title: context.l10n.t('Stats'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

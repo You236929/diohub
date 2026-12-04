@@ -3,6 +3,7 @@ import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:pull_down_button/pull_down_button.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class DynamicTabsParent extends StatelessWidget {
   const DynamicTabsParent({
@@ -106,7 +107,7 @@ Tab _buildDynamicTabMenuButton({
                     onTap: () {
                       tabController.closeTab(tab.identifier);
                     },
-                    title: 'Close Tab',
+                    title: context.l10n.t('Close Tab'),
                     icon: Icons.close_rounded,
                   ),
                 ],

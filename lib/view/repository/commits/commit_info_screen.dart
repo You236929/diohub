@@ -26,6 +26,7 @@ import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class CommitInfoScreen extends StatefulWidget {
@@ -221,7 +222,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
     final List<Widget> alwaysVisibleTiles = [
       if (commit.author != null)
         DetailTile(
-          title: 'Author',
+          title: context.l10n.t('Author'),
           actionType: commit.author?.user != null
               ? DetailTileActionType.navigation
               : DetailTileActionType.none,
@@ -239,7 +240,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
       // Show committer if different from author
       if (commit.committer != null && !commit.authoredByCommitter)
         DetailTile(
-          title: 'Committer',
+          title: context.l10n.t('Committer'),
           actionType: commit.committer?.user != null
               ? DetailTileActionType.navigation
               : DetailTileActionType.none,
@@ -259,7 +260,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
       if (commit.author?.date != null &&
           commit.author!.date != commit.committedDate)
         DetailTile(
-          title: 'Authored',
+          title: context.l10n.t('Authored'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(
             getDate(
@@ -269,7 +270,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
           ),
         ),
       DetailTile(
-        title: 'Committed',
+        title: context.l10n.t('Committed'),
         actionType: DetailTileActionType.none,
         child: DetailTileText(
           getDate(
@@ -281,7 +282,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
       // Show signature details if available
       if (commit.signature != null && commit.signature!.isValid)
         DetailTile(
-          title: 'Signature',
+          title: context.l10n.t('Signature'),
           actionType: DetailTileActionType.none,
           child: DetailTileContent(
             child: Column(
@@ -321,7 +322,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
         ),
       // Tree reference
       DetailTile(
-        title: 'Tree',
+        title: context.l10n.t('Tree'),
         actionType: DetailTileActionType.navigation,
         onTap: () => AutoRouter.of(context).push(
           RepositoryRoute(
@@ -351,7 +352,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
         ),
       ),
       DetailTile(
-        title: 'Changes',
+        title: context.l10n.t('Changes'),
         actionType: DetailTileActionType.none,
         child: DetailTileContent(
           child: Row(
@@ -379,7 +380,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
         ),
       ),
       DetailTile(
-        title: 'Repository',
+        title: context.l10n.t('Repository'),
         actionType: DetailTileActionType.navigation,
         onTap: () => AutoRouter.of(context).push(
           RepositoryRoute(
@@ -393,7 +394,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
     final List<Widget> expandableTiles = [
       if (commit.parents.edges != null && commit.parents.edges!.isNotEmpty)
         DetailTile(
-          title: 'Parents',
+          title: context.l10n.t('Parents'),
           actionType: DetailTileActionType.none,
           child: DetailTileContent(
             child: Wrap(
@@ -467,7 +468,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
     final primaryActions = <ActionButtonData>[
       MinorActionButton(
         icon: Octicons.code,
-        label: 'Browse Files',
+        label: context.l10n.t('Browse Files'),
         onTap: () => AutoRouter.of(context).push(
           RepositoryRoute(
             repositoryURL: commit.repository.url.toString(),
@@ -478,7 +479,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
       ),
       MinorActionButton(
         icon: Octicons.link_external,
-        label: 'View on GitHub',
+        label: context.l10n.t('View on GitHub'),
         onTap: () async {
           final url = commit.commitUrl;
           if (await canLaunchUrl(url)) {
@@ -492,7 +493,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
       if (commit.comments.totalCount > 0)
         MinorActionButton(
           icon: Octicons.comment,
-          label: 'Comments',
+          label: context.l10n.t('Comments'),
           trailing: buildActionButtonTrailingCount(
             context,
             commit.comments.totalCount,
@@ -665,7 +666,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                 Expanded(
                   child: _buildStatItem(
                     icon: Octicons.diff_added,
-                    label: 'Additions',
+                    label: context.l10n.t('Additions'),
                     value: totalAdditions.toString(),
                     color: Colors.green.shade400,
                   ),
@@ -673,7 +674,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                 Expanded(
                   child: _buildStatItem(
                     icon: Octicons.diff_removed,
-                    label: 'Deletions',
+                    label: context.l10n.t('Deletions'),
                     value: totalDeletions.toString(),
                     color: Colors.red.shade400,
                   ),
@@ -681,7 +682,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                 Expanded(
                   child: _buildStatItem(
                     icon: Octicons.file_diff,
-                    label: 'Files',
+                    label: context.l10n.t('Files'),
                     value: fileCount.toString(),
                     color: context.colorScheme.primary,
                   ),

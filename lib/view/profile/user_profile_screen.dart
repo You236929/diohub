@@ -229,7 +229,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.bio != null && userData.bio!.isNotEmpty) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Bio',
+          title: context.l10n.t('Bio'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(userData.bio!),
         ),
@@ -240,7 +240,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.pronouns != null && userData.pronouns!.isNotEmpty) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Pronouns',
+          title: context.l10n.t('Pronouns'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(userData.pronouns!),
         ),
@@ -251,7 +251,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.location != null) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Location',
+          title: context.l10n.t('Location'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(userData.location!),
         ),
@@ -262,7 +262,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.company != null) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Company',
+          title: context.l10n.t('Company'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(userData.company!),
         ),
@@ -276,7 +276,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
           : userData.status!.message!;
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Status',
+          title: context.l10n.t('Status'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(statusText),
         ),
@@ -287,7 +287,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.isHireable == true) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Available for hire',
+          title: context.l10n.t('Available for hire'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(context.l10n.t('Yes')),
         ),
@@ -297,7 +297,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     // Joined date
     alwaysVisibleTiles.add(
       DetailTile(
-        title: 'Joined',
+        title: context.l10n.t('Joined'),
         actionType: DetailTileActionType.none,
         child: DetailTileText(
           getDate(userData.createdAt.toString(), shorten: false),
@@ -311,7 +311,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.email.isNotEmpty) {
       expandableTiles.add(
         DetailTile(
-          title: 'Email',
+          title: context.l10n.t('Email'),
           actionType: DetailTileActionType.navigation,
           onTap: () async {
             // Handle email tap
@@ -325,7 +325,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.twitterUsername != null) {
       expandableTiles.add(
         DetailTile(
-          title: 'Twitter',
+          title: context.l10n.t('Twitter'),
           actionType: DetailTileActionType.navigation,
           onTap: () async {
             // Handle Twitter tap
@@ -339,7 +339,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.websiteUrl != null) {
       expandableTiles.add(
         DetailTile(
-          title: 'Blog',
+          title: context.l10n.t('Blog'),
           actionType: DetailTileActionType.navigation,
           onTap: () {
             // Handle blog tap
@@ -353,7 +353,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.organizations.totalCount > 0) {
       expandableTiles.add(
         DetailTile(
-          title: 'Organizations',
+          title: context.l10n.t('Organizations'),
           actionType: DetailTileActionType.navigation,
           onTap: () {
             // TODO: Navigate to organizations list
@@ -369,7 +369,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.gists.totalCount > 0) {
       expandableTiles.add(
         DetailTile(
-          title: 'Gists',
+          title: context.l10n.t('Gists'),
           actionType: DetailTileActionType.navigation,
           onTap: () {
             // TODO: Navigate to gists list
@@ -403,7 +403,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.bio != null) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Bio',
+          title: context.l10n.t('Bio'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(userData.bio!),
         ),
@@ -414,7 +414,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.location != null) {
       alwaysVisibleTiles.add(
         DetailTile(
-          title: 'Location',
+          title: context.l10n.t('Location'),
           actionType: DetailTileActionType.none,
           child: DetailTileText(userData.location!),
         ),
@@ -424,7 +424,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     // Created date
     alwaysVisibleTiles.add(
       DetailTile(
-        title: 'Created',
+        title: context.l10n.t('Created'),
         actionType: DetailTileActionType.none,
         child: DetailTileText(
           getDate(userData.createdAt.toString(), shorten: false),
@@ -438,7 +438,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.twitterUsername != null) {
       expandableTiles.add(
         DetailTile(
-          title: 'Twitter',
+          title: context.l10n.t('Twitter'),
           actionType: DetailTileActionType.navigation,
           onTap: () async {
             // Handle Twitter tap
@@ -452,7 +452,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     if (userData.websiteUrl != null) {
       expandableTiles.add(
         DetailTile(
-          title: 'Blog',
+          title: context.l10n.t('Blog'),
           actionType: DetailTileActionType.navigation,
           onTap: () {
             // Handle blog tap
@@ -504,7 +504,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     primaryActions.add(
       MinorActionButton(
         icon: Octicons.repo,
-        label: 'Repositories',
+        label: context.l10n.t('Repositories'),
         trailing: buildActionButtonTrailingCount(
           context,
           userData.repositories.totalCount,
@@ -518,7 +518,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
     primaryActions.add(
       MinorActionButton(
         icon: Octicons.people,
-        label: 'Followers',
+        label: context.l10n.t('Followers'),
         trailing: buildActionButtonTrailingCount(
           context,
           userData.followers.totalCount,
@@ -535,7 +535,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
         primaryActions.add(
           MinorActionButton(
             icon: Octicons.person,
-            label: 'Following',
+            label: context.l10n.t('Following'),
             trailing: buildActionButtonTrailingCount(
               context,
               user.following.totalCount,
@@ -598,7 +598,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       if (pinnedReposCount > 0)
         ExpandableActionButton(
           icon: Octicons.pin,
-          label: 'Pinned Repos',
+          label: context.l10n.t('Pinned Repos'),
           trailing: pinnedReposCount > 0
               ? buildModernCountBadge(context, pinnedReposCount)
               : null,
@@ -763,7 +763,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       // Primary - always visible in collapsed state
       MinorActionButton(
         icon: Octicons.pulse,
-        label: 'Activity',
+        label: context.l10n.t('Activity'),
         category: 'Primary',
         actionType: ActionButtonActionType.tab,
         visibilityState: currentTab == 'Activity'
@@ -773,7 +773,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.repo,
-        label: 'Repositories',
+        label: context.l10n.t('Repositories'),
         category: 'Primary',
         trailing: buildActionButtonTrailingCount(
           context,
@@ -787,7 +787,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.star,
-        label: 'Stars',
+        label: context.l10n.t('Stars'),
         category: 'Primary',
         iconColor:
             const Color(0xFFFFC107).withOpacity(0.65), // Amber/Yellow for stars
@@ -804,7 +804,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
 
       MinorActionButton(
         icon: Octicons.code_square,
-        label: 'Gists',
+        label: context.l10n.t('Gists'),
         category: 'Primary',
         trailing: userData.when(
           user: (user) => buildActionButtonTrailingCount(
@@ -822,7 +822,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       // Content - visible in expanded state only
       MinorActionButton(
         icon: Octicons.git_pull_request,
-        label: 'Pull Requests',
+        label: context.l10n.t('Pull Requests'),
         category: 'Content',
         trailing: buildActionButtonTrailingCount(
           context,
@@ -836,7 +836,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.issue_opened,
-        label: 'Issues',
+        label: context.l10n.t('Issues'),
         category: 'Content',
         trailing: buildActionButtonTrailingCount(
           context,
@@ -850,7 +850,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.organization,
-        label: 'Organizations',
+        label: context.l10n.t('Organizations'),
         category: 'Content',
         trailing: userData.when(
           user: (user) => buildActionButtonTrailingCount(
@@ -868,7 +868,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       // Social - visible in expanded state only
       MinorActionButton(
         icon: Octicons.people,
-        label: 'Followers',
+        label: context.l10n.t('Followers'),
         category: 'Social',
         trailing: buildActionButtonTrailingCount(
           context,
@@ -882,7 +882,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.person,
-        label: 'Following',
+        label: context.l10n.t('Following'),
         category: 'Social',
         trailing: userData.when(
           user: (user) => buildActionButtonTrailingCount(
@@ -900,7 +900,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       // Other - visible in expanded state only
       MinorActionButton(
         icon: Octicons.package,
-        label: 'Packages',
+        label: context.l10n.t('Packages'),
         category: 'Other',
         actionType: ActionButtonActionType.tab,
         visibilityState: currentTab == 'Packages'
@@ -910,7 +910,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.project,
-        label: 'Projects',
+        label: context.l10n.t('Projects'),
         category: 'Other',
         actionType: ActionButtonActionType.tab,
         visibilityState: currentTab == 'Projects'
@@ -920,7 +920,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.heart,
-        label: 'Sponsors',
+        label: context.l10n.t('Sponsors'),
         category: 'Other',
         actionType: ActionButtonActionType.tab,
         visibilityState: currentTab == 'Sponsors'
@@ -930,7 +930,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
       ),
       MinorActionButton(
         icon: Octicons.history,
-        label: 'Feed',
+        label: context.l10n.t('Feed'),
         category: 'Primary',
         actionType: ActionButtonActionType.tab,
         visibilityState: currentTab == 'Activity Feed'
@@ -1100,7 +1100,7 @@ class _DateRangeExpandedContent extends ConsumerWidget {
         theme: theme,
         colorScheme: colorScheme,
         icon: Icons.calendar_today,
-        title: 'Last Year',
+        title: context.l10n.t('Last Year'),
         isSelected: isLastYearSelected,
         onTap: () {
           onCustomRangeChanged(null, null);
@@ -1139,7 +1139,7 @@ class _DateRangeExpandedContent extends ConsumerWidget {
           theme: theme,
           colorScheme: colorScheme,
           icon: Icons.cake,
-          title: 'Since joining GitHub',
+          title: context.l10n.t('Since joining GitHub'),
           isSelected: isSinceJoiningSelected,
           onTap: () {
             final now = DateTime.now();
@@ -1157,7 +1157,7 @@ class _DateRangeExpandedContent extends ConsumerWidget {
         theme: theme,
         colorScheme: colorScheme,
         icon: Icons.date_range,
-        title: 'Custom Range',
+        title: context.l10n.t('Custom Range'),
         isSelected: isCustomSelected,
         onTap: () {
           _showCustomDateRangePicker(context, createdAt);
@@ -1336,7 +1336,7 @@ class _UserProfileTabsContentState extends State<_UserProfileTabsContent>
       ),
       DynamicTab(
         identifier: 'Activity Feed',
-        tab: TabBarItem(label: 'Feed'),
+        tab: TabBarItem(label: context.l10n.t('Feed')),
         tabViewBuilder: (context) => Events(
           privateEvents: false,
           specificUser: userData.login,

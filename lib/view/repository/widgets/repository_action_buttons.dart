@@ -27,6 +27,7 @@ import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:diohub/view/repository/readme/repository_readme.dart';
 import 'tab_state.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Builds all action buttons for the floating action toolbar
 List<ActionButtonData> buildAllActions(
@@ -60,7 +61,7 @@ List<ActionButtonData> buildAllActions(
   // Use visibilityState to control visibility instead of conditionally adding/removing
   final jumpToButton = ExpandableActionButton(
     icon: Octicons.book,
-    label: 'Table of Contents',
+    label: context.l10n.t('Table of Contents'),
     enabled: readmeHeadings.isNotEmpty,
     seedColor: Colors.white,
     visibilityState: (tabState.isOnReadmeTab && readmeHeadings.isNotEmpty)
@@ -171,7 +172,7 @@ List<ActionButtonData> buildAllActions(
   final pinnedIssuesButton = filteredPinnedIssues.isNotEmpty
       ? ExpandableActionButton(
           icon: Octicons.pin,
-          label: 'Pinned Issues',
+          label: context.l10n.t('Pinned Issues'),
           trailing: pinnedIssuesCount > 0
               ? buildModernCountBadge(context, pinnedIssuesCount)
               : null,
@@ -340,7 +341,7 @@ List<ActionButtonData> buildAllActions(
         )
       : MajorActionButton(
           icon: Octicons.pin,
-          label: 'Pinned Issues',
+          label: context.l10n.t('Pinned Issues'),
           trailing: pinnedIssuesCount > 0
               ? buildModernCountBadge(context, pinnedIssuesCount)
               : null,
@@ -355,7 +356,7 @@ List<ActionButtonData> buildAllActions(
   final newIssueButton = hasTemplates
       ? ExpandableActionButton(
           icon: Octicons.plus,
-          label: 'New Issue',
+          label: context.l10n.t('New Issue'),
           isPositive: true,
           visibilityState: tabState.isOnIssuesTab
               ? ActionButtonVisibilityState.both
@@ -493,7 +494,7 @@ List<ActionButtonData> buildAllActions(
         )
       : MajorActionButton(
           icon: Octicons.plus,
-          label: 'New Issue',
+          label: context.l10n.t('New Issue'),
           isPositive: true,
           visibilityState: tabState.isOnIssuesTab
               ? ActionButtonVisibilityState.both
@@ -611,7 +612,7 @@ List<ActionButtonData> buildAllActions(
     ),
     MinorActionButton(
       icon: Octicons.issue_opened,
-      label: 'Issues',
+      label: context.l10n.t('Issues'),
       category: 'Navigation',
       trailing: repo.issues.totalCount > 0
           ? buildActionButtonTrailingCount(context, repo.issues.totalCount)
@@ -623,7 +624,7 @@ List<ActionButtonData> buildAllActions(
     ),
     MinorActionButton(
       icon: Octicons.git_pull_request,
-      label: 'Pull Requests',
+      label: context.l10n.t('Pull Requests'),
       category: 'Navigation',
       trailing: repo.issues.totalCount > 0
           ? buildActionButtonTrailingCount(context, repo.issues.totalCount)
@@ -636,7 +637,7 @@ List<ActionButtonData> buildAllActions(
     // Content - visible in expanded state only
     MinorActionButton(
       icon: Octicons.book,
-      label: 'Readme',
+      label: context.l10n.t('Readme'),
       category: 'Content',
       visibilityState: tabState.isOnReadmeTab
           ? ActionButtonVisibilityState.none
@@ -645,7 +646,7 @@ List<ActionButtonData> buildAllActions(
     ),
     MinorActionButton(
       icon: Octicons.kebab_horizontal,
-      label: 'More',
+      label: context.l10n.t('More'),
       category: 'Content',
       visibilityState: tabState.isOnMoreTab
           ? ActionButtonVisibilityState.none
@@ -685,7 +686,7 @@ Widget buildActionButtons(
     ),
     MinorActionButton(
       icon: Octicons.issue_opened,
-      label: 'Issues',
+      label: context.l10n.t('Issues'),
       trailing: repo.issues.totalCount > 0
           ? buildActionButtonTrailingCount(context, repo.issues.totalCount)
           : null,
@@ -697,7 +698,7 @@ Widget buildActionButtons(
     ),
     MinorActionButton(
       icon: Octicons.git_pull_request,
-      label: 'Pull Requests',
+      label: context.l10n.t('Pull Requests'),
       trailing: repo.issues.totalCount > 0
           ? buildActionButtonTrailingCount(context, repo.issues.totalCount)
           : null,
@@ -709,7 +710,7 @@ Widget buildActionButtons(
     ),
     MinorActionButton(
       icon: Icons.menu_rounded,
-      label: 'More',
+      label: context.l10n.t('More'),
       actionType: ActionButtonActionType.tab,
       visibilityState: tabState.isOnMoreTab
           ? ActionButtonVisibilityState.none
@@ -1224,7 +1225,7 @@ class _BranchesBottomSheetHeaderState
                 fontSize: 15,
               ),
               decoration: InputDecoration(
-                hintText: 'Search branches...',
+                hintText: context.l10n.t('Search branches...'),
                 hintStyle: context.textTheme.bodyMedium?.copyWith(
                   color: context.colorScheme.onSurfaceVariant.withOpacity(0.6),
                   fontSize: 15,

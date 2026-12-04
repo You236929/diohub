@@ -229,7 +229,7 @@ class PRReviewScreen extends StatelessWidget {
                                   Row(
                                 children: <Widget>[
                                   replyButton(repliesEnabled: repliesEnabled),
-                                  const Expanded(
+                                  Expanded(
                                     child: StringButton(
                                       onTap: null,
                                       loading: true,
@@ -237,7 +237,7 @@ class PRReviewScreen extends StatelessWidget {
                                       // Provider.of<PaletteSettings>(context)
                                       //     .currentSetting
                                       //     .primary,
-                                      title: 'Replies',
+                                      title: context.l10n.t('Replies'),
                                       trailingIcon:
                                           Icon(Icons.arrow_right_rounded),
                                     ),

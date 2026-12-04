@@ -7,6 +7,7 @@ import 'package:diohub/services/authentication/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class LoginPopup extends StatefulWidget {
   const LoginPopup({super.key});
@@ -24,7 +25,7 @@ class LoginPopupState extends State<LoginPopup> {
 
     return ScaleExpandedSection(
       child: StringButton(
-        title: 'Login with GitHub',
+        title: context.l10n.t('Login with GitHub'),
         loading: loading,
         leadingIcon: const Icon(
           Octicons.mark_github,
@@ -36,7 +37,7 @@ class LoginPopupState extends State<LoginPopup> {
           await showDialog(
             context: context,
             builder: (final _) => AppDialog(
-              title: 'Choose Login Method',
+              title: context.l10n.t('Choose Login Method'),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -66,7 +67,7 @@ class LoginPopupState extends State<LoginPopup> {
                         });
                       }
                     },
-                    title: 'Browser',
+                    title: context.l10n.t('Browser'),
                   ),
                   const SizedBox(
                     height: 8,
@@ -78,7 +79,7 @@ class LoginPopupState extends State<LoginPopup> {
                       BlocProvider.of<AuthenticationBloc>(context)
                           .add(RequestDeviceCode());
                     },
-                    title: 'One-Time Code',
+                    title: context.l10n.t('One-Time Code'),
                   ),
                 ],
               ),

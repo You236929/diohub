@@ -7,6 +7,7 @@ import 'package:diohub/common/wrappers/liquid_pull_to_refresh_wrapper.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// A simplified wrapper for infinite pagination using ListView instead of CustomScrollView.
 /// Designed for use in expandable action buttons and other constrained contexts.
@@ -378,7 +379,7 @@ class _FirstPageErrorIndicator extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => _FirstPageExceptionIndicator(
-        title: 'Something went wrong',
+        title: context.l10n.t('Something went wrong'),
         message: error is Error
             ? (error! as Error).stackTrace.toString()
             : error.toString(),

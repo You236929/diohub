@@ -11,6 +11,7 @@ import 'package:diohub/view/issues_pulls/widgets/pulls_commits_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class PullScreen extends StatefulWidget {
   const PullScreen(
@@ -91,7 +92,7 @@ class PullScreenState extends State<PullScreen>
       additionalDetailTiles: [
         // Commits
         DetailTile(
-          title: 'Commits',
+          title: context.l10n.t('Commits'),
           actionType: DetailTileActionType.tab,
           onTap: () {
             _templateKey.currentState?.dynamicTabsController.openTab('commits');
@@ -104,7 +105,7 @@ class PullScreenState extends State<PullScreen>
         ),
         // Files changed
         DetailTile(
-          title: 'Files changed',
+          title: context.l10n.t('Files changed'),
           actionType: DetailTileActionType.tab,
           onTap: () {
             _templateKey.currentState?.dynamicTabsController
@@ -119,7 +120,7 @@ class PullScreenState extends State<PullScreen>
         // Merged date (if merged)
         if (data.merged)
           DetailTile(
-            title: 'Merged',
+            title: context.l10n.t('Merged'),
             actionType: DetailTileActionType.none,
             child: DetailTileText(
               getDate(data.mergedAt.toString(), shorten: false),

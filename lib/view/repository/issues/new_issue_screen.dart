@@ -187,7 +187,7 @@ class NewIssueScreenState extends State<NewIssueScreen> {
                         TextFormField(
                           decoration: inputDecoration(
                             context: context,
-                            labelText: 'Title',
+                            labelText: context.l10n.t('Title'),
                           ),
                           controller: controller,
                           validator: (final String? value) {
@@ -211,7 +211,7 @@ class NewIssueScreenState extends State<NewIssueScreen> {
                                 comment = value;
                               });
                             },
-                            label: 'Leave a comment',
+                            label: context.l10n.t('Leave a comment'),
                             boxDecoration: const BoxDecoration(
                                 // color: Provider.of<PaletteSettings>(context)
                                 //     .currentSetting

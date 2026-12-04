@@ -7,6 +7,7 @@ import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 typedef FilterChange = Function(TypeMap, TypeMap);
 
@@ -99,7 +100,7 @@ class FilterSheetState extends State<FilterSheet> {
                 ],
               ),
               section(
-                title: 'Show only',
+                title: context.l10n.t('Show only'),
                 contents: <Widget>[
                   tileWrapper(
                     function: () {

@@ -92,7 +92,7 @@ class BaseCommentState extends State<BaseComment> {
             items: <PullDownMenuItem>[
               PullDownMenuItem(
                 onTap: () {},
-                title: 'React (Placeholder)',
+                title: context.l10n.t('React (Placeholder)'),
                 iconWidget: AppReactionButton(
                   reactionGroups: widget.reactions,
                   loading: false,
@@ -106,7 +106,7 @@ class BaseCommentState extends State<BaseComment> {
                 onTap: () async {
                   await Share.share(widget.resourceUri.toString());
                 },
-                title: 'Share',
+                title: context.l10n.t('Share'),
                 icon: Icons.adaptive.share_rounded,
               ),
               PullDownMenuItem(
@@ -114,7 +114,7 @@ class BaseCommentState extends State<BaseComment> {
                   addQuote(widget.body);
                   widget.onQuote();
                 },
-                title: 'Quote',
+                title: context.l10n.t('Quote'),
                 icon: Icons.format_quote_rounded,
               ),
               PullDownMenuItem(
@@ -131,7 +131,7 @@ class BaseCommentState extends State<BaseComment> {
                     ),
                   ),
                 ),
-                title: 'Select',
+                title: context.l10n.t('Select'),
                 icon: MdiIcons.clipboardSearch,
               ),
             ],

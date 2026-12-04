@@ -14,6 +14,7 @@ import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Displays per-year contribution highlights in a timeline view
 class ContributionHighlightsSection extends StatelessWidget {
@@ -258,7 +259,7 @@ class _YearHighlightItem extends StatelessWidget {
       }
       cards.add(_buildHighlightSection(
         context,
-        title: 'First issue',
+        title: context.l10n.t('First issue'),
         item: highlight.firstIssue!,
       ));
     }
@@ -270,7 +271,7 @@ class _YearHighlightItem extends StatelessWidget {
       }
       cards.add(_buildHighlightSection(
         context,
-        title: 'First pull request',
+        title: context.l10n.t('First pull request'),
         item: highlight.firstPullRequest!,
       ));
     }
@@ -282,7 +283,7 @@ class _YearHighlightItem extends StatelessWidget {
       }
       cards.add(_buildHighlightSection(
         context,
-        title: 'First repository',
+        title: context.l10n.t('First repository'),
         item: highlight.firstRepository!,
       ));
     }
@@ -295,7 +296,7 @@ class _YearHighlightItem extends StatelessWidget {
       }
       cards.add(_buildHighlightSection(
         context,
-        title: 'Most commented issue',
+        title: context.l10n.t('Most commented issue'),
         item: highlight.popularIssue!,
       ));
     } else if (kDebugMode) {
@@ -311,7 +312,7 @@ class _YearHighlightItem extends StatelessWidget {
       }
       cards.add(_buildHighlightSection(
         context,
-        title: 'Most commented pull request',
+        title: context.l10n.t('Most commented pull request'),
         item: highlight.popularPullRequest!,
       ));
     } else if (kDebugMode) {
@@ -327,7 +328,7 @@ class _YearHighlightItem extends StatelessWidget {
       }
       cards.add(_buildHighlightSection(
         context,
-        title: 'Most reviewed repository',
+        title: context.l10n.t('Most reviewed repository'),
         item: highlight.mostReviewedRepository!,
       ));
     }

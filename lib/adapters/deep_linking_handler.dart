@@ -44,7 +44,7 @@ Future<void> deepLinkNavigate(final Uri link) async {
     await showDialog(
       context: currentContext,
       builder: (final BuildContext context) => AppDialog(
-        title: 'Load theme?',
+        title: context.l10n.t('Load theme?'),
         actions: <Widget>[
           MaterialButton(
             onPressed: () {

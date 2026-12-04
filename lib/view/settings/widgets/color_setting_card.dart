@@ -1,5 +1,6 @@
 import 'package:diohub/common/misc/info_card.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ColorSettingCard extends StatefulWidget {
   const ColorSettingCard({super.key});
@@ -11,7 +12,7 @@ class ColorSettingCard extends StatefulWidget {
 class ColorSettingCardState extends State<ColorSettingCard> {
   @override
   Widget build(final BuildContext context) => InfoCard(
-        title: 'App Theme',
+        title: context.l10n.t('App Theme'),
         trailing: const Icon(Icons.more_vert_rounded),
         onTap: () async {
           // await showDHBottomSheet(

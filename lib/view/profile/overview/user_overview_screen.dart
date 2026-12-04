@@ -32,14 +32,14 @@ class UserOverviewScreen extends StatelessWidget {
                         <GfollowStatusInfoData_user_pinnedItems_edges?>[];
                 if (pinnedItems.isEmpty) {
                   return InfoCard.children(
-                    title: 'Pinned Repos',
+                    title: context.l10n.t('Pinned Repos'),
                     children: <Widget>[
                       Text(context.l10n.t('No Pinned items.')),
                     ],
                   );
                 }
                 return InfoCard.children(
-                  title: 'Pinned Repos',
+                  title: context.l10n.t('Pinned Repos'),
                   children: List<Widget>.generate(
                     pinnedItems.length,
                     (final int index) {
@@ -65,7 +65,7 @@ class UserOverviewScreen extends StatelessWidget {
             height: 8,
           ),
           InfoCard(
-            title: 'Contribution Graph',
+            title: context.l10n.t('Contribution Graph'),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Column(

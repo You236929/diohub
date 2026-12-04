@@ -244,7 +244,7 @@ class SearchOverlayScreenState extends State<SearchOverlayScreen> {
                                   ),
                                 ),
                                 const Divider(),
-                                const Padding(
+                                Padding(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 16,
                                     vertical: 8,
@@ -282,7 +282,8 @@ class SearchOverlayScreenState extends State<SearchOverlayScreen> {
                                       Text.rich(
                                         TextSpan(
                                           children: <InlineSpan>[
-                                            TextSpan(text: 'Add a '),
+                                            TextSpan(
+                                                text: context.l10n.t('Add a ')),
                                             TextSpan(
                                               text: 'minus (-)',
                                               style: TextStyle(
@@ -307,7 +308,9 @@ class SearchOverlayScreenState extends State<SearchOverlayScreen> {
                                       Text.rich(
                                         TextSpan(
                                           children: <InlineSpan>[
-                                            TextSpan(text: 'You can use '),
+                                            TextSpan(
+                                                text: context.l10n
+                                                    .t('You can use ')),
                                             TextSpan(
                                               text: 'AND, OR, NOT',
                                               style: TextStyle(
@@ -570,7 +573,7 @@ class _SearchBarState extends State<_SearchBar> {
                     decoration: inputDecoration(
                       hintText: widget.message,
                       context: context,
-                      labelText: 'Searching For',
+                      labelText: context.l10n.t('Searching For'),
                       focusNode: searchNode,
                     ),
                   ),

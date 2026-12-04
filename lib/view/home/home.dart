@@ -32,6 +32,7 @@ import 'package:diohub/view/home/widgets/pulls_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class HomeScreen extends StatefulWidget {
@@ -64,7 +65,7 @@ class HomeScreenState extends State<HomeScreen>
   List<DynamicTab> _buildTabs() => <DynamicTab>[
         DynamicTab(
           identifier: 'Events',
-          tab: TabBarItem(label: 'Feed'),
+          tab: TabBarItem(label: context.l10n.t('Feed')),
           isDismissible: false,
           tabViewBuilder: (final BuildContext context) => const Events(),
         ),
@@ -79,7 +80,7 @@ class HomeScreenState extends State<HomeScreen>
         ),
         DynamicTab(
           identifier: 'Pulls',
-          tab: TabBarItem(label: 'Pull Requests'),
+          tab: TabBarItem(label: context.l10n.t('Pull Requests')),
           tabViewBuilder: (final BuildContext context) => PullsTab(
             deepLinkData: widget.deepLinkData?.components.first == 'pulls'
                 ? widget.deepLinkData
@@ -89,7 +90,7 @@ class HomeScreenState extends State<HomeScreen>
         ),
         DynamicTab(
           identifier: 'orgs',
-          tab: TabBarItem(label: 'Organizations'),
+          tab: TabBarItem(label: context.l10n.t('Organizations')),
           tabViewBuilder: (final BuildContext context) => InfiniteScrollWrapper<
               GgetViewerOrgsData_viewer_organizations_edges?>(
             future: (
@@ -162,7 +163,7 @@ class HomeScreenState extends State<HomeScreen>
                   ..add(
                     MinorActionButton(
                       icon: Icons.search_rounded,
-                      label: 'Search',
+                      label: context.l10n.t('Search'),
                       category: 'Search & Filter',
                       onTap: () async {
                         if (searchWrapperState != null) {
@@ -190,7 +191,7 @@ class HomeScreenState extends State<HomeScreen>
                   ..add(
                     MajorActionButton(
                       icon: Octicons.plus,
-                      label: 'New Issue',
+                      label: context.l10n.t('New Issue'),
                       isPositive: true,
                       category: 'Actions',
                       visibilityState: isIssuesTab
@@ -208,7 +209,7 @@ class HomeScreenState extends State<HomeScreen>
                   ..add(
                     MinorActionButton(
                       icon: Octicons.pulse,
-                      label: 'Events',
+                      label: context.l10n.t('Events'),
                       actionType: ActionButtonActionType.tab,
                       visibilityState: isEventsTab
                           ? ActionButtonVisibilityState.none
@@ -232,7 +233,7 @@ class HomeScreenState extends State<HomeScreen>
                 allActions.add(
                   ExpandableActionButton(
                     icon: Icons.filter_list_rounded,
-                    label: 'Quick Filters',
+                    label: context.l10n.t('Quick Filters'),
                     subtitle: activeFilter, // Show active filter as subtitle
                     category: 'Search & Filter',
                     expandableWidgetBuilder: (onCollapse) {
@@ -267,7 +268,7 @@ class HomeScreenState extends State<HomeScreen>
                 allActions.add(
                   ExpandableActionButton(
                     icon: Icons.sort_rounded,
-                    label: 'Sort',
+                    label: context.l10n.t('Sort'),
                     subtitle: sortSubtitle, // Show active sort as subtitle
                     category: 'Search & Filter',
                     expandableWidgetBuilder: (onCollapse) {
@@ -363,7 +364,7 @@ class HomeScreenState extends State<HomeScreen>
                 allActions.addAll([
                   MinorActionButton(
                     icon: Octicons.issue_opened,
-                    label: 'Issues',
+                    label: context.l10n.t('Issues'),
                     trailing: buildActionButtonTrailingCount(
                       context,
                       context.viewer.issues.totalCount,
@@ -377,7 +378,7 @@ class HomeScreenState extends State<HomeScreen>
                   ),
                   MinorActionButton(
                     icon: Octicons.git_pull_request,
-                    label: 'Pull Requests',
+                    label: context.l10n.t('Pull Requests'),
                     trailing: buildActionButtonTrailingCount(
                       context,
                       context.viewer.pullRequests.totalCount,
@@ -391,7 +392,7 @@ class HomeScreenState extends State<HomeScreen>
                   ),
                   MinorActionButton(
                     icon: Octicons.organization,
-                    label: 'Organizations',
+                    label: context.l10n.t('Organizations'),
                     trailing: buildActionButtonTrailingCount(
                       context,
                       context.viewer.organizations.totalCount,
@@ -405,7 +406,7 @@ class HomeScreenState extends State<HomeScreen>
                   ),
                   MinorActionButton(
                     icon: Octicons.repo,
-                    label: 'Repositories',
+                    label: context.l10n.t('Repositories'),
                     trailing: buildActionButtonTrailingCount(
                       context,
                       context.viewer.repositories.totalCount,
@@ -426,7 +427,7 @@ class HomeScreenState extends State<HomeScreen>
                 allActions.addAll([
                   MinorActionButton(
                     icon: Icons.person_rounded,
-                    label: 'Profile',
+                    label: context.l10n.t('Profile'),
                     category: 'Account',
                     actionType: ActionButtonActionType.navigation,
                     visibilityState: ActionButtonVisibilityState.expandedOnly,
@@ -438,7 +439,7 @@ class HomeScreenState extends State<HomeScreen>
                   ),
                   MinorActionButton(
                     icon: Icons.settings_rounded,
-                    label: 'App Settings',
+                    label: context.l10n.t('App Settings'),
                     category: 'Account',
                     visibilityState: ActionButtonVisibilityState.expandedOnly,
                     onTap: () {
@@ -447,7 +448,7 @@ class HomeScreenState extends State<HomeScreen>
                   ),
                   MinorActionButton(
                     icon: Icons.notifications_rounded,
-                    label: 'Notifications',
+                    label: context.l10n.t('Notifications'),
                     category: 'Account',
                     visibilityState: ActionButtonVisibilityState.expandedOnly,
                     onTap: () {

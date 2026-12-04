@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class BasicNotificationCard extends StatefulWidget {
   const BasicNotificationCard({
@@ -63,7 +64,7 @@ class BasicNotificationCardState extends State<BasicNotificationCard> {
               icon: MdiIcons.notificationClearAll,
               // backgroundColor:
               // Provider.of<PaletteSettings>(context).currentSetting.green,
-              label: 'Mark as read',
+              label: context.l10n.t('Mark as read'),
               onPressed: (final _) => markAsRead,
             ),
           ],
@@ -75,7 +76,7 @@ class BasicNotificationCardState extends State<BasicNotificationCard> {
             SlidableAction(
               icon: MdiIcons.check,
               backgroundColor: Colors.green,
-              label: 'Mark as read',
+              label: context.l10n.t('Mark as read'),
               onPressed: (final _) => markAsRead,
             ),
           ],

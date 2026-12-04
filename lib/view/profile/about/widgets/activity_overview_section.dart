@@ -8,6 +8,7 @@ import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:diohub/graphql/queries/users/__generated__/user_info.data.gql.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Data for a repository in the "Contributed to" section
 /// Stores the full GraphQL repository object to avoid data loss
@@ -261,7 +262,7 @@ class ActivityOverviewSection extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.close),
             onPressed: () => Navigator.of(context).pop(),
-            tooltip: 'Close',
+            tooltip: context.l10n.t('Close'),
           ),
         ],
       ),

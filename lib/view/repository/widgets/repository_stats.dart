@@ -6,6 +6,7 @@ import 'package:diohub/style/surface_style_theme.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Builds the description and stats section for the repository header
 Widget buildDescriptionAndStats(
@@ -25,7 +26,7 @@ Widget buildDescriptionAndStats(
             highlightColor: Theme.of(context).colorScheme.primary,
             size: BorderRadiusSize.medium,
             child: ExpandableInfoCard(
-              title: 'Description',
+              title: context.l10n.t('Description'),
               expandedContent: Text(description),
               initiallyExpanded: false,
             ),
@@ -88,7 +89,7 @@ Widget buildRepositoryStats(
                   child: _buildStatItem(
                     context,
                     icon: Octicons.star,
-                    label: 'Stars',
+                    label: context.l10n.t('Stars'),
                     value: stargazersCount.toString(),
                     color: Colors.amber.shade400,
                     onTap: () {
@@ -101,7 +102,7 @@ Widget buildRepositoryStats(
                   child: _buildStatItem(
                     context,
                     icon: Octicons.repo_forked,
-                    label: 'Forks',
+                    label: context.l10n.t('Forks'),
                     value: forksCount.toString(),
                     color: Colors.blue.shade400,
                     onTap: () {
@@ -114,7 +115,7 @@ Widget buildRepositoryStats(
                   child: _buildStatItem(
                     context,
                     icon: Octicons.eye,
-                    label: 'Watchers',
+                    label: context.l10n.t('Watchers'),
                     value: watchersCount.toString(),
                     color: Colors.purple.shade400,
                     onTap: () {

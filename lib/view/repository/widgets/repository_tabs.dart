@@ -92,7 +92,7 @@ List<DynamicTab> createRepositoryTabs({
                 } else {
                   ResponseHandler.setErrorMessage(
                     AppPopupData(
-                      title: 'Repository has no wiki.',
+                      title: context.l10n.t('Repository has no wiki.'),
                     ),
                   );
                 }

@@ -131,17 +131,17 @@ class _GeneralSettings extends StatelessWidget {
                     ),
                   );
                 },
-                title: 'Log Out',
+                title: context.l10n.t('Log Out'),
               ),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: StringButton(
                 // color: Provider.of<PaletteSettings>(context)
                 //     .currentSetting
                 //     .secondary,
                 onTap: BaseAPIHandler.clearCache,
-                title: 'Clear Cache',
+                title: context.l10n.t('Clear Cache'),
               ),
             ),
           ],
@@ -157,21 +157,21 @@ class _About extends StatelessWidget {
         child: Column(
           children: <Widget>[
             InfoCard(
-              title: 'Repository',
+              title: context.l10n.t('Repository'),
               child: RepoCardLoading(
                 toRepoAPIResource('https://github.com/NamanShergill/diohub'),
                 'diohub',
               ),
             ),
             InfoCard(
-              title: 'Maintained By',
+              title: context.l10n.t('Maintained By'),
               child: const ProfileCardLoading(
                 'NamanShergill',
                 compact: true,
               ),
             ),
             MenuInfoCard(
-              title: 'Bugs or Suggestions?',
+              title: context.l10n.t('Bugs or Suggestions?'),
               menuBuilder: (final BuildContext context) => URLActions(
                 uri: Uri.parse(
                   'https://github.com/NamanShergill/diohub/issues',
@@ -227,7 +227,7 @@ class _About extends StatelessWidget {
                   }
                   // AutoRouter.of(context).push(const DependenciesScreenRoute());
                 },
-                title: 'Licenses',
+                title: context.l10n.t('Licenses'),
               ),
             ),
           ],

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// A widget for displaying files in a tree view structure.
 ///
@@ -688,14 +689,14 @@ class _ExpandableToolbarState extends State<_ExpandableToolbar>
                       // Expand All icon
                       _ToolbarIconButton(
                         icon: Icons.unfold_more_rounded,
-                        tooltip: 'Expand All',
+                        tooltip: context.l10n.t('Expand All'),
                         onTap: widget.onExpandAll,
                       ),
                       const SizedBox(width: 2),
                       // Collapse All icon
                       _ToolbarIconButton(
                         icon: Icons.unfold_less_rounded,
-                        tooltip: 'Collapse All',
+                        tooltip: context.l10n.t('Collapse All'),
                         onTap: widget.onCollapseAll,
                       ),
                       const SizedBox(width: 2),
@@ -754,12 +755,12 @@ class _ExpandableToolbarState extends State<_ExpandableToolbar>
                             ),
                             _ActionWithLabel(
                               icon: Icons.unfold_more_rounded,
-                              label: 'Expand All',
+                              label: context.l10n.t('Expand All'),
                               onTap: widget.onExpandAll,
                             ),
                             _ActionWithLabel(
                               icon: Icons.unfold_less_rounded,
-                              label: 'Collapse All',
+                              label: context.l10n.t('Collapse All'),
                               onTap: widget.onCollapseAll,
                             ),
                             _ActionWithLabel(

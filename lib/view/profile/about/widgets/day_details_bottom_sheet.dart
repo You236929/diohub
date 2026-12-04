@@ -3,6 +3,7 @@ import 'package:diohub/common/charts/contribution_calendar_widget.dart';
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Shows a bottom sheet with detailed information about a specific day's contributions.
 ///
@@ -50,7 +51,7 @@ class _DayDetailsHeader extends StatelessWidget {
         IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
-          tooltip: 'Close',
+          tooltip: context.l10n.t('Close'),
         ),
       ],
     );

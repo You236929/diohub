@@ -17,7 +17,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.bio != null) {
       tiles.add(
         DetailTile(
-          title: 'Bio',
+          title: context.l10n.t('Bio'),
           child: DetailTileText(userInfoModel!.bio!),
         ),
       );
@@ -26,7 +26,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.location != null) {
       tiles.add(
         DetailTile(
-          title: 'Location',
+          title: context.l10n.t('Location'),
           child: DetailTileText(userInfoModel!.location!),
         ),
       );
@@ -35,7 +35,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.company != null) {
       tiles.add(
         DetailTile(
-          title: 'Company',
+          title: context.l10n.t('Company'),
           child: DetailTileText(userInfoModel!.company!),
         ),
       );
@@ -44,7 +44,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.createdAt != null) {
       tiles.add(
         DetailTile(
-          title: 'Joined',
+          title: context.l10n.t('Joined'),
           child: DetailTileText(
             getDate(
               userInfoModel!.createdAt.toString(),
@@ -64,7 +64,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.email != null) {
       tiles.add(
         DetailTile(
-          title: 'Email',
+          title: context.l10n.t('Email'),
           onTap: () async =>
               URLActions(uri: Uri.parse('mailto:${userInfoModel!.email}'))
                   .launchURL(),
@@ -76,7 +76,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.twitterUsername != null) {
       tiles.add(
         DetailTile(
-          title: 'Twitter',
+          title: context.l10n.t('Twitter'),
           onTap: () async => URLActions(
             uri: Uri.parse(
               'https://twitter.com/${userInfoModel!.twitterUsername}',
@@ -91,7 +91,7 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.blog?.isNotEmpty ?? false) {
       tiles.add(
         DetailTile(
-          title: 'Blog',
+          title: context.l10n.t('Blog'),
           onTap: URLActions(uri: Uri.parse(userInfoModel!.blog!)).launchURL,
           child: DetailTileText(userInfoModel!.blog!),
         ),

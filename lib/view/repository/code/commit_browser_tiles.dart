@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class _CommitTiles extends StatefulWidget {
   const _CommitTiles({
@@ -51,7 +52,7 @@ class _CommitTilesState extends State<_CommitTiles> {
   Future<void> copySha() async {
     await Clipboard.setData(ClipboardData(text: widget.sha));
     ResponseHandler.setSuccessMessage(
-      AppPopupData(title: 'Copied SHA to clipboard.'),
+      AppPopupData(title: context.l10n.t('Copied SHA to clipboard.')),
     );
   }
 
