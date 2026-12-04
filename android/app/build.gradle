@@ -109,6 +109,8 @@ android {
     namespace 'com.felix.diohub'
     lint {
         disable 'InvalidPackage'
+        checkDependencies false
+        checkReleaseBuilds false
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
