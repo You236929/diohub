@@ -67,6 +67,8 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      # 串行跑：三个 Gradle 同时拉 Maven Central 会触发 429 限流。
+      max-parallel: 1
       # 三个 ABI 各打一份：每个 job 只跑一个 --target-platform，墙钟时间从
       # 「三份 AOT + 三份打包」压成「一份 AOT + 一份打包」。
       matrix:
@@ -100,6 +102,15 @@ jobs:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
           restore-keys: pub-${{ runner.os }}-
+
+      - name: 恢复 Gradle 缓存
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/settings.gradle', 'android/app/build.gradle') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: 安装依赖
         run: flutter pub get
@@ -142,12 +153,19 @@ jobs:
       - name: 打包 APK
         run: |
           set -euo pipefail
-          flutter build apk \
-            --${{ needs.prepare.outputs.build_mode }} \
-            --flavor ${{ needs.prepare.outputs.flavor }} \
-            --split-per-abi \
-            --target-platform=${{ matrix.platform }} \
-            --build-name=${{ needs.prepare.outputs.version }}
+          # 依赖下载偶发 429/超时，失败重试最多 3 次。
+          for attempt in 1 2 3; do
+            echo "第 ${attempt} 次尝试"
+            flutter build apk \
+              --${{ needs.prepare.outputs.build_mode }} \
+              --flavor ${{ needs.prepare.outputs.flavor }} \
+              --split-per-abi \
+              --target-platform=${{ matrix.platform }} \
+              --build-name=${{ needs.prepare.outputs.version }} && exit 0
+            echo "构建失败，30 秒后重试"
+            sleep 30
+          done
+          exit 1
 
       - name: 重命名 APK
         id: apk
