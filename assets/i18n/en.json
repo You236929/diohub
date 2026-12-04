@@ -1,0 +1,15 @@
+{
+  "language_system": "Follow system",
+  "language_en": "English",
+  "language_zh_cn": "Simplified Chinese",
+  "language_zh_tw": "Traditional Chinese",
+  "settings_general": "General",
+  "settings_about": "About",
+  "settings_app_font": "App Font",
+  "settings_app_language": "App Language",
+  "settings_log_out": "Log Out?",
+  "settings_log_out_message": "You will need to sign in again to access your account.",
+  "common_cancel": "Cancel",
+  "common_ok": "OK",
+  "common_confirm": "Confirm"
+}

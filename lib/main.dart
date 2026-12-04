@@ -18,6 +18,8 @@ import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_portal/flutter_portal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
@@ -152,6 +154,10 @@ class MyApp extends StatelessWidget {
               ChangeNotifierProvider<SearchDataProvider>(
                 create: (final _) => SearchDataProvider(),
               ),
+              ChangeNotifierProvider<AppLocaleSettings>(
+                lazy: false,
+                create: (final _) => AppLocaleSettings(),
+              ),
               ChangeNotifierProvider<FontSettings>(
                 create: (final _) => FontSettings(),
               ),
@@ -201,37 +207,47 @@ class _RootAppState extends State<RootApp> {
           //   darkScheme = _defaultDarkColorScheme;
           // }
           return riverpod.ProviderScope(
-            child: MaterialApp.router(
-              theme: getTheme(
-                context,
-                brightness: Brightness.light,
-                colorScheme: lightScheme,
-              ),
-              darkTheme: getTheme(
-                context,
-                brightness: Brightness.dark,
-                colorScheme: darkScheme,
-              ),
-              localizationsDelegates: const <LocalizationsDelegate>[
-                DefaultMaterialLocalizations.delegate,
-                DefaultCupertinoLocalizations.delegate,
-                DefaultWidgetsLocalizations.delegate,
-              ],
-              // getTheme(context, brightness: Brightness.light),
-              // darkTheme: getTheme(context, brightness: Brightness.dark),
-              routerDelegate: customRouter.delegate(
-                deepLinkBuilder: (final PlatformDeepLink deepLink) =>
-                    DeepLink(<PageRouteInfo>[
-                  LandingLoadingRoute(
-                    initLink: deepLink.configuration.uri,
-                  ),
-                ]),
-                navigatorObservers: () => <NavigatorObserver>[
-                  ChuckerFlutter.navigatorObserver,
+            child: Consumer<AppLocaleSettings>(
+              builder: (
+                final BuildContext context,
+                final AppLocaleSettings localeSettings,
+                final Widget? _,
+              ) =>
+                  MaterialApp.router(
+                locale: localeSettings.locale,
+                theme: getTheme(
+                  context,
+                  brightness: Brightness.light,
+                  colorScheme: lightScheme,
+                ),
+                darkTheme: getTheme(
+                  context,
+                  brightness: Brightness.dark,
+                  colorScheme: darkScheme,
+                ),
+                supportedLocales: supportedAppLocales,
+                localizationsDelegates: const <LocalizationsDelegate<Object>>[
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
                 ],
-                rebuildStackOnDeepLink: true,
+                // getTheme(context, brightness: Brightness.light),
+                // darkTheme: getTheme(context, brightness: Brightness.dark),
+                routerDelegate: customRouter.delegate(
+                  deepLinkBuilder: (final PlatformDeepLink deepLink) =>
+                      DeepLink(<PageRouteInfo>[
+                    LandingLoadingRoute(
+                      initLink: deepLink.configuration.uri,
+                    ),
+                  ]),
+                  navigatorObservers: () => <NavigatorObserver>[
+                    ChuckerFlutter.navigatorObserver,
+                  ],
+                  rebuildStackOnDeepLink: true,
+                ),
+                routeInformationParser: customRouter.defaultRouteParser(),
               ),
-              routeInformationParser: customRouter.defaultRouteParser(),
             ),
           );
         },

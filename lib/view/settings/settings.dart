@@ -11,6 +11,8 @@ import 'package:diohub/common/misc/repository_card.dart';
 import 'package:diohub/utils/http_to_api.dart';
 import 'package:diohub/view/settings/widgets/color_setting_card.dart';
 import 'package:diohub/view/settings/widgets/language_setting_card.dart';
+import 'package:diohub/view/settings/widgets/locale_setting_card.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -68,9 +70,9 @@ class SettingsScreenState extends State<SettingsScreen>
           ),
           bottomPadding: 60,
           tabController: controller,
-          tabs: const <String>[
-            'General',
-            'About',
+          tabs: <String>[
+            context.l10n.t('settings_general'),
+            context.l10n.t('settings_about'),
           ],
         ),
         tabController: controller,
@@ -93,6 +95,7 @@ class _GeneralSettings extends StatelessWidget {
             const SizedBox(
               height: 8,
             ),
+            const LocaleSettingCard(),
             const FontSettingCard(),
             const ColorSettingCard(),
             const Divider(),

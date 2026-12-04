@@ -1,0 +1,15 @@
+{
+  "language_system": "跟隨系統",
+  "language_en": "英文",
+  "language_zh_cn": "簡體中文",
+  "language_zh_tw": "繁體中文",
+  "settings_general": "一般",
+  "settings_about": "關於",
+  "settings_app_font": "應用字型",
+  "settings_app_language": "應用語言",
+  "settings_log_out": "登出？",
+  "settings_log_out_message": "登出後需要重新登入才能存取你的帳號。",
+  "common_cancel": "取消",
+  "common_ok": "確定",
+  "common_confirm": "確認"
+}
