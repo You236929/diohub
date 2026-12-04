@@ -71,7 +71,7 @@ class BrowserListTile extends StatelessWidget {
                 repoName:
                     Provider.of<RepositoryProvider>(context, listen: false)
                         .data
-                        .name ,
+                        .name,
               ),
             );
           }
@@ -112,7 +112,8 @@ class BrowserListTile extends StatelessWidget {
                 Text(
                   _formatFileSize(tree.size),
                   style: context.textTheme.bodySmall?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant.withOpacity(0.7),
+                    color:
+                        context.colorScheme.onSurfaceVariant.withOpacity(0.7),
                     fontSize: 12,
                   ),
                 ),

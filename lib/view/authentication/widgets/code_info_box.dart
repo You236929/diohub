@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_countdown_timer/countdown_timer_controller.dart';
 import 'package:flutter_countdown_timer/current_remaining_time.dart';
 import 'package:flutter_countdown_timer/flutter_countdown_timer.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class CodeInfoBox extends StatefulWidget {
   const CodeInfoBox(this.deviceCodeModel, {super.key});
@@ -67,7 +68,7 @@ class CodeInfoBoxState extends State<CodeInfoBox> {
             Center(
               child: CountdownTimer(
                 controller: timerController,
-                endWidget: const Text('Time Expired.'),
+                endWidget: Text(context.l10n.t('Time Expired.')),
                 widgetBuilder: (final _, final CurrentRemainingTime? time) =>
                     Column(
                   children: <Widget>[

@@ -5,6 +5,7 @@ import 'package:diohub/common/misc/detail_tile_content.dart';
 import 'package:diohub/models/users/user_info_model.dart';
 import 'package:diohub/utils/get_date.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class AboutUser extends StatelessWidget {
   const AboutUser(this.userInfoModel, {super.key});
@@ -16,9 +17,9 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.bio != null) {
       tiles.add(
         DetailTile(
-            title: 'Bio',
+          title: 'Bio',
           child: DetailTileText(userInfoModel!.bio!),
-          ),
+        ),
       );
     }
 
@@ -27,7 +28,7 @@ class AboutUser extends StatelessWidget {
         DetailTile(
           title: 'Location',
           child: DetailTileText(userInfoModel!.location!),
-            ),
+        ),
       );
     }
 
@@ -36,7 +37,7 @@ class AboutUser extends StatelessWidget {
         DetailTile(
           title: 'Company',
           child: DetailTileText(userInfoModel!.company!),
-              ),
+        ),
       );
     }
 
@@ -48,7 +49,7 @@ class AboutUser extends StatelessWidget {
             getDate(
               userInfoModel!.createdAt.toString(),
               shorten: false,
-              ),
+            ),
           ),
         ),
       );
@@ -63,10 +64,10 @@ class AboutUser extends StatelessWidget {
     if (userInfoModel!.email != null) {
       tiles.add(
         DetailTile(
-            title: 'Email',
-            onTap: () async =>
-                URLActions(uri: Uri.parse('mailto:${userInfoModel!.email}'))
-                    .launchURL(),
+          title: 'Email',
+          onTap: () async =>
+              URLActions(uri: Uri.parse('mailto:${userInfoModel!.email}'))
+                  .launchURL(),
           child: DetailTileText(userInfoModel!.email!),
         ),
       );
@@ -81,18 +82,19 @@ class AboutUser extends StatelessWidget {
               'https://twitter.com/${userInfoModel!.twitterUsername}',
             ),
           ).launchURL(),
-          child: DetailTileText('@${userInfoModel!.twitterUsername}'),
-          ),
+          child: DetailTileText(
+              context.l10n.t('@${userInfoModel!.twitterUsername}')),
+        ),
       );
     }
 
     if (userInfoModel!.blog?.isNotEmpty ?? false) {
       tiles.add(
         DetailTile(
-            title: 'Blog',
-            onTap: URLActions(uri: Uri.parse(userInfoModel!.blog!)).launchURL,
+          title: 'Blog',
+          onTap: URLActions(uri: Uri.parse(userInfoModel!.blog!)).launchURL,
           child: DetailTileText(userInfoModel!.blog!),
-          ),
+        ),
       );
     }
 
@@ -109,11 +111,11 @@ class AboutUser extends StatelessWidget {
     final expandableTiles = _buildExpandableTiles(context);
 
     if (alwaysVisibleTiles.isEmpty && expandableTiles.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(16.0),
-          child: Text('No information available'),
-          ),
+          child: Text(context.l10n.t('No information available')),
+        ),
       );
     }
 

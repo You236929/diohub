@@ -158,7 +158,8 @@ class _YearHighlightItem extends StatelessWidget {
                 if (highlight.totalCommitContributions > 0)
                   ContributionInfoChip.commits(
                     count: highlight.totalCommitContributions,
-                    repoCount: highlight.totalRepositoriesWithContributedCommits,
+                    repoCount:
+                        highlight.totalRepositoriesWithContributedCommits,
                     onTap: onChipTap != null
                         ? () => onChipTap!(ContributionChipType.commits)
                         : null,

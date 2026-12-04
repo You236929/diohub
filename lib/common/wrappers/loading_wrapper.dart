@@ -1,5 +1,6 @@
 import 'package:diohub/common/misc/loading_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 enum PageStatus { loading, loaded, error }
 
@@ -28,7 +29,7 @@ class LoadingWrapper extends StatelessWidget {
       case PageStatus.error:
         return errorBuilder != null
             ? errorBuilder!(context)
-            : const Text('Something went wrong.');
+            : Text(context.l10n.t('Something went wrong.'));
     }
   }
 }

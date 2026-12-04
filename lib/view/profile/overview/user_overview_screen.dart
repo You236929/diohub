@@ -8,6 +8,7 @@ import 'package:diohub/models/users/user_info_model.dart';
 import 'package:diohub/utils/to_hex_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class UserOverviewScreen extends StatelessWidget {
   const UserOverviewScreen(
@@ -32,8 +33,8 @@ class UserOverviewScreen extends StatelessWidget {
                 if (pinnedItems.isEmpty) {
                   return InfoCard.children(
                     title: 'Pinned Repos',
-                    children: const <Widget>[
-                      Text('No Pinned items.'),
+                    children: <Widget>[
+                      Text(context.l10n.t('No Pinned items.')),
                     ],
                   );
                 }

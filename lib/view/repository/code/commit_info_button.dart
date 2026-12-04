@@ -85,7 +85,8 @@ class CommitInfoButton extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: context.colorScheme.surfaceContainerHighest,
-                  borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                  borderRadius:
+                      Theme.of(context).surfaceStyle.borderRadiusMedium(),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

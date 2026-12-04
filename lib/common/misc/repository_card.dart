@@ -267,7 +267,7 @@ class RepositoryCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                       LanguageIndicator(
+                      LanguageIndicator(
                         repo!.language,
                       ),
                       if (hasStars)
@@ -297,10 +297,10 @@ class RepositoryCard extends StatelessWidget {
                   ),
                   SizedBox(height: 4),
                   Wrap(
-                    spacing: 12,runSpacing: 4,
+                    spacing: 12,
+                    runSpacing: 4,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: <Widget>[
-      
                       if (hasContributions)
                         Container(
                           padding: const EdgeInsets.symmetric(

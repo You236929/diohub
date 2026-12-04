@@ -88,8 +88,8 @@ class NewWidget extends StatelessWidget {
                     headerSliverBuilder: (final BuildContext context,
                             final bool innerBoxIsScrolled) =>
                         <Widget>[
-                      const SliverAppBar(
-                        title: Text('ajhs jhads '),
+                      SliverAppBar(
+                        title: Text(context.l10n.t('ajhs jhads ')),
                         expandedHeight: 500,
                       ),
                     ],

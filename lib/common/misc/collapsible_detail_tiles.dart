@@ -142,11 +142,12 @@ class _CollapsibleDetailTilesState extends State<CollapsibleDetailTiles> {
         }
 
         // Calculate if there are hidden alwaysVisibleTiles
-        final bool hasHiddenAlwaysVisible = widget.visibilityConfig.useWidthBasedVisibility
-            ? visibleTiles.length < widget.alwaysVisibleTiles.length
-            : widget.visibilityConfig.defaultVisibleCount != null
+        final bool hasHiddenAlwaysVisible =
+            widget.visibilityConfig.useWidthBasedVisibility
                 ? visibleTiles.length < widget.alwaysVisibleTiles.length
-                : false;
+                : widget.visibilityConfig.defaultVisibleCount != null
+                    ? visibleTiles.length < widget.alwaysVisibleTiles.length
+                    : false;
 
         return HighlightedContainer(
           highlightColor: context.colorScheme.primary.withOpacity(0.4),
@@ -154,84 +155,91 @@ class _CollapsibleDetailTilesState extends State<CollapsibleDetailTiles> {
           borderWidth: 2.0,
           size: BorderRadiusSize.medium,
           child: Card(
-          color: Color.lerp(
-            context.colorScheme.surfaceContainer,
-            Colors.black,
-            0.1,
-          ),
-          elevation: 0,
-          margin: EdgeInsets.zero,
-          shape: SurfaceShapeResolver.shape(
-            context,
-            size: BorderRadiusSize.medium,
-          ),
-          child: AnimatedSize(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-            child: Column(
-              children: [
-                // Visible tiles
-                ...visibleTiles.asMap().entries.map((entry) {
-                  final int index = entry.key;
-                  final Widget tile = entry.value;
+            color: Color.lerp(
+              context.colorScheme.surfaceContainer,
+              Colors.black,
+              0.1,
+            ),
+            elevation: 0,
+            margin: EdgeInsets.zero,
+            shape: SurfaceShapeResolver.shape(
+              context,
+              size: BorderRadiusSize.medium,
+            ),
+            child: AnimatedSize(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              child: Column(
+                children: [
+                  // Visible tiles
+                  ...visibleTiles.asMap().entries.map((entry) {
+                    final int index = entry.key;
+                    final Widget tile = entry.value;
                     final bool isLastTile = index == visibleTiles.length - 1;
                     // Never show divider after the last tile
-                  return Column(
-                    children: [
-                      tile,
+                    return Column(
+                      children: [
+                        tile,
                         if (!isLastTile)
-                        Divider(
-                          height: 1,
-                          thickness: 1,
-                          indent: 12,
-                          endIndent: 12,
-                          color: context.colorScheme.outlineVariant.withOpacity(0.3),
-                        ),
-                    ],
-                  );
-                }).toList(),
-                // Expand button (only show if there are expandable tiles or hidden alwaysVisibleTiles)
-                  if (widget.expandableTiles.isNotEmpty || hasHiddenAlwaysVisible) ...[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Material(
-                        color: Color.lerp(
-                          context.colorScheme.surfaceContainer,
-                          Colors.black,
-                          0.1,
-                        ),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
-                        child: InkWell(
-                          onTap: () {
-                            setState(() {
-                              _showAllTiles = !_showAllTiles;
-                            });
-                            widget.onExpandChanged?.call(_showAllTiles);
-                          },
-                          borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            child: AnimatedRotation(
-                              duration: const Duration(milliseconds: 300),
-                              turns: _showAllTiles ? 0.5 : 0,
-                              child: Icon(
-                                Icons.expand_more_rounded,
-                                size: 14,
-                                color: context.colorScheme.onSurfaceVariant,
+                          Divider(
+                            height: 1,
+                            thickness: 1,
+                            indent: 12,
+                            endIndent: 12,
+                            color: context.colorScheme.outlineVariant
+                                .withOpacity(0.3),
+                          ),
+                      ],
+                    );
+                  }).toList(),
+                  // Expand button (only show if there are expandable tiles or hidden alwaysVisibleTiles)
+                  if (widget.expandableTiles.isNotEmpty ||
+                      hasHiddenAlwaysVisible) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 4, horizontal: 12),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Material(
+                          color: Color.lerp(
+                            context.colorScheme.surfaceContainer,
+                            Colors.black,
+                            0.1,
+                          ),
+                          borderRadius: Theme.of(context)
+                              .surfaceStyle
+                              .borderRadiusMedium(),
+                          child: InkWell(
+                            onTap: () {
+                              setState(() {
+                                _showAllTiles = !_showAllTiles;
+                              });
+                              widget.onExpandChanged?.call(_showAllTiles);
+                            },
+                            borderRadius: Theme.of(context)
+                                .surfaceStyle
+                                .borderRadiusMedium(),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              child: AnimatedRotation(
+                                duration: const Duration(milliseconds: 300),
+                                turns: _showAllTiles ? 0.5 : 0,
+                                child: Icon(
+                                  Icons.expand_more_rounded,
+                                  size: 14,
+                                  color: context.colorScheme.onSurfaceVariant,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
               ),
             ),
           ),
@@ -244,32 +252,34 @@ class _CollapsibleDetailTilesState extends State<CollapsibleDetailTiles> {
   List<Widget> _calculateVisibleTiles(BoxConstraints constraints) {
     final config = widget.visibilityConfig;
     final allAlwaysVisible = widget.alwaysVisibleTiles;
-    
+
     if (allAlwaysVisible.isEmpty) {
       return [];
     }
 
     // Use minVisiblePerRow if specified, otherwise use minVisibleTiles
     final minPerRow = config.minVisiblePerRow ?? config.minVisibleTiles;
-    
+
     // Ensure min <= max for clamp to work correctly
-    final int safeMinPerRow = minPerRow < allAlwaysVisible.length ? minPerRow : allAlwaysVisible.length;
+    final int safeMinPerRow = minPerRow < allAlwaysVisible.length
+        ? minPerRow
+        : allAlwaysVisible.length;
 
     // Calculate how many tiles fit based on width
     final int tilesThatFit = (constraints.maxWidth / config.tileWidth)
         .floor()
         .clamp(safeMinPerRow, allAlwaysVisible.length);
-    
+
     // Apply maxVisibleTiles limit if set
     final int maxVisible = config.maxVisibleTiles != null
-        ? (config.maxVisibleTiles! < allAlwaysVisible.length 
-            ? config.maxVisibleTiles! 
+        ? (config.maxVisibleTiles! < allAlwaysVisible.length
+            ? config.maxVisibleTiles!
             : allAlwaysVisible.length)
         : allAlwaysVisible.length;
-    final int safeMaxVisible = maxVisible < safeMinPerRow ? safeMinPerRow : maxVisible;
+    final int safeMaxVisible =
+        maxVisible < safeMinPerRow ? safeMinPerRow : maxVisible;
     final int visibleCount = tilesThatFit.clamp(safeMinPerRow, safeMaxVisible);
-    
+
     return allAlwaysVisible.take(visibleCount).toList();
   }
 }
-

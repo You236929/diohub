@@ -6,6 +6,7 @@ import 'package:diohub/common/misc/loading_indicator.dart';
 import 'package:diohub/providers/base_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 typedef ErrorBuilder = Widget Function(BuildContext context, Object error);
 typedef ChildBuilder<T> = Widget Function(BuildContext context, T value);
@@ -105,7 +106,7 @@ class ProviderLoadingProgressWrapperState<T extends BaseDataProvider<dynamic>>
                           final T provider = context.provider<T>(listen: false);
                           return provider.loadData();
                         },
-                        child: const Text('Retry'),
+                        child: Text(context.l10n.t('Retry')),
                       ),
                     ],
                   ),

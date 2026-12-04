@@ -70,31 +70,34 @@ class FileTreeViewNotifier extends Notifier<FileTreeViewState> {
   /// Build directory tree structure
   Map<String, dynamic> _buildDirectoryTree(List<FileElement> files) {
     final root = <String, dynamic>{};
-    
+
     for (final file in files) {
       final filename = file.filename ?? '';
       final pathParts = filename.split('/');
-      
+
       if (pathParts.length == 1) {
         // Root level file - skip
         continue;
       }
-      
+
       // File in a directory
       Map<String, dynamic> current = root;
       for (int i = 0; i < pathParts.length - 1; i++) {
         final dirName = pathParts[i];
-        current = current.putIfAbsent(dirName, () => <String, dynamic>{}) as Map<String, dynamic>;
+        current = current.putIfAbsent(dirName, () => <String, dynamic>{})
+            as Map<String, dynamic>;
       }
     }
-    
+
     return root;
   }
 
   /// Collect all directory paths recursively
-  void _collectAllPaths(Map<String, dynamic> node, String currentPath, Set<String> paths) {
+  void _collectAllPaths(
+      Map<String, dynamic> node, String currentPath, Set<String> paths) {
     for (final entry in node.entries) {
-      final newPath = currentPath.isEmpty ? entry.key : '$currentPath/${entry.key}';
+      final newPath =
+          currentPath.isEmpty ? entry.key : '$currentPath/${entry.key}';
       paths.add(newPath);
       if (entry.value is Map) {
         _collectAllPaths(entry.value as Map<String, dynamic>, newPath, paths);
@@ -132,7 +135,7 @@ class FileTreeViewNotifier extends Notifier<FileTreeViewState> {
 
 /// Provider for FileTreeView state
 /// Uses a family provider keyed by files list identity
-final fileTreeViewProvider = NotifierProvider.family<FileTreeViewNotifier, FileTreeViewState, List<FileElement>>(
+final fileTreeViewProvider = NotifierProvider.family<FileTreeViewNotifier,
+    FileTreeViewState, List<FileElement>>(
   (List<FileElement> files) => FileTreeViewNotifier(files),
 );
-

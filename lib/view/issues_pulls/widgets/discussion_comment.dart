@@ -18,6 +18,7 @@ import 'package:flutter_material_design_icons/flutter_material_design_icons.dart
 import 'package:provider/provider.dart';
 import 'package:pull_down_button/pull_down_button.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class BaseComment extends StatefulWidget {
   const BaseComment({
@@ -284,7 +285,9 @@ class BaseCommentState extends State<BaseComment> {
                             ),
                             decoration: BoxDecoration(
                               color: badgeColor?.withOpacity(0.6),
-                              borderRadius: Theme.of(context).surfaceStyle.borderRadiusSoft(),
+                              borderRadius: Theme.of(context)
+                                  .surfaceStyle
+                                  .borderRadiusSoft(),
                             ),
                             child: Text(
                               str ?? '',
@@ -367,9 +370,9 @@ class _SelectAndCopyState extends State<SelectAndCopy> {
             onPressed: () {
               Navigator.pop(context);
             },
-            child: const Padding(
+            child: Padding(
               padding: EdgeInsets.all(8),
-              child: Text('Cancel'),
+              child: Text(context.l10n.t('Cancel')),
             ),
           ),
           MaterialButton(
@@ -381,9 +384,9 @@ class _SelectAndCopyState extends State<SelectAndCopy> {
                     }
                   }
                 : null,
-            child: const Padding(
+            child: Padding(
               padding: EdgeInsets.all(8),
-              child: Text('Copy'),
+              child: Text(context.l10n.t('Copy')),
             ),
           ),
           if (widget.onQuote != null)
@@ -396,9 +399,9 @@ class _SelectAndCopyState extends State<SelectAndCopy> {
                       widget.onQuote!();
                     }
                   : null,
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(8),
-                child: Text('Quote'),
+                child: Text(context.l10n.t('Quote')),
               ),
             ),
         ],

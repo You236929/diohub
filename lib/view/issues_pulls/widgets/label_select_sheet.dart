@@ -4,6 +4,7 @@ import 'package:diohub/common/wrappers/infinite_scroll_wrapper.dart';
 import 'package:diohub/models/issues/issue_model.dart';
 import 'package:diohub/services/issues/issues_service.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class LabelSelectSheet extends StatefulWidget {
   const LabelSelectSheet({
@@ -54,7 +55,7 @@ class LabelSelectSheetState extends State<LabelSelectSheet> {
                   rethrow;
                 }
               },
-              child: const Text('Apply'),
+              child: Text(context.l10n.t('Apply')),
             ),
           ),
           const SizedBox(

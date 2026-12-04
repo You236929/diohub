@@ -4,6 +4,7 @@ import 'package:diohub/providers/commits/commit_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ChangedFiles extends StatefulWidget {
   const ChangedFiles({super.key});
@@ -20,10 +21,10 @@ class ChangedFilesState extends State<ChangedFiles> {
     final List<FileElement>? files = provider.files;
 
     if (files == null || files.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('No changed files available'),
+          child: Text(context.l10n.t('No changed files available')),
         ),
       );
     }

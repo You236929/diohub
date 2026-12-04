@@ -57,8 +57,8 @@ Widget buildRepositoryStats(
         0.1,
       ),
       borderRadius: Theme.of(context).surfaceStyle.borderRadius(
-        size: BorderRadiusSize.medium,
-      ),
+            size: BorderRadiusSize.medium,
+          ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -182,13 +182,13 @@ Widget _buildStatItem(
     color:
         Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.2),
     borderRadius: Theme.of(context).surfaceStyle.borderRadius(
-      size: BorderRadiusSize.small,
-    ),
+          size: BorderRadiusSize.small,
+        ),
     child: InkWell(
       onTap: onTap,
       borderRadius: Theme.of(context).surfaceStyle.borderRadius(
-        size: BorderRadiusSize.small,
-      ),
+            size: BorderRadiusSize.small,
+          ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
         child: Column(

@@ -72,13 +72,13 @@ String getIssueAction({
     final createdDiff = issue.createdAt != null
         ? (occurredAt.difference(issue.createdAt!).inHours).abs()
         : double.infinity;
-    
+
     // If occurredAt is closer to closedAt than createdAt, it was closed
     if (closedDiff < createdDiff && closedDiff < 24) {
       return 'closed';
     }
   }
-  
+
   // Default to opened (either createdAt is closer, or closedAt not available)
   if (issue.createdAt != null) {
     final createdDiff = (occurredAt.difference(issue.createdAt!).inHours).abs();
@@ -86,7 +86,7 @@ String getIssueAction({
       return 'opened';
     }
   }
-  
+
   // Fallback to current state if dates don't match
   return issue.state == 'CLOSED' ? 'closed' : 'opened';
 }
@@ -104,20 +104,20 @@ String getPullRequestAction({
       return 'merged';
     }
   }
-  
+
   // Check closedAt
   if (pr.closedAt != null) {
     final closedDiff = (occurredAt.difference(pr.closedAt!).inHours).abs();
     final createdDiff = pr.createdAt != null
         ? (occurredAt.difference(pr.createdAt!).inHours).abs()
         : double.infinity;
-    
+
     // If occurredAt is closer to closedAt than createdAt, it was closed
     if (closedDiff < createdDiff && closedDiff < 24) {
       return 'closed';
     }
   }
-  
+
   // Default to opened (either createdAt is closer, or other dates not available)
   if (pr.createdAt != null) {
     final createdDiff = (occurredAt.difference(pr.createdAt!).inHours).abs();
@@ -125,7 +125,7 @@ String getPullRequestAction({
       return 'opened';
     }
   }
-  
+
   // Fallback to current state if dates don't match
   if (pr.merged) return 'merged';
   if (pr.state == 'CLOSED') return 'closed';
@@ -159,4 +159,3 @@ Color getPullRequestActionColor({
       return Colors.green;
   }
 }
-

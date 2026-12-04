@@ -17,7 +17,7 @@ class LanguageIndicator extends StatelessWidget {
     if (language == null || language!.isEmpty) {
       return const SizedBox.shrink();
     }
-    
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[

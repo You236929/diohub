@@ -24,25 +24,25 @@ class TimelineCommitContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-          // Show repository cards for each repo
-          ...commitData.repositories.map((repoInfo) {
-            // Use existing repoData if available, otherwise create from basic info
-            final repoCardData = repoInfo.repoData ??
-                RepoCardDataModel(
-                  name: repoInfo.name,
-                  url: repoInfo.url,
-                );
+        // Show repository cards for each repo
+        ...commitData.repositories.map((repoInfo) {
+          // Use existing repoData if available, otherwise create from basic info
+          final repoCardData = repoInfo.repoData ??
+              RepoCardDataModel(
+                name: repoInfo.name,
+                url: repoInfo.url,
+              );
 
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: RepositoryCard(
-                repoCardData,
-                contributionCount: repoInfo.count, // Commit count
-                withBackground: false,
-              ),
-            );
-          }),
-        ],
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: RepositoryCard(
+              repoCardData,
+              contributionCount: repoInfo.count, // Commit count
+              withBackground: false,
+            ),
+          );
+        }),
+      ],
     );
   }
 }

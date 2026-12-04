@@ -162,7 +162,8 @@ class ActivityOverviewSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         ...displayRepos.map((repo) {
-          final repoCardData = RepoCardDataModel.fromGraphQL(repo.graphQLRepository);
+          final repoCardData =
+              RepoCardDataModel.fromGraphQL(repo.graphQLRepository);
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: BorderedContainer(
@@ -271,7 +272,8 @@ class ActivityOverviewSection extends StatelessWidget {
         itemCount: repositories.length,
         itemBuilder: (context, index) {
           final repo = repositories[index];
-          final repoCardData = RepoCardDataModel.fromGraphQL(repo.graphQLRepository);
+          final repoCardData =
+              RepoCardDataModel.fromGraphQL(repo.graphQLRepository);
           return Padding(
             padding: EdgeInsets.only(
               bottom: index < repositories.length - 1 ? 12 : 0,
@@ -305,145 +307,147 @@ class ActivityOverviewSectionLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth < 600) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Contributed to section
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ShimmerWidget.container(
-                      height: 16,
-                      width: 120,
-                      borderRadius: Theme.of(context)
-                          .surfaceStyle
-                          .borderRadius(size: BorderRadiusSize.small),
-                    ),
-                    const SizedBox(height: 8),
-                    ...List.generate(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 600) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Contributed to section
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ShimmerWidget.container(
+                        height: 16,
+                        width: 120,
+                        borderRadius: Theme.of(context)
+                            .surfaceStyle
+                            .borderRadius(size: BorderRadiusSize.small),
+                      ),
+                      const SizedBox(height: 8),
+                      ...List.generate(
                         4,
                         (index) => Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: Row(
-                                children: [
-                                  ShimmerWidget.container(
-                                    height: 14,
-                                    width: 14,
-                                    borderRadius: Theme.of(context)
-                                        .surfaceStyle
-                                        .borderRadius(
-                                            size: BorderRadiusSize.small,),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  ShimmerWidget.container(
-                                    height: 14,
-                                    width: 150,
-                                    borderRadius: Theme.of(context)
-                                        .surfaceStyle
-                                        .borderRadius(
-                                            size: BorderRadiusSize.small,),
-                                  ),
-                                ],
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            children: [
+                              ShimmerWidget.container(
+                                height: 14,
+                                width: 14,
+                                borderRadius:
+                                    Theme.of(context).surfaceStyle.borderRadius(
+                                          size: BorderRadiusSize.small,
+                                        ),
                               ),
-                            ),),
-                  ],
+                              const SizedBox(width: 6),
+                              ShimmerWidget.container(
+                                height: 14,
+                                width: 150,
+                                borderRadius:
+                                    Theme.of(context).surfaceStyle.borderRadius(
+                                          size: BorderRadiusSize.small,
+                                        ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Radar chart shimmer
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ShimmerWidget.container(
+                        height: 16,
+                        width: 100,
+                        borderRadius: Theme.of(context)
+                            .surfaceStyle
+                            .borderRadius(size: BorderRadiusSize.small),
+                      ),
+                      const SizedBox(height: 12),
+                      ShimmerWidget.container(
+                        height: 150,
+                        borderRadius: Theme.of(context)
+                            .surfaceStyle
+                            .borderRadius(size: BorderRadiusSize.small),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ShimmerWidget.container(
+                        height: 16,
+                        width: 120,
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                      ),
+                      const SizedBox(height: 8),
+                      ...List.generate(
+                        4,
+                        (index) => Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            children: [
+                              ShimmerWidget.container(
+                                height: 14,
+                                width: 14,
+                                borderRadius:
+                                    Theme.of(context).surfaceStyle.borderRadius(
+                                          size: BorderRadiusSize.small,
+                                        ),
+                              ),
+                              const SizedBox(width: 6),
+                              ShimmerWidget.container(
+                                height: 14,
+                                width: 150,
+                                borderRadius:
+                                    Theme.of(context).surfaceStyle.borderRadius(
+                                          size: BorderRadiusSize.small,
+                                        ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 16),
-                // Radar chart shimmer
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ShimmerWidget.container(
-                      height: 16,
-                      width: 100,
-                      borderRadius: Theme.of(context)
-                          .surfaceStyle
-                          .borderRadius(size: BorderRadiusSize.small),
-                    ),
-                    const SizedBox(height: 12),
-                    ShimmerWidget.container(
-                      height: 150,
-                      borderRadius: Theme.of(context)
-                          .surfaceStyle
-                          .borderRadius(size: BorderRadiusSize.small),
-                    ),
-                  ],
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ShimmerWidget.container(
+                        height: 16,
+                        width: 100,
+                        borderRadius: Theme.of(context)
+                            .surfaceStyle
+                            .borderRadius(size: BorderRadiusSize.small),
+                      ),
+                      const SizedBox(height: 12),
+                      ShimmerWidget.container(
+                        height: 150,
+                        borderRadius: Theme.of(context)
+                            .surfaceStyle
+                            .borderRadius(size: BorderRadiusSize.small),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             );
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ShimmerWidget.container(
-                      height: 16,
-                      width: 120,
-                      borderRadius:
-                          Theme.of(context).surfaceStyle.borderRadiusSmall(),
-                    ),
-                    const SizedBox(height: 8),
-                    ...List.generate(
-                        4,
-                        (index) => Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: Row(
-                                children: [
-                                  ShimmerWidget.container(
-                                    height: 14,
-                                    width: 14,
-                                    borderRadius: Theme.of(context)
-                                        .surfaceStyle
-                                        .borderRadius(
-                                            size: BorderRadiusSize.small,),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  ShimmerWidget.container(
-                                    height: 14,
-                                    width: 150,
-                                    borderRadius: Theme.of(context)
-                                        .surfaceStyle
-                                        .borderRadius(
-                                            size: BorderRadiusSize.small,),
-                                  ),
-                                ],
-                              ),
-                            ),),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ShimmerWidget.container(
-                      height: 16,
-                      width: 100,
-                      borderRadius: Theme.of(context)
-                          .surfaceStyle
-                          .borderRadius(size: BorderRadiusSize.small),
-                    ),
-                    const SizedBox(height: 12),
-                    ShimmerWidget.container(
-                      height: 150,
-                      borderRadius: Theme.of(context)
-                          .surfaceStyle
-                          .borderRadius(size: BorderRadiusSize.small),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
+          },
+        ),
+      );
 }

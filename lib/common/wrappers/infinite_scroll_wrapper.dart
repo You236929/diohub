@@ -165,8 +165,9 @@ class InfiniteScrollWrapperState<T> extends State<InfiniteScrollWrapper<T>> {
   @override
   Widget build(final BuildContext context) {
     // Fetch overlap handle from NestedScrollView if available
-    final SliverOverlapAbsorberHandle overlapHandle = NestedScrollView.sliverOverlapAbsorberHandleFor(context);
-    
+    final SliverOverlapAbsorberHandle overlapHandle =
+        NestedScrollView.sliverOverlapAbsorberHandleFor(context);
+
     Widget scrollView(final ScrollViewProperties? properties) {
       final ScrollPhysics physics = widget.disableScroll
           ? const NeverScrollableScrollPhysics()
@@ -260,7 +261,12 @@ class _InfinitePagination<T> extends StatefulWidget {
     required this.filterFn,
     required this.controller,
     required this.firstPageLoadingBuilder,
-    required this.pageNumber, required this.pageSize, required this.padding, required this.separatorBuilder, required this.listEndIndicator, this.emptyBuilder,
+    required this.pageNumber,
+    required this.pageSize,
+    required this.padding,
+    required this.separatorBuilder,
+    required this.listEndIndicator,
+    this.emptyBuilder,
     super.key,
   });
 
@@ -323,9 +329,7 @@ class _InfinitePaginationState<T> extends State<_InfinitePagination<T>> {
     setupController();
     pageNumber = widget.pageNumber;
     _pagingController = PagingController<int, _ListItem<T>>(
-      value: PagingState<int, _ListItem<T>>(
-        
-      ),
+      value: PagingState<int, _ListItem<T>>(),
       fetchPage: _fetchPage,
       getNextPageKey: (final PagingState<int, _ListItem<T>> state) {
         // If no pages loaded yet, return 0 for first page
@@ -418,7 +422,8 @@ class _InfinitePaginationState<T> extends State<_InfinitePagination<T>> {
   Widget build(final BuildContext context) =>
       ValueListenableBuilder<PagingState<int, _ListItem<T>>>(
         valueListenable: _pagingController,
-        builder: (final BuildContext context, final PagingState<int, _ListItem<T>> state, final _) =>
+        builder: (final BuildContext context,
+                final PagingState<int, _ListItem<T>> state, final _) =>
             PagedSliverList<int, _ListItem<T>>.separated(
           state: state,
           fetchNextPage: _pagingController.fetchNextPage,
@@ -442,7 +447,8 @@ class _InfinitePaginationState<T> extends State<_InfinitePagination<T>> {
               // Check if we're still in initial load phase (no items animated yet OR all animated items are first page)
               final bool isInitialLoadPhase = _animatedItems.isEmpty ||
                   (_animatedItems.isNotEmpty &&
-                      _animatedItems.every((final int i) => i < widget.pageSize));
+                      _animatedItems
+                          .every((final int i) => i < widget.pageSize));
 
               // Animate if: not already animated AND (is refresh OR is first page in initial load phase)
               final bool shouldAnimate = !_animatedItems.contains(index) &&
@@ -460,9 +466,10 @@ class _InfinitePaginationState<T> extends State<_InfinitePagination<T>> {
               final List<_ListItem<T>>? items = state.items;
               final T? previousItem =
                   index > 0 && items != null ? items[index - 1].item : null;
-              final T? nextItem = index < (items?.length ?? 0) - 1 && items != null
-                  ? items[index + 1].item
-                  : null;
+              final T? nextItem =
+                  index < (items?.length ?? 0) - 1 && items != null
+                      ? items[index + 1].item
+                      : null;
 
               return Column(
                 children: <Widget>[
@@ -625,7 +632,10 @@ class _FirstPageExceptionIndicator extends StatelessWidget {
 /// Widget that animates items in with a staggered delay
 class _StaggeredAnimatedItem extends StatefulWidget {
   const _StaggeredAnimatedItem({
-    required this.index, required this.shouldAnimate, required this.child, super.key,
+    required this.index,
+    required this.shouldAnimate,
+    required this.child,
+    super.key,
   });
 
   final int index;
@@ -697,10 +707,10 @@ class _StaggeredAnimatedItemState extends State<_StaggeredAnimatedItem>
 
   @override
   Widget build(final BuildContext context) => FadeTransition(
-      opacity: _fadeAnimation,
-      child: SlideTransition(
-        position: _slideAnimation,
-        child: widget.child,
-      ),
-    );
+        opacity: _fadeAnimation,
+        child: SlideTransition(
+          position: _slideAnimation,
+          child: widget.child,
+        ),
+      );
 }

@@ -67,7 +67,6 @@ class RepositoryScreenState extends DeepLinkWidgetState<RepositoryScreen>
 
   // final ScrollController scrollController = ScrollController();
   late String? initBranch;
- 
 
   @override
   void handleDeepLink(final PathData deepLinkData) {
@@ -97,7 +96,6 @@ class RepositoryScreenState extends DeepLinkWidgetState<RepositoryScreen>
     // is being set in handleDeepLink()!
     _setupProviders();
   }
-
 
   /// Helper method to centralize tab state information
   TabState _getTabState(String currentTab) {
@@ -231,9 +229,7 @@ class RepositoryScreenState extends DeepLinkWidgetState<RepositoryScreen>
                                 subtitle: ownerLogin,
                                 scrollNotificationNotifier:
                                     scrollNotificationNotifier,
-                                onExpandChanged: (isExpanded) {
-                                  
-                                },
+                                onExpandChanged: (isExpanded) {},
                               );
                             },
                           );
@@ -260,7 +256,6 @@ class RepositoryScreenState extends DeepLinkWidgetState<RepositoryScreen>
                               bottom: AnimatedTabBar(
                                 showTabBar: tabController.activeLength > 1,
                                 tabBar: tabs,
-                             
                               ),
                               body: loading
                                   ? const Center(

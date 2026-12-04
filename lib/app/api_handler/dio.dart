@@ -318,7 +318,7 @@ abstract class BaseAPIHandler {
     // Log the request in the console if `apiLogSettings` is not null.
     final APILoggingSettings? logSettings =
         // apiLogSettings ??
-         defaultAPILogSettings;
+        defaultAPILogSettings;
     dio.interceptors.add(
       ChuckerDioInterceptor(),
     );

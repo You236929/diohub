@@ -21,9 +21,9 @@ class TimelineIssueContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
           // Issue card (without description for timeline)
           IssueListCard(
             issueData,
@@ -43,7 +43,8 @@ class TimelineIssueContent extends StatelessWidget {
                     .colorScheme
                     .surfaceVariant
                     .withOpacity(0.3),
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                borderRadius:
+                    Theme.of(context).surfaceStyle.borderRadiusMedium(),
                 border: Border.all(
                   color: Theme.of(context)
                       .colorScheme
@@ -68,7 +69,8 @@ class TimelineIssueContent extends StatelessWidget {
                     .colorScheme
                     .surfaceVariant
                     .withOpacity(0.3),
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                borderRadius:
+                    Theme.of(context).surfaceStyle.borderRadiusMedium(),
                 border: Border.all(
                   color: Theme.of(context)
                       .colorScheme
@@ -85,5 +87,5 @@ class TimelineIssueContent extends StatelessWidget {
           ],
           SizedBox(height: 4),
         ],
-    );
+      );
 }

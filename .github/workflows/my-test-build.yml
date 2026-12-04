@@ -13,7 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "发布 Release 的 Tag（留空则只上传构建产物）"
+        description: "发布 Release 的 Tag（留空则自动用 build-<run_number>）"
+        required: false
+      client_id:
+        description: "GitHub OAuth Client ID（留空则用仓库 secret GITHUB_CLIENT_ID）"
+        required: false
+      client_secret:
+        description: "GitHub OAuth Client Secret（留空则用仓库 secret GITHUB_CLIENT_SECRET）"
         required: false
   repository_dispatch:
   watch:
@@ -151,23 +157,15 @@ jobs:
           storeFile=upload-keystore.jks
           EOF
 
-      - name: 生成私有 keys
-        env:
-          GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
-          GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
-        run: |
-          set -euo pipefail
-          # lib/app/keys.dart 在 .gitignore 里（存放 OAuth 应用凭据），签出后不存在。
-          cat > lib/app/keys.dart <<EOF
-          class PrivateKeys {
-            static const String clientID = '${GITHUB_CLIENT_ID}';
-            static const String clientSecret = '${GITHUB_CLIENT_SECRET}';
-          }
-          EOF
-
       - name: 打包 APK
+        env:
+          GITHUB_CLIENT_ID: ${{ github.event.inputs.client_id || secrets.GITHUB_CLIENT_ID }}
+          GITHUB_CLIENT_SECRET: ${{ github.event.inputs.client_secret || secrets.GITHUB_CLIENT_SECRET }}
         run: |
           set -euo pipefail
+          if [ -z "${GITHUB_CLIENT_ID:-}" ]; then
+            echo "::warning::未提供 GITHUB_CLIENT_ID，登录页会用空 client id（OAuth 登录会失败）"
+          fi
           # 依赖下载偶发 429/超时，失败重试最多 5 次。
           for attempt in 1 2 3 4 5; do
             echo "第 ${attempt} 次尝试"
@@ -176,7 +174,9 @@ jobs:
               --flavor ${{ needs.prepare.outputs.flavor }} \
               --split-per-abi \
               --target-platform=${{ matrix.platform }} \
-              --build-name=${{ needs.prepare.outputs.version }} && exit 0
+              --build-name=${{ needs.prepare.outputs.version }} \
+              --dart-define=GITHUB_CLIENT_ID="${GITHUB_CLIENT_ID:-}" \
+              --dart-define=GITHUB_CLIENT_SECRET="${GITHUB_CLIENT_SECRET:-}" && exit 0
             echo "构建失败，30 秒后重试"
             sleep 30
           done

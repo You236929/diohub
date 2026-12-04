@@ -4,6 +4,7 @@ import 'package:diohub/common/search_overlay/filters.dart';
 import 'package:diohub/style/text_field_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class RangePicker extends StatefulWidget {
   const RangePicker({required this.onAdded, required this.queryType, super.key})
@@ -217,9 +218,9 @@ class RangePickerState extends State<RangePicker> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       if (isRanged)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.all(8),
-                          child: Text('From'),
+                          child: Text(context.l10n.t('From')),
                         ),
                       if (isRanged)
                         SizeExpandedSection(
@@ -248,9 +249,9 @@ class RangePickerState extends State<RangePicker> {
                           ),
                         ),
                       if (isRanged)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.all(8),
-                          child: Text('To'),
+                          child: Text(context.l10n.t('To')),
                         ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -284,7 +285,7 @@ class RangePickerState extends State<RangePicker> {
                   padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8),
                   child: CheckboxListTile(
                     value: inclusive,
-                    title: const Text('Inclusive'),
+                    title: Text(context.l10n.t('Inclusive')),
                     // activeColor: Provider.of<PaletteSettings>(context)
                     //     .currentSetting
                     //     .accent,
@@ -300,12 +301,12 @@ class RangePickerState extends State<RangePicker> {
               ),
               MaterialButton(
                 onPressed: checkValid ? submit : null,
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Padding(
                       padding: EdgeInsets.all(16),
-                      child: Text('Add'),
+                      child: Text(context.l10n.t('Add')),
                     ),
                   ],
                 ),

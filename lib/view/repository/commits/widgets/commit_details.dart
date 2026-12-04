@@ -10,6 +10,7 @@ import 'package:diohub/view/repository/commits/widgets/commit_s_h_a_button.dart'
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class CommitDetails extends StatelessWidget {
   const CommitDetails({super.key});
@@ -72,9 +73,9 @@ class CommitDetails extends StatelessWidget {
           InfoCard(
             title: 'Parents',
             child: (parents == null || parents.isEmpty)
-                ? const Row(
+                ? Row(
                     children: <Widget>[
-                      Text('No parents.'),
+                      Text(context.l10n.t('No parents.')),
                     ],
                   )
                 : ListView.separated(
@@ -86,8 +87,7 @@ class CommitDetails extends StatelessWidget {
                             const SizedBox(
                       height: 8,
                     ),
-                    itemBuilder:
-                        (final BuildContext context, final int index) {
+                    itemBuilder: (final BuildContext context, final int index) {
                       final node = parents[index]?.node;
                       return CommitSHAButton(
                         node?.oid,
@@ -103,19 +103,21 @@ class CommitDetails extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text('Files Changed: ${commit.files?.length ?? 0}'),
+                    Text(context.l10n
+                        .t('Files Changed: ${commit.files?.length ?? 0}')),
                     const SizedBox(
                       height: 8,
                     ),
-                    Text('Total Changes: ${additions + deletions}'),
+                    Text(context.l10n
+                        .t('Total Changes: ${additions + deletions}')),
                     const SizedBox(
                       height: 8,
                     ),
-                    Text('Additions: $additions'),
+                    Text(context.l10n.t('Additions: $additions')),
                     const SizedBox(
                       height: 8,
                     ),
-                    Text('Deletions: $deletions'),
+                    Text(context.l10n.t('Deletions: $deletions')),
                   ],
                 ),
               ],
@@ -140,7 +142,7 @@ class CommitDetails extends StatelessWidget {
                   ),
                 );
               },
-              child: const Text('Browse Files'),
+              child: Text(context.l10n.t('Browse Files')),
             ),
           ),
         ],

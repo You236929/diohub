@@ -57,4 +57,3 @@ class UserAvatar extends StatelessWidget {
     );
   }
 }
-

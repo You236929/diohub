@@ -77,7 +77,8 @@ class PullLoadingCard extends StatelessWidget {
                         color:
                             _getPullIconColor(context, issueModel!.state, null)
                                 .withOpacity(0.12),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSmall(),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -270,7 +271,8 @@ class PullLoadingCard extends StatelessWidget {
                 ShimmerWidget.container(
                   width: 60,
                   height: 24,
-                  borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                  borderRadius:
+                      Theme.of(context).surfaceStyle.borderRadiusSmall(),
                 ),
                 const SizedBox(width: 3),
                 // Shimmer for repo name
@@ -326,7 +328,7 @@ class PullLoadingCard extends StatelessWidget {
         builder: (final BuildContext context, final PullRequestModel data) {
           // Extract repo name from head ref (only from can be from different repo)
           final String? fromRepoName = data.head?.repo?.fullName;
-          
+
           return PullListCard(
             data,
             showRepoName: showRepoName,

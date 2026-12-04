@@ -30,6 +30,7 @@ import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart' as provider;
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class UserProfileScreen extends StatefulWidget {
@@ -201,12 +202,12 @@ class UserProfileScreenState extends State<UserProfileScreen>
               ],
             ),
           ),
-        //   const SizedBox(height: 16),
-        //   // Detail tiles section
-        //   _buildDetailTilesSection(context, userData),
-        //   const SizedBox(height: 16),
-        //   // Action buttons
-        //   _buildActionButtons(context, userData, tabController),
+          //   const SizedBox(height: 16),
+          //   // Detail tiles section
+          //   _buildDetailTilesSection(context, userData),
+          //   const SizedBox(height: 16),
+          //   // Action buttons
+          //   _buildActionButtons(context, userData, tabController),
         ],
       ),
     );
@@ -288,7 +289,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
         DetailTile(
           title: 'Available for hire',
           actionType: DetailTileActionType.none,
-          child: DetailTileText('Yes'),
+          child: DetailTileText(context.l10n.t('Yes')),
         ),
       );
     }
@@ -329,7 +330,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
           onTap: () async {
             // Handle Twitter tap
           },
-          child: DetailTileText('@${userData.twitterUsername}'),
+          child: DetailTileText(context.l10n.t('@${userData.twitterUsername}')),
         ),
       );
     }
@@ -442,7 +443,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
           onTap: () async {
             // Handle Twitter tap
           },
-          child: DetailTileText('@${userData.twitterUsername}'),
+          child: DetailTileText(context.l10n.t('@${userData.twitterUsername}')),
         ),
       );
     }

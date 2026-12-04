@@ -40,4 +40,3 @@ class TimelineMemberContent extends StatelessWidget {
     );
   }
 }
-

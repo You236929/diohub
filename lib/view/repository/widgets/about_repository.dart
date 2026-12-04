@@ -57,4 +57,3 @@ class AboutRepositoryState extends State<AboutRepository> {
         ),
       );
 }
-

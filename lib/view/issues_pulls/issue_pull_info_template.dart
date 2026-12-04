@@ -105,7 +105,6 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
   late EditingController<List<Glabel?>> labelsEditingController;
 
   late EditingController<String> titleEditingController;
- 
 
   @override
   void initState() {
@@ -125,7 +124,6 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
     super.initState();
   }
 
-  
   @override
   Widget build(final BuildContext context) => ThemeFromImage(
         builder: (
@@ -303,9 +301,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
         defaultVisibleCount:
             2, // Show 2 tiles by default (Assignee, Participants)
       ),
-      onExpandChanged: (isExpanded) {
-       
-      },
+      onExpandChanged: (isExpanded) {},
     );
   }
 
@@ -693,9 +689,7 @@ class IssuePullInfoTemplateState extends State<IssuePullInfoTemplate>
         defaultVisibleCount:
             2, // Show 2 actions by default (Close/Reopen, Edit)
       ),
-      onExpandChanged: (isExpanded) {
-      
-      },
+      onExpandChanged: (isExpanded) {},
     );
   }
 
@@ -898,7 +892,8 @@ class _ConversationButtonWidgetState extends State<_ConversationButtonWidget> {
                       decoration: BoxDecoration(
                         color: context.colorScheme.onPrimaryContainer
                             .withOpacity(0.1),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSmall(),
                       ),
                       child: Icon(
                         Octicons.comment_discussion,

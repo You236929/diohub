@@ -70,10 +70,9 @@ class LeftRightTimelineItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final effectiveDotColor = dotColor ?? theme.colorScheme.primary;
-    final effectiveLineColor = lineColor ??
-        theme.colorScheme.outlineVariant.withOpacity(0.5);
-    final effectiveDotBorderColor =
-        dotBorderColor ?? theme.colorScheme.surface;
+    final effectiveLineColor =
+        lineColor ?? theme.colorScheme.outlineVariant.withOpacity(0.5);
+    final effectiveDotBorderColor = dotBorderColor ?? theme.colorScheme.surface;
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: verticalPadding),
@@ -145,5 +144,3 @@ class LeftRightTimelineItem extends StatelessWidget {
     );
   }
 }
-
-

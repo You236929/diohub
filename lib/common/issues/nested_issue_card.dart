@@ -67,7 +67,8 @@ class NestedIssueCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color:
                     _getIssueIconColor(context, item.state!).withOpacity(0.12),
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                borderRadius:
+                    Theme.of(context).surfaceStyle.borderRadiusSmall(),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

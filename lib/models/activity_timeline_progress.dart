@@ -41,4 +41,3 @@ class ActivityTimelineError extends ActivityTimelineState {
     this.stackTrace,
   });
 }
-

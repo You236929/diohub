@@ -152,7 +152,8 @@ class LanguageDistributionChart extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: color,
-                  borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                  borderRadius:
+                      Theme.of(context).surfaceStyle.borderRadiusSmall(),
                 ),
               ),
             ),

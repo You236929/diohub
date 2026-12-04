@@ -11,6 +11,7 @@ import 'package:diohub/utils/regex.dart';
 import 'package:diohub/utils/string_compare.dart';
 import 'package:diohub/view/issues_pulls/issue_pull_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 String get _chars => '([^/\\s]+)';
 
@@ -49,7 +50,7 @@ Future<void> deepLinkNavigate(final Uri link) async {
             onPressed: () {
               Navigator.pop(context);
             },
-            child: const Text('Cancel'),
+            child: Text(context.l10n.t('Cancel')),
           ),
           MaterialButton(
             onPressed: () {
@@ -59,7 +60,7 @@ Future<void> deepLinkNavigate(final Uri link) async {
               // );
               Navigator.pop(context);
             },
-            child: const Text('Confirm'),
+            child: Text(context.l10n.t('Confirm')),
           ),
         ],
       ),

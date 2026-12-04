@@ -148,7 +148,8 @@ class CodeBrowserState extends State<CodeBrowser>
                                   },
                                   borderRadius: Theme.of(context)
                                       .surfaceStyle
-                                      .borderRadius(size: BorderRadiusSize.small),
+                                      .borderRadius(
+                                          size: BorderRadiusSize.small),
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 10,

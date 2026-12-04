@@ -16,6 +16,7 @@ import 'package:diohub/services/users/chip_details_service.dart';
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Bottom sheet for displaying chip-specific contribution details
 class ChipDetailBottomSheet extends ConsumerStatefulWidget {
@@ -478,7 +479,7 @@ class _ChipDetailBottomSheetState extends ConsumerState<ChipDetailBottomSheet> {
         child: OutlinedButton.icon(
           onPressed: onPressed,
           icon: const Icon(Icons.refresh),
-          label: const Text('Load More'),
+          label: Text(context.l10n.t('Load More')),
         ),
       ),
     );

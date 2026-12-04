@@ -169,7 +169,8 @@ class SimplePullCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color:
                             context.colorScheme.surfaceVariant.withOpacity(0.4),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSoft(),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSoft(),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -182,7 +183,8 @@ class SimplePullCard extends StatelessWidget {
                                     .textTheme
                                     .bodySmall
                                     ?.copyWith(
-                                      color: context.colorScheme.onSurfaceVariant
+                                      color: context
+                                          .colorScheme.onSurfaceVariant
                                           .withOpacity(0.8),
                                       fontFamily: 'monospace',
                                       fontSize: 11,
@@ -230,7 +232,8 @@ class SimplePullCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color:
                             context.colorScheme.surfaceVariant.withOpacity(0.4),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSoft(),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSoft(),
                       ),
                       child: Text(
                         to!,

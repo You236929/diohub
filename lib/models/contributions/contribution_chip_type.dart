@@ -7,7 +7,3 @@ enum ContributionChipType {
   createdRepos,
   private,
 }
-
-
-
-

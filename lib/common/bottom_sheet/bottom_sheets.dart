@@ -94,7 +94,8 @@ class DHBottomSheet extends StatelessWidget {
                     decoration: BoxDecoration(
                       color:
                           context.colorScheme.onSurfaceVariant.withOpacity(0.3),
-                      borderRadius: Theme.of(context).surfaceStyle.borderRadiusSoft(),
+                      borderRadius:
+                          Theme.of(context).surfaceStyle.borderRadiusSoft(),
                     ),
                   ),
                 ),

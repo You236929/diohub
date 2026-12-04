@@ -473,7 +473,6 @@ class AppSearchBarState extends State<AppSearchBar> {
                   dense: true,
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                 
                   selected: true,
                   selectedTileColor: context.colorScheme.primary,
                   title: Text(
@@ -502,7 +501,6 @@ class AppSearchBarState extends State<AppSearchBar> {
                 dense: true,
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-               
                 selected: false,
                 title: Text(
                   entry.value,
@@ -537,7 +535,6 @@ class AppSearchBarState extends State<AppSearchBar> {
                 dense: true,
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-               
                 selected: isSelected,
                 selectedTileColor: isSelected
                     ? context.colorScheme.primary.withOpacity(0.1)

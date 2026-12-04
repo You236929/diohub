@@ -12,6 +12,7 @@ import 'package:diohub/view/repository/readme/repository_readme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Creates the list of tabs for the repository screen
 List<DynamicTab> createRepositoryTabs({
@@ -96,7 +97,7 @@ List<DynamicTab> createRepositoryTabs({
                   );
                 }
               },
-              child: const Text('Open Wiki'),
+              child: Text(context.l10n.t('Open Wiki')),
             ),
           ),
         ],

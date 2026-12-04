@@ -18,8 +18,8 @@ class TimelineContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         borderRadius: Theme.of(context).surfaceStyle.borderRadius(
-          size: BorderRadiusSize.small,
-        ),
+              size: BorderRadiusSize.small,
+            ),
         border: Border.all(
           color: Theme.of(context).colorScheme.outlineVariant.withOpacity(0.3),
           width: 1,
@@ -29,4 +29,3 @@ class TimelineContainer extends StatelessWidget {
     );
   }
 }
-

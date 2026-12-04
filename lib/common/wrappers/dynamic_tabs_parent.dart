@@ -88,7 +88,8 @@ Tab _buildDynamicTabMenuButton({
                         Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                    borderRadius:
+                        Theme.of(context).surfaceStyle.borderRadiusMedium(),
                     onTap: showMenu,
                     child: Padding(
                       padding: const EdgeInsets.all(2),

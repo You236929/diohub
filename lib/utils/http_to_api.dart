@@ -1,5 +1,8 @@
-String toRepoAPIResource(final String url,
-    {final int? endIndex, final bool isPull = false,}) {
+String toRepoAPIResource(
+  final String url, {
+  final int? endIndex,
+  final bool isPull = false,
+}) {
   final bool isApiURL = url.startsWith('https://api.github.com/repos/');
   final List<String> str = url
       .replaceAll(

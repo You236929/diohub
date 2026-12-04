@@ -13,7 +13,8 @@ import 'package:diohub/utils/type_cast.dart';
 class UserInfoService {
   UserInfoService(this.login);
 
-  static final GraphqlHandler _gqlHandler = GraphqlHandler(apiLogSettings: APILoggingSettings(responseBody: true));
+  static final GraphqlHandler _gqlHandler =
+      GraphqlHandler(apiLogSettings: APILoggingSettings(responseBody: true));
   final String login;
   static final RESTHandler _restHandler = RESTHandler();
 

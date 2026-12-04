@@ -132,8 +132,7 @@ class HomeScreenState extends State<HomeScreen>
     super.build(context);
     return SizedBox.expand(
       child: FloatingToolbarWrapper(
-        toolbarBuilder: (scrollNotificationNotifier) =>
-            ListenableBuilder(
+        toolbarBuilder: (scrollNotificationNotifier) => ListenableBuilder(
           listenable: tabsController,
           builder: (context, _) {
             final String currentTab = tabsController.activeIdentifier;

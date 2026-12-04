@@ -115,7 +115,7 @@ class _GeneralSettings extends StatelessWidget {
                           onPressed: () {
                             Navigator.pop(context);
                           },
-                          child: const Text('Cancel'),
+                          child: Text(context.l10n.t('Cancel')),
                         ),
                         MaterialButton(
                           onPressed: () {
@@ -177,12 +177,12 @@ class _About extends StatelessWidget {
                   'https://github.com/NamanShergill/diohub/issues',
                 ),
               ).menuItems,
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Padding(
                     padding: EdgeInsets.all(8),
-                    child: Text('Let me know at'),
+                    child: Text(context.l10n.t('Let me know at')),
                   ),
                   Divider(),
                   Padding(

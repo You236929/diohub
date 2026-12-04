@@ -256,7 +256,9 @@ List<ActionButtonData> buildAllActions(
                                       color: issueModel.state == IssueState.OPEN
                                           ? Colors.green.withOpacity(0.12)
                                           : Colors.red.withOpacity(0.12),
-                                      borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                                      borderRadius: Theme.of(context)
+                                          .surfaceStyle
+                                          .borderRadiusSmall(),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -660,7 +662,8 @@ Widget buildActionButtons(
   BuildContext context,
   GrepositoryInfoData_repository repo,
   TabState tabState,
-  DynamicTabsController tabController,) {
+  DynamicTabsController tabController,
+) {
   final primaryActions = <ActionButtonData>[
     MinorActionButton(
       icon: Octicons.file_code,
@@ -727,7 +730,6 @@ Widget buildActionButtons(
       padding: const EdgeInsets.all(10),
     ),
     visibilityConfig: const ActionButtonsVisibilityConfig(),
-  
   );
 }
 
@@ -792,7 +794,8 @@ Widget _buildBranchListItem(
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: context.colorScheme.surfaceContainerHighest,
-                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                    borderRadius:
+                        Theme.of(context).surfaceStyle.borderRadiusSmall(),
                   ),
                   child: Text(
                     'Default',
@@ -974,7 +977,9 @@ class _BranchListExpandedWidgetState extends State<_BranchListExpandedWidget> {
                         color: Colors.transparent,
                         child: InkWell(
                           onTap: () => changeBranch(branchName),
-                          borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                          borderRadius: Theme.of(context)
+                              .surfaceStyle
+                              .borderRadiusMedium(),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16,
@@ -985,7 +990,9 @@ class _BranchListExpandedWidgetState extends State<_BranchListExpandedWidget> {
                                   ? context.colorScheme.primaryContainer
                                       .withOpacity(0.3)
                                   : Colors.transparent,
-                              borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                              borderRadius: Theme.of(context)
+                                  .surfaceStyle
+                                  .borderRadiusMedium(),
                               border: isCurrent
                                   ? Border.all(
                                       color: context.colorScheme.primary
@@ -1005,7 +1012,9 @@ class _BranchListExpandedWidgetState extends State<_BranchListExpandedWidget> {
                                         : context
                                             .colorScheme.surfaceContainerHighest
                                             .withOpacity(0.5),
-                                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                                    borderRadius: Theme.of(context)
+                                        .surfaceStyle
+                                        .borderRadiusMedium(),
                                   ),
                                   child: Icon(
                                     Octicons.git_branch,
@@ -1063,7 +1072,9 @@ class _BranchListExpandedWidgetState extends State<_BranchListExpandedWidget> {
                                               decoration: BoxDecoration(
                                                 color: context.colorScheme
                                                     .secondaryContainer,
-                                                borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                                                borderRadius: Theme.of(context)
+                                                    .surfaceStyle
+                                                    .borderRadiusMedium(),
                                               ),
                                               child: Text(
                                                 'Default',
@@ -1407,7 +1418,8 @@ class _BranchesBottomSheetBodyState extends State<_BranchesBottomSheetBody> {
                 color: isCurrent
                     ? context.colorScheme.primaryContainer.withOpacity(0.3)
                     : Colors.transparent,
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                borderRadius:
+                    Theme.of(context).surfaceStyle.borderRadiusMedium(),
                 border: isCurrent
                     ? Border.all(
                         color: context.colorScheme.primary.withOpacity(0.3),
@@ -1424,7 +1436,8 @@ class _BranchesBottomSheetBodyState extends State<_BranchesBottomSheetBody> {
                           ? context.colorScheme.primary.withOpacity(0.1)
                           : context.colorScheme.surfaceContainerHighest
                               .withOpacity(0.5),
-                      borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                      borderRadius:
+                          Theme.of(context).surfaceStyle.borderRadiusMedium(),
                     ),
                     child: Icon(
                       Octicons.git_branch,
@@ -1474,7 +1487,9 @@ class _BranchesBottomSheetBodyState extends State<_BranchesBottomSheetBody> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: context.colorScheme.secondaryContainer,
-                                  borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                                  borderRadius: Theme.of(context)
+                                      .surfaceStyle
+                                      .borderRadiusMedium(),
                                 ),
                                 child: Text(
                                   'Default',

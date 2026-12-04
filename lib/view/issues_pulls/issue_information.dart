@@ -6,6 +6,7 @@ import 'package:diohub/providers/issue_pulls/issue_provider.dart';
 import 'package:diohub/services/issues/issues_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class IssueInformation extends StatelessWidget {
   IssueInformation({super.key});
@@ -243,7 +244,7 @@ class __IssueButtonState extends State<_IssueButton> {
               actions: <Widget>[
                 MaterialButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.t('Cancel')),
                 ),
                 MaterialButton(
                   onPressed: () async {
@@ -270,7 +271,7 @@ class __IssueButtonState extends State<_IssueButton> {
                       loading = false;
                     });
                   },
-                  child: const Text('Confirm'),
+                  child: Text(context.l10n.t('Confirm')),
                 ),
               ],
             ),
@@ -279,20 +280,20 @@ class __IssueButtonState extends State<_IssueButton> {
         color:
             widget.issue.state != IssueState.CLOSED ? Colors.red : Colors.green,
         child: widget.issue.state != IssueState.CLOSED
-            ? const Row(
+            ? Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Text('Close issue'),
+                  Text(context.l10n.t('Close issue')),
                   SizedBox(
                     width: 8,
                   ),
                   Icon(Octicons.issue_closed),
                 ],
               )
-            : const Row(
+            : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Text('Reopen issue'),
+                  Text(context.l10n.t('Reopen issue')),
                   SizedBox(
                     width: 8,
                   ),

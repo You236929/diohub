@@ -5,6 +5,7 @@ import 'package:diohub/models/issues/issue_model.dart';
 import 'package:diohub/models/users/user_info_model.dart';
 import 'package:diohub/services/issues/issues_service.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class AssigneeSelectSheet extends StatefulWidget {
   const AssigneeSelectSheet({
@@ -83,14 +84,14 @@ class AssigneeSelectSheetState extends State<AssigneeSelectSheet> {
                   rethrow;
                 }
               },
-              child: const Text('Apply'),
+              child: Text(context.l10n.t('Apply')),
             ),
           ),
           const SizedBox(
             height: 8,
           ),
-          const ExpansionTile(
-            title: Text('Note'),
+          ExpansionTile(
+            title: Text(context.l10n.t('Note')),
             children: <Widget>[
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),

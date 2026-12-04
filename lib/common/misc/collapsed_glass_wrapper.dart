@@ -80,4 +80,3 @@ class _CollapsedGlassWrapperState extends State<CollapsedGlassWrapper> {
     return widget.child;
   }
 }
-

@@ -6,6 +6,7 @@ import 'package:diohub/services/repositories/repo_services.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:diohub/view/repository/code/commit_browser_tiles.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class CommitBrowser extends StatefulWidget {
   const CommitBrowser({
@@ -62,7 +63,7 @@ class CommitBrowserState extends State<CommitBrowser> {
                   });
                   controller.refresh();
                 },
-                child: const Text('Load latest commits.'),
+                child: Text(context.l10n.t('Load latest commits.')),
               ),
             ),
             Visibility(
@@ -77,13 +78,13 @@ class CommitBrowserState extends State<CommitBrowser> {
                   SizedBox(
                     height: 30,
                     child: ListView.separated(
-                      physics: const BouncingScrollPhysics(),
+                      physics: BouncingScrollPhysics(),
                       shrinkWrap: true,
                       scrollDirection: Axis.horizontal,
                       itemCount: path.length + 1,
                       separatorBuilder:
                           (final BuildContext context, final int index) =>
-                              const Center(child: Text(' /')),
+                              Center(child: Text(context.l10n.t(' /'))),
                       itemBuilder:
                           (final BuildContext context, final int index) =>
                               InkPot(

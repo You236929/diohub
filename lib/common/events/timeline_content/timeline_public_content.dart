@@ -21,4 +21,3 @@ class TimelinePublicContent extends StatelessWidget {
     );
   }
 }
-

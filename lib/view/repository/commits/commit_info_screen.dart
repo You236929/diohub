@@ -40,10 +40,6 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
     with TickerProviderStateMixin {
   late DynamicTabsController dynamicTabsController;
 
-  
-
-  
-
   @override
   Widget build(final BuildContext context) =>
       ChangeNotifierProvider<CommitProvider>(
@@ -148,7 +144,8 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                       ),
                       decoration: BoxDecoration(
                         color: context.colorScheme.surfaceContainerHighest,
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSmall(),
                       ),
                       child: Row(
                         children: [
@@ -178,7 +175,9 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                         ),
                         decoration: BoxDecoration(
                           color: Colors.green.withOpacity(0.12),
-                          borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                          borderRadius: Theme.of(context)
+                              .surfaceStyle
+                              .borderRadiusSmall(),
                         ),
                         child: Row(
                           children: [
@@ -408,7 +407,8 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                     onTap: () => AutoRouter.of(context).push(
                       CommitInfoRoute(commitURL: parent.commitUrl.toString()),
                     ),
-                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                    borderRadius:
+                        Theme.of(context).surfaceStyle.borderRadiusMedium(),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -416,7 +416,8 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                       ),
                       decoration: BoxDecoration(
                         color: context.colorScheme.surfaceContainerHighest,
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusMedium(),
                         border: Border.all(
                           color: context.colorScheme.outlineVariant
                               .withOpacity(0.3),
@@ -457,9 +458,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
       visibilityConfig: DetailTilesVisibilityConfig.fixedCount(
         defaultVisibleCount: 2, // Show 2 tiles by default
       ),
-      onExpandChanged: (isExpanded) {
-        
-      },
+      onExpandChanged: (isExpanded) {},
     );
   }
 
@@ -513,9 +512,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
         defaultVisibleCount:
             2, // Show 2 actions by default (Browse Files, View on GitHub)
       ),
-      onExpandChanged: (isExpanded) {
-        
-      },
+      onExpandChanged: (isExpanded) {},
     );
   }
 
@@ -640,7 +637,6 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
         Colors.black,
         0.1,
       ),
-     
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -759,7 +755,6 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
         0.1,
       ),
       elevation: 0,
-      
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -822,7 +817,8 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                   color: Colors.transparent,
                   child: InkWell(
                     onTap: () => launchUrl(Uri.parse(pr.url.toString())),
-                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                    borderRadius:
+                        Theme.of(context).surfaceStyle.borderRadiusMedium(),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
                       child: Row(
@@ -834,7 +830,9 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                             ),
                             decoration: BoxDecoration(
                               color: stateColor.withOpacity(0.15),
-                              borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                              borderRadius: Theme.of(context)
+                                  .surfaceStyle
+                                  .borderRadiusSmall(),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

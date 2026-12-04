@@ -14,6 +14,7 @@ import 'package:diohub/view/issues_pulls/widgets/comment_box.dart';
 import 'package:diohub/view/issues_pulls/widgets/discussion_comment.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class PRReviewScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class PRReviewScreen extends StatelessWidget {
   Widget build(final BuildContext context) => SafeArea(
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Review'),
+            title: Text(context.l10n.t('Review')),
           ),
           // Check if user has pending reviews to disable reply button accordingly.
           // See https://github.com/NamanShergill/diohub/issues/18 for info.
@@ -131,7 +132,7 @@ class PRReviewScreen extends StatelessWidget {
                                         MaterialButton(
                                           onPressed: () =>
                                               Navigator.pop(context),
-                                          child: const Text('Okay'),
+                                          child: Text(context.l10n.t('Okay')),
                                         ),
                                       ],
                                     ),

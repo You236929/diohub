@@ -14,6 +14,7 @@ import 'package:diohub/view/repository/code/commit_browser_tiles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class TimelineItem extends StatelessWidget {
   const TimelineItem(
@@ -72,7 +73,7 @@ class TimelineItem extends StatelessWidget {
       final Gunlocked item => _buildUnlockedCard(item),
       final GunmarkedAsDuplicate item => _buildUnmarkedAsDuplicateCard(item),
       final Gunpinned item => _buildUnpinnedCard(item),
-      _ => const Text('Unimplemented.'),
+      _ => Text(context.l10n.t('Unimplemented.')),
     };
 
     return child;

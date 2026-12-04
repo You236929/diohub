@@ -30,7 +30,8 @@ class PullListCard extends StatelessWidget {
   final bool isNested;
   final String? from;
   final String? to;
-  final String? fromRepoName; // Full repo name (owner/repo) for head ref when different
+  final String?
+      fromRepoName; // Full repo name (owner/repo) for head ref when different
 
   @override
   Widget build(final BuildContext context) {
@@ -42,11 +43,10 @@ class PullListCard extends StatelessWidget {
             .sublist(0, 2)
             .join('/')
         : null;
-    
+
     // Check if from ref is from a different repo (only from can be different)
-    final bool fromDifferentRepo = fromRepoName != null &&
-        repoName != null &&
-        fromRepoName != repoName;
+    final bool fromDifferentRepo =
+        fromRepoName != null && repoName != null && fromRepoName != repoName;
 
     return InkPot(
       onTap: () async {
@@ -57,7 +57,6 @@ class PullListCard extends StatelessWidget {
       },
       child: NestedCardWithHeader(
         isNested: isNested,
-        
         header: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
@@ -70,7 +69,8 @@ class PullListCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: _getPullIconColor(context, item.state, item.mergedAt)
                     .withOpacity(0.12),
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                borderRadius:
+                    Theme.of(context).surfaceStyle.borderRadiusSmall(),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -216,9 +216,10 @@ class PullListCard extends StatelessWidget {
                         vertical: 1,
                       ),
                       decoration: BoxDecoration(
-                        color: context.colorScheme.surfaceVariant
-                            .withOpacity(0.4),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSoft(),
+                        color:
+                            context.colorScheme.surfaceVariant.withOpacity(0.4),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSoft(),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -240,7 +241,10 @@ class PullListCard extends StatelessWidget {
                           ],
                           Text(
                             from!,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
                                   color: context.colorScheme.onSurfaceVariant
                                       .withOpacity(0.8),
                                   fontFamily: 'monospace',
@@ -269,9 +273,10 @@ class PullListCard extends StatelessWidget {
                         vertical: 1,
                       ),
                       decoration: BoxDecoration(
-                        color: context.colorScheme.surfaceVariant
-                            .withOpacity(0.4),
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusSoft(),
+                        color:
+                            context.colorScheme.surfaceVariant.withOpacity(0.4),
+                        borderRadius:
+                            Theme.of(context).surfaceStyle.borderRadiusSoft(),
                       ),
                       child: Text(
                         to!,

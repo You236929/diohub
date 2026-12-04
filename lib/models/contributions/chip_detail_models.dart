@@ -131,7 +131,3 @@ class CommitRepoItem {
   final GrepositoryFields repository;
   final int commitCount;
 }
-
-
-
-

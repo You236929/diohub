@@ -8,6 +8,7 @@ import 'package:diohub/view/profile/about/widgets/activity_timeline_item.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Section widget that displays user activity timeline grouped by month
 class ActivityTimelineSection extends ConsumerWidget {
@@ -374,7 +375,7 @@ class ActivityTimelineSection extends ConsumerWidget {
             onTap: () {
               ref.invalidate(userActivityTimelineProvider(providerKey));
             },
-            child: const Text('Retry'),
+            child: Text(context.l10n.t('Retry')),
           ),
         ],
       ),

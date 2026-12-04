@@ -246,8 +246,8 @@ class PullRequestCardDataModel {
     }
 
     // Build API URL from repository URL
-    final apiUrl = repositoryUrl
-        .replaceAll('https://github.com/', 'https://api.github.com/repos/');
+    final apiUrl = repositoryUrl.replaceAll(
+        'https://github.com/', 'https://api.github.com/repos/');
 
     return PullRequestModel(
       url: apiUrl,

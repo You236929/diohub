@@ -41,7 +41,9 @@ class ScreenHeader extends StatelessWidget {
                           horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: context.colorScheme.tertiaryContainer,
-                        borderRadius: Theme.of(context).surfaceStyle.borderRadiusVeryLarge(),
+                        borderRadius: Theme.of(context)
+                            .surfaceStyle
+                            .borderRadiusVeryLarge(),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -120,4 +122,3 @@ class ScreenHeader extends StatelessWidget {
         },
       );
 }
-

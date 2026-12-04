@@ -29,27 +29,23 @@ class AnimatedTabBar extends StatelessWidget {
   /// Default padding to show when tab bar is hidden
   // final EdgeInsets defaultPadding;
 
-
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
-      transitionBuilder: (Widget child, Animation<double> animation) {
-        return SizeTransition(
-          sizeFactor: animation,
-          child: child,
-        );
-      },
-      child: showTabBar
-          ? SizedBox(
-              key: const ValueKey('tabBar'),
-              child: 
-                SizedBox(
+        duration: const Duration(milliseconds: 300),
+        transitionBuilder: (Widget child, Animation<double> animation) {
+          return SizeTransition(
+            sizeFactor: animation,
+            child: child,
+          );
+        },
+        child: showTabBar
+            ? SizedBox(
+                key: const ValueKey('tabBar'),
+                child: SizedBox(
                   width: double.infinity,
                   child: tabBar,
                 ),
-              
-            )
-          : const SizedBox.shrink(),
-    );
+              )
+            : const SizedBox.shrink(),
+      );
 }
-

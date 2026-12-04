@@ -123,8 +123,7 @@ class NotificationModel {
       reason: json['reason'] as String?,
       updatedAt: _parseDate(json['updated_at']),
       lastReadAt: _parseDate(json['last_read_at']),
-      subject:
-          subject == null ? null : NotificationSubject.fromJson(subject),
+      subject: subject == null ? null : NotificationSubject.fromJson(subject),
       repository: repository == null
           ? null
           : NotificationRepository.fromJson(repository),

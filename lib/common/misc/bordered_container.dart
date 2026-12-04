@@ -10,7 +10,7 @@ import 'package:diohub/common/misc/surface_shape_resolver.dart';
 class BorderedContainer extends StatelessWidget {
   const BorderedContainer({
     required this.child,
-     this.borderColor,
+    this.borderColor,
     this.borderSide = BorderSideType.bottom,
     this.borderWidth = 1.2,
     this.size = BorderRadiusSize.medium,
@@ -45,7 +45,10 @@ class BorderedContainer extends StatelessWidget {
     // Create border with only the specified side visible
     final Border border;
     final BorderRadius clipRadius;
-final BorderSide borderSideValue = BorderSide(color: borderColor?.withOpacity(0.8)??context.colorScheme.primary.withOpacity(0.5), width: borderWidth);
+    final BorderSide borderSideValue = BorderSide(
+        color: borderColor?.withOpacity(0.8) ??
+            context.colorScheme.primary.withOpacity(0.5),
+        width: borderWidth);
     switch (borderSide) {
       case BorderSideType.top:
         border = Border(

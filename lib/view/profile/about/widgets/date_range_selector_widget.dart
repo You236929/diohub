@@ -1,6 +1,7 @@
 import 'package:diohub/common/misc/surface_shape_resolver.dart';
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// A reusable widget for selecting contribution date ranges
 ///
@@ -118,9 +119,9 @@ class DateRangeSelectorWidget extends StatelessWidget {
       ),
       itemBuilder: (context) {
         final items = <PopupMenuEntry<String>>[
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'lastYear',
-            child: Text('Last Year'),
+            child: Text(context.l10n.t('Last Year')),
           ),
           if (availableYears != null && availableYears!.isNotEmpty) ...[
             const PopupMenuDivider(),
@@ -131,23 +132,23 @@ class DateRangeSelectorWidget extends StatelessWidget {
           ],
           const PopupMenuDivider(),
           if (createdAt != null)
-            const PopupMenuItem(
+            PopupMenuItem(
               value: 'sinceJoining',
               child: Row(
                 children: [
                   Icon(Icons.cake, size: 16),
                   SizedBox(width: 8),
-                  Text('Since joining GitHub'),
+                  Text(context.l10n.t('Since joining GitHub')),
                 ],
               ),
             ),
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'custom',
             child: Row(
               children: [
                 Icon(Icons.date_range, size: 16),
                 SizedBox(width: 8),
-                Text('Custom Range'),
+                Text(context.l10n.t('Custom Range')),
               ],
             ),
           ),

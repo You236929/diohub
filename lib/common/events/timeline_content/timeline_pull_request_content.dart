@@ -23,40 +23,38 @@ class TimelinePullRequestContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-          // PR card (without description for timeline)
-          SimplePullCard(
-            prData,
-            showRepoName: true,
-            // showDescription: false,
-            from: from,
-            to: to,
-          ),
-          // Description if available
-          if (prData.body != null && prData.body!.trim().isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+        // PR card (without description for timeline)
+        SimplePullCard(
+          prData,
+          showRepoName: true,
+          // showDescription: false,
+          from: from,
+          to: to,
+        ),
+        // Description if available
+        if (prData.body != null && prData.body!.trim().isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color:
+                  Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
+              borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+              border: Border.all(
                 color: Theme.of(context)
                     .colorScheme
-                    .surfaceVariant
+                    .outlineVariant
                     .withOpacity(0.3),
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
-                border: Border.all(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .outlineVariant
-                      .withOpacity(0.3),
-                  width: 1,
-                ),
-              ),
-              child: TrimmableMarkdownContent(
-                text: prData.body!.trim(),
-                repo: prData.repositoryName,
+                width: 1,
               ),
             ),
-          ],
+            child: TrimmableMarkdownContent(
+              text: prData.body!.trim(),
+              repo: prData.repositoryName,
+            ),
+          ),
         ],
+      ],
     );
   }
 }

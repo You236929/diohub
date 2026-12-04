@@ -7,8 +7,10 @@ class DateSerializer implements PrimitiveSerializer<DateTime> {
     final Object serialized, {
     final FullType specifiedType = FullType.unspecified,
   }) {
-    assert(serialized is String,
-        "DateSerializer expected 'String' but got ${serialized.runtimeType}",);
+    assert(
+      serialized is String,
+      "DateSerializer expected 'String' but got ${serialized.runtimeType}",
+    );
     return DateTime.parse(serialized as String);
   }
 
@@ -30,21 +32,23 @@ class DateSerializer implements PrimitiveSerializer<DateTime> {
 class DateTimeSerializer implements PrimitiveSerializer<DateTime> {
   @override
   DateTime deserialize(
-      final Serializers serializers,
-      final Object serialized, {
-        final FullType specifiedType = FullType.unspecified,
-      }) {
-    assert(serialized is String,
-    "DateSerializer expected 'String' but got ${serialized.runtimeType}",);
+    final Serializers serializers,
+    final Object serialized, {
+    final FullType specifiedType = FullType.unspecified,
+  }) {
+    assert(
+      serialized is String,
+      "DateSerializer expected 'String' but got ${serialized.runtimeType}",
+    );
     return DateTime.parse(serialized as String);
   }
 
   @override
   Object serialize(
-      final Serializers serializers,
-      final DateTime date, {
-        final FullType specifiedType = FullType.unspecified,
-      }) =>
+    final Serializers serializers,
+    final DateTime date, {
+    final FullType specifiedType = FullType.unspecified,
+  }) =>
       date.toIso8601String();
 
   @override

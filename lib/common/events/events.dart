@@ -22,6 +22,7 @@ import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class Events extends StatelessWidget {
   const Events({
@@ -350,7 +351,8 @@ class Events extends StatelessWidget {
         content = Padding(
           padding: const EdgeInsets.all(16),
           child: Center(
-            child: Text('Unimplemented: ${eventsValues.reverse![item.type]}'),
+            child: Text(context.l10n
+                .t('Unimplemented: ${eventsValues.reverse![item.type]}')),
           ),
         );
     }

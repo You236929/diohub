@@ -85,7 +85,6 @@ class DynamicScroll extends StatefulWidget {
 class _DynamicScrollState extends State<DynamicScroll> {
   final ScrollController _scrollController = ScrollController();
 
-
   @override
   Widget build(final BuildContext context) => NestedScrollView(
         controller: _scrollController,

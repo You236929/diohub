@@ -13,6 +13,7 @@ import 'package:diohub/utils/utils.dart';
 import 'package:diohub/view/issues_pulls/issue_pull_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:markdown_editable_textinput/markdown_text_input.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class NewIssueScreen extends StatefulWidget {
@@ -131,13 +132,13 @@ class NewIssueScreenState extends State<NewIssueScreen> {
           key: _formKey,
           child: LoadingWrapper(
             status: status,
-            loadingBuilder: (final BuildContext context) => const Column(
+            loadingBuilder: (final BuildContext context) => Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 LoadingIndicator(),
                 Padding(
                   padding: EdgeInsets.all(8),
-                  child: Text('Creating Issue'),
+                  child: Text(context.l10n.t('Creating Issue')),
                 ),
               ],
             ),

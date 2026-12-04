@@ -9,6 +9,7 @@ import 'package:diohub/common/misc/loading_indicator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 typedef ResponseBuilder<T> = Widget Function(
   BuildContext context,
@@ -267,9 +268,11 @@ class APISnapshotError<T> extends APISnapshot<T> {
               );
             },
           ),
-          Button(
-            onTap: refresh,
-            child: const Text('Retry'),
+          Builder(
+            builder: (final BuildContext context) => Button(
+              onTap: refresh,
+              child: Text(context.l10n.t('Retry')),
+            ),
           ),
         ],
       );

@@ -120,12 +120,18 @@ class AuthRepository {
   }
 
   Future<AccessTokenModel> oauth2() async {
+    if (!PrivateKeys.isConfigured) {
+      throw Exception(
+        'GitHub OAuth 未配置：构建时缺少 --dart-define=GITHUB_CLIENT_ID / '
+        'GITHUB_CLIENT_SECRET。',
+      );
+    }
     const FlutterAppAuth appAuth = FlutterAppAuth();
     final AuthorizationTokenResponse? result =
         await appAuth.authorizeAndExchangeCode(
       AuthorizationTokenRequest(
         PrivateKeys.clientID,
-        'auth.felix.diohub://login-callback',
+        PrivateKeys.redirectUri,
         clientSecret: PrivateKeys.clientSecret,
         serviceConfiguration: const AuthorizationServiceConfiguration(
           tokenEndpoint: 'https://github.com/login/oauth/access_token',

@@ -85,7 +85,9 @@ class TimelineShimmerItem extends StatelessWidget {
                         ShimmerWidget.container(
                           height: 12,
                           width: 30,
-                          borderRadius: Theme.of(context).surfaceStyle.borderRadiusSmall(),
+                          borderRadius: Theme.of(context)
+                              .surfaceStyle
+                              .borderRadiusSmall(),
                         ),
                       ],
                     ),

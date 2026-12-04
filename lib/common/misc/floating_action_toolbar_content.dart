@@ -20,19 +20,19 @@ Map<String?, List<ActionButtonData>> _groupActionsByCategory(
 ) {
   final Map<String?, List<ActionButtonData>> grouped = {};
   String? currentCategory;
-  
+
   for (final action in actions) {
     final category = action.category;
-    
+
     // If category changed, start a new group
     if (category != currentCategory) {
       currentCategory = category;
     }
-    
+
     // Always ensure the category exists in the map before accessing it
     grouped.putIfAbsent(category, () => []).add(action);
   }
-  
+
   return grouped;
 }
 
@@ -44,10 +44,7 @@ Widget _buildCategoryDivider(BuildContext context) {
       height: 1,
       margin: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: Theme.of(context)
-            .colorScheme
-            .outline
-            .withOpacity(0.12),
+        color: Theme.of(context).colorScheme.outline.withOpacity(0.12),
       ),
     ),
   );
@@ -64,14 +61,12 @@ Widget _buildCategoryHeader(BuildContext context, String category) {
     child: Text(
       category.toUpperCase(),
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-        color: Theme.of(context)
-            .colorScheme
-            .onSurfaceVariant
-            .withOpacity(0.6),
-        fontSize: 11,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
+            color:
+                Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.6),
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.5,
+          ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     ),
@@ -134,374 +129,427 @@ Widget buildToolbarContent({
           child: Material(
             color: Colors.transparent,
             child: LayoutBuilder(
-            builder: (context, constraints) {
-              final screenWidth = MediaQuery.of(context).size.width;
-              final expandedWidth = screenWidth * 0.9;
+              builder: (context, constraints) {
+                final screenWidth = MediaQuery.of(context).size.width;
+                final expandedWidth = screenWidth * 0.9;
 
-              final content = AnimatedSize(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOutCubic,
-                alignment: Alignment.center,
-                child: Column(
-                  key: toolbarKey,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: callbacks.isExpanded ? 20 : 8,
-                        vertical: callbacks.isExpanded ? 12 : 8,
-                      ),
-                      child: Builder(
-                        builder: (context) {
-                          final isNearTop = callbacks.nearPosition ==
-                              base.FloatingPosition.top;
+                final content = AnimatedSize(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOutCubic,
+                  alignment: Alignment.center,
+                  child: Column(
+                    key: toolbarKey,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: callbacks.isExpanded ? 20 : 8,
+                          vertical: callbacks.isExpanded ? 12 : 8,
+                        ),
+                        child: Builder(
+                          builder: (context) {
+                            final isNearTop = callbacks.nearPosition ==
+                                base.FloatingPosition.top;
 
-                          // Don't filter by visible here - let animated widgets handle visibility animations
-                          // They will filter internally to prevent hit test errors when fully hidden
-                          final visibleProminentActionsExpanded =
-                              allProminentActions;
+                            // Don't filter by visible here - let animated widgets handle visibility animations
+                            // They will filter internally to prevent hit test errors when fully hidden
+                            final visibleProminentActionsExpanded =
+                                allProminentActions;
 
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(height: callbacks.isExpanded ? 2 : 4),
-                              if (!callbacks.isExpanded)
-                                Center(
-                                  child: IntrinsicWidth(
-                                    child: _AnimatedCollapsedActionsRow(
-                                      enabledActions: allCollapsedEnabled,
-                                      disabledActions: allCollapsedDisabled,
-                                      prominentActions: allProminentActions,
-                                      spacing: spacing,
-                                      buildCompactIconButton:
-                                          buildCompactIconButton,
-                                      buildCompactProminentButton:
-                                          buildCompactProminentButton,
-                                      prominentActionBuilder:
-                                          prominentActionBuilder,
-                                      callbacks: callbacks,
-                                      onCollapseRequested: onCollapseRequested,
-                                      context: context,
-                                      expandAnimation: expandAnimation,
-                                      toolbarKey: toolbarKey,
-                                      debugLogging: debugLogging,
+                            return Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(height: callbacks.isExpanded ? 2 : 4),
+                                if (!callbacks.isExpanded)
+                                  Center(
+                                    child: IntrinsicWidth(
+                                      child: _AnimatedCollapsedActionsRow(
+                                        enabledActions: allCollapsedEnabled,
+                                        disabledActions: allCollapsedDisabled,
+                                        prominentActions: allProminentActions,
+                                        spacing: spacing,
+                                        buildCompactIconButton:
+                                            buildCompactIconButton,
+                                        buildCompactProminentButton:
+                                            buildCompactProminentButton,
+                                        prominentActionBuilder:
+                                            prominentActionBuilder,
+                                        callbacks: callbacks,
+                                        onCollapseRequested:
+                                            onCollapseRequested,
+                                        context: context,
+                                        expandAnimation: expandAnimation,
+                                        toolbarKey: toolbarKey,
+                                        debugLogging: debugLogging,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              AnimatedBuilder(
-                                animation: expandAnimation,
-                                builder: (context, child) {
-                                  // Apply easing curve for smoother animation
-                                  final curvedValue = Curves.easeInOutCubic
-                                      .transform(expandAnimation.value);
+                                AnimatedBuilder(
+                                  animation: expandAnimation,
+                                  builder: (context, child) {
+                                    // Apply easing curve for smoother animation
+                                    final curvedValue = Curves.easeInOutCubic
+                                        .transform(expandAnimation.value);
 
-                                  // Add opacity animation for smoother collapse
-                                  final opacity = curvedValue.clamp(0.0, 1.0);
+                                    // Add opacity animation for smoother collapse
+                                    final opacity = curvedValue.clamp(0.0, 1.0);
 
-                                  // Add subtle scale animation
-                                  final scale = 0.95 + (curvedValue * 0.05);
+                                    // Add subtle scale animation
+                                    final scale = 0.95 + (curvedValue * 0.05);
 
-                                  return Opacity(
-                                    opacity: opacity,
-                                    child: Transform.scale(
-                                      scale: scale,
-                                      alignment: isNearTop
-                                          ? Alignment.topCenter
-                                          : Alignment.bottomCenter,
-                                      child: SizeTransition(
-                                        sizeFactor: expandAnimation,
-                                        axisAlignment: isNearTop ? -1.0 : 1.0,
-                                        child: callbacks.isExpanded
-                                            ? Column(
-                                                mainAxisSize: MainAxisSize.min,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.stretch,
-                                                children: [
-                                                  // Title and subtitle (minimal, clean)
-                                                  if (title != null &&
-                                                      title.isNotEmpty)
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              left: 4,
-                                                              bottom: 10),
-                                                      child: Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          Text(
-                                                            title,
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .titleLarge
-                                                                ?.copyWith(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  fontSize: 19,
-                                                                  color: Theme.of(
-                                                                          context)
-                                                                      .colorScheme
-                                                                      .onSurface
-                                                                      .withOpacity(
-                                                                          0.87),
-                                                                ),
-                                                            maxLines: 1,
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                          ),
-                                                          if (subtitle !=
-                                                                  null &&
-                                                              subtitle
-                                                                  .isNotEmpty)
-                                                            Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .only(
-                                                                      top: 2),
-                                                              child: Text(
-                                                                subtitle,
-                                                                style: Theme.of(
-                                                                        context)
-                                                                    .textTheme
-                                                                    .bodyMedium
-                                                                    ?.copyWith(
-                                                                      color: Theme.of(
-                                                                              context)
-                                                                          .colorScheme
-                                                                          .onSurface
-                                                                          .withOpacity(
-                                                                              0.6),
-                                                                      fontSize:
-                                                                          13,
-                                                                    ),
-                                                                maxLines: 1,
-                                                                overflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                              ),
-                                                            ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  // Regular actions in compact wrapping grid
-                                                  LayoutBuilder(
-                                                    builder:
-                                                        (context, constraints) {
-                                                      // Ensure we have bounded constraints
-                                                      if (!constraints
-                                                              .hasBoundedWidth ||
-                                                          constraints.maxWidth
-                                                              .isInfinite ||
-                                                          constraints
-                                                                  .maxWidth <=
-                                                              0) {
-                                                        // Return empty container if constraints are invalid
-                                                        return const SizedBox
-                                                            .shrink();
-                                                      }
-
-                                                      // Don't filter by visible here - let animated widgets handle visibility animations
-                                                      // They will filter internally to prevent hit test errors when fully hidden
-                                                      final allActions =
-                                                          regularActions;
-
-                                                      if (allActions.isEmpty) {
-                                                        return const SizedBox
-                                                            .shrink();
-                                                      }
-
-                                                      // Group actions by category
-                                                      final groupedActions = _groupActionsByCategory(allActions);
-                                                      final categories = groupedActions.keys.toList();
-
-                                                      // Filter categories to only include those with visible actions
-                                                      final categoriesWithVisibleActions = categories.where((category) {
-                                                        final categoryActions = groupedActions[category]!;
-                                                        return categoryActions.any((action) => action.isVisibleInExpanded);
-                                                      }).toList();
-
-                                                      // Compact wrapping grid with categories - tighter spacing for modern look
-                                                      return Padding(
+                                    return Opacity(
+                                      opacity: opacity,
+                                      child: Transform.scale(
+                                        scale: scale,
+                                        alignment: isNearTop
+                                            ? Alignment.topCenter
+                                            : Alignment.bottomCenter,
+                                        child: SizeTransition(
+                                          sizeFactor: expandAnimation,
+                                          axisAlignment: isNearTop ? -1.0 : 1.0,
+                                          child: callbacks.isExpanded
+                                              ? Column(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment
+                                                          .stretch,
+                                                  children: [
+                                                    // Title and subtitle (minimal, clean)
+                                                    if (title != null &&
+                                                        title.isNotEmpty)
+                                                      Padding(
                                                         padding:
                                                             const EdgeInsets
                                                                 .only(
-                                                                bottom: 8),
+                                                                left: 4,
+                                                                bottom: 10),
                                                         child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                          mainAxisSize: MainAxisSize.min,
-                                                          children: categoriesWithVisibleActions.asMap().entries.map((categoryEntry) {
-                                                            final categoryIndex = categoryEntry.key;
-                                                            final category = categoryEntry.value;
-                                                            final categoryActions = groupedActions[category]!;
-
-                                                            return Column(
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                              mainAxisSize: MainAxisSize.min,
-                                                              children: [
-                                                                // Section header (only if category is not null and not empty)
-                                                                if (category != null && category.isNotEmpty)
-                                                                  _buildCategoryHeader(context, category),
-                                                                
-                                                                // Actions in this category
-                                                                Wrap(
-                                                                  spacing: 6.0,
-                                                                  runSpacing: 6.0,
-                                                                  alignment: WrapAlignment.start,
-                                                                  children: categoryActions
-                                                                      .asMap()
-                                                                      .entries
-                                                                      .map((entry) {
-                                                                    final index = entry.key;
-                                                                    final action = entry.value;
-
-                                                                    return _AnimatedExpandedAction(
-                                                                      key: ValueKey(
-                                                                          'expanded_${action.label}_${action.icon}'),
-                                                                      action: action,
-                                                                      index: index,
-                                                                      callbacks:
-                                                                          callbacks,
-                                                                      onCollapseRequested:
-                                                                          onCollapseRequested,
-                                                                      expandAnimation:
-                                                                          expandAnimation,
-                                                                      isNearTop: callbacks
-                                                                              .nearPosition ==
-                                                                          base.FloatingPosition
-                                                                              .top,
-                                                                    );
-                                                                  }).toList(),
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
+                                                          children: [
+                                                            Text(
+                                                              title,
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .titleLarge
+                                                                  ?.copyWith(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    fontSize:
+                                                                        19,
+                                                                    color: Theme.of(
+                                                                            context)
+                                                                        .colorScheme
+                                                                        .onSurface
+                                                                        .withOpacity(
+                                                                            0.87),
+                                                                  ),
+                                                              maxLines: 1,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                            ),
+                                                            if (subtitle !=
+                                                                    null &&
+                                                                subtitle
+                                                                    .isNotEmpty)
+                                                              Padding(
+                                                                padding:
+                                                                    const EdgeInsets
+                                                                        .only(
+                                                                        top: 2),
+                                                                child: Text(
+                                                                  subtitle,
+                                                                  style: Theme.of(
+                                                                          context)
+                                                                      .textTheme
+                                                                      .bodyMedium
+                                                                      ?.copyWith(
+                                                                        color: Theme.of(context)
+                                                                            .colorScheme
+                                                                            .onSurface
+                                                                            .withOpacity(0.6),
+                                                                        fontSize:
+                                                                            13,
+                                                                      ),
+                                                                  maxLines: 1,
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
                                                                 ),
-                                                                
-                                                                // Divider after category (except for last category)
-                                                                if (categoryIndex < categoriesWithVisibleActions.length - 1)
-                                                                  _buildCategoryDivider(context),
-                                                              ],
-                                                            );
-                                                          }).toList(),
+                                                              ),
+                                                          ],
                                                         ),
-                                                      );
-                                                    },
-                                                  ),
-                                                ],
-                                              )
-                                            : const SizedBox.shrink(),
+                                                      ),
+                                                    // Regular actions in compact wrapping grid
+                                                    LayoutBuilder(
+                                                      builder: (context,
+                                                          constraints) {
+                                                        // Ensure we have bounded constraints
+                                                        if (!constraints
+                                                                .hasBoundedWidth ||
+                                                            constraints.maxWidth
+                                                                .isInfinite ||
+                                                            constraints
+                                                                    .maxWidth <=
+                                                                0) {
+                                                          // Return empty container if constraints are invalid
+                                                          return const SizedBox
+                                                              .shrink();
+                                                        }
+
+                                                        // Don't filter by visible here - let animated widgets handle visibility animations
+                                                        // They will filter internally to prevent hit test errors when fully hidden
+                                                        final allActions =
+                                                            regularActions;
+
+                                                        if (allActions
+                                                            .isEmpty) {
+                                                          return const SizedBox
+                                                              .shrink();
+                                                        }
+
+                                                        // Group actions by category
+                                                        final groupedActions =
+                                                            _groupActionsByCategory(
+                                                                allActions);
+                                                        final categories =
+                                                            groupedActions.keys
+                                                                .toList();
+
+                                                        // Filter categories to only include those with visible actions
+                                                        final categoriesWithVisibleActions =
+                                                            categories.where(
+                                                                (category) {
+                                                          final categoryActions =
+                                                              groupedActions[
+                                                                  category]!;
+                                                          return categoryActions
+                                                              .any((action) =>
+                                                                  action
+                                                                      .isVisibleInExpanded);
+                                                        }).toList();
+
+                                                        // Compact wrapping grid with categories - tighter spacing for modern look
+                                                        return Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .only(
+                                                                  bottom: 8),
+                                                          child: Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .min,
+                                                            children:
+                                                                categoriesWithVisibleActions
+                                                                    .asMap()
+                                                                    .entries
+                                                                    .map(
+                                                                        (categoryEntry) {
+                                                              final categoryIndex =
+                                                                  categoryEntry
+                                                                      .key;
+                                                              final category =
+                                                                  categoryEntry
+                                                                      .value;
+                                                              final categoryActions =
+                                                                  groupedActions[
+                                                                      category]!;
+
+                                                              return Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .min,
+                                                                children: [
+                                                                  // Section header (only if category is not null and not empty)
+                                                                  if (category !=
+                                                                          null &&
+                                                                      category
+                                                                          .isNotEmpty)
+                                                                    _buildCategoryHeader(
+                                                                        context,
+                                                                        category),
+
+                                                                  // Actions in this category
+                                                                  Wrap(
+                                                                    spacing:
+                                                                        6.0,
+                                                                    runSpacing:
+                                                                        6.0,
+                                                                    alignment:
+                                                                        WrapAlignment
+                                                                            .start,
+                                                                    children: categoryActions
+                                                                        .asMap()
+                                                                        .entries
+                                                                        .map(
+                                                                            (entry) {
+                                                                      final index =
+                                                                          entry
+                                                                              .key;
+                                                                      final action =
+                                                                          entry
+                                                                              .value;
+
+                                                                      return _AnimatedExpandedAction(
+                                                                        key: ValueKey(
+                                                                            'expanded_${action.label}_${action.icon}'),
+                                                                        action:
+                                                                            action,
+                                                                        index:
+                                                                            index,
+                                                                        callbacks:
+                                                                            callbacks,
+                                                                        onCollapseRequested:
+                                                                            onCollapseRequested,
+                                                                        expandAnimation:
+                                                                            expandAnimation,
+                                                                        isNearTop:
+                                                                            callbacks.nearPosition ==
+                                                                                base.FloatingPosition.top,
+                                                                      );
+                                                                    }).toList(),
+                                                                  ),
+
+                                                                  // Divider after category (except for last category)
+                                                                  if (categoryIndex <
+                                                                      categoriesWithVisibleActions
+                                                                              .length -
+                                                                          1)
+                                                                    _buildCategoryDivider(
+                                                                        context),
+                                                                ],
+                                                              );
+                                                            }).toList(),
+                                                          ),
+                                                        );
+                                                      },
+                                                    ),
+                                                  ],
+                                                )
+                                              : const SizedBox.shrink(),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                // Prominent actions using Column (only when expanded)
+                                // Always include the section so widgets can animate out smoothly
+                                // Use SizeExpandedSection to collapse padding when all actions are hidden
+                                if (callbacks.isExpanded &&
+                                    visibleProminentActionsExpanded.isNotEmpty)
+                                  SizeExpandedSection(
+                                    expand: visibleProminentActionsExpanded
+                                        .any((a) => a.isVisibleInExpanded),
+                                    axis: Axis.vertical,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 10),
+                                      child: LayoutBuilder(
+                                        builder: (context, constraints) {
+                                          // Ensure we have bounded constraints
+                                          if (!constraints.hasBoundedWidth ||
+                                              constraints.maxWidth.isInfinite ||
+                                              constraints.maxWidth <= 0) {
+                                            return const SizedBox.shrink();
+                                          }
+
+                                          // Map over ALL actions (not just visible ones) so animations work properly
+                                          // The _AnimatedProminentAction widget handles visibility internally
+                                          // Filter to only visible actions for determining last item spacing
+                                          final actuallyVisibleExpanded =
+                                              visibleProminentActionsExpanded
+                                                  .where((a) =>
+                                                      a.isVisibleInExpanded)
+                                                  .toList();
+
+                                          return Column(
+                                            key: const ValueKey(
+                                                'prominent_actions_column'),
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
+                                            children:
+                                                visibleProminentActionsExpanded
+                                                    .asMap()
+                                                    .entries
+                                                    .map((entry) {
+                                              final action = entry.value;
+                                              // Check if this is the last VISIBLE action for spacing
+                                              final isLastVisible =
+                                                  actuallyVisibleExpanded
+                                                          .isNotEmpty &&
+                                                      action ==
+                                                          actuallyVisibleExpanded[
+                                                              actuallyVisibleExpanded
+                                                                      .length -
+                                                                  1];
+                                              // Pass bottomPadding to _AnimatedProminentAction so it's inside SizeTransition
+                                              return SizedBox(
+                                                width: double.infinity,
+                                                child: _AnimatedProminentAction(
+                                                  key: ValueKey(
+                                                      'prominent_expanded_${action.label}'),
+                                                  action: action,
+                                                  prominentActionBuilder:
+                                                      prominentActionBuilder ??
+                                                          buildProminentActionCard,
+                                                  expandAnimation:
+                                                      expandAnimation,
+                                                  callbacks: callbacks,
+                                                  toolbarKey: toolbarKey,
+                                                  bottomPadding:
+                                                      isLastVisible ? 0 : 8.0,
+                                                  debugLogging: debugLogging,
+                                                ),
+                                              );
+                                            }).toList(),
+                                          );
+                                        },
                                       ),
                                     ),
-                                  );
-                                },
-                              ),
-                              // Prominent actions using Column (only when expanded)
-                              // Always include the section so widgets can animate out smoothly
-                              // Use SizeExpandedSection to collapse padding when all actions are hidden
-                              if (callbacks.isExpanded &&
-                                  visibleProminentActionsExpanded.isNotEmpty)
-                                SizeExpandedSection(
-                                  expand: visibleProminentActionsExpanded
-                                      .any((a) => a.isVisibleInExpanded),
-                                  axis: Axis.vertical,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 10),
-                                    child: LayoutBuilder(
-                                      builder: (context, constraints) {
-                                        // Ensure we have bounded constraints
-                                        if (!constraints.hasBoundedWidth ||
-                                            constraints.maxWidth.isInfinite ||
-                                            constraints.maxWidth <= 0) {
-                                          return const SizedBox.shrink();
-                                        }
-
-                                        // Map over ALL actions (not just visible ones) so animations work properly
-                                        // The _AnimatedProminentAction widget handles visibility internally
-                                        // Filter to only visible actions for determining last item spacing
-                                        final actuallyVisibleExpanded =
-                                            visibleProminentActionsExpanded
-                                                .where((a) =>
-                                                    a.isVisibleInExpanded)
-                                                .toList();
-
-                                        return Column(
-                                          key: const ValueKey(
-                                              'prominent_actions_column'),
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.stretch,
-                                          children:
-                                              visibleProminentActionsExpanded
-                                                  .asMap()
-                                                  .entries
-                                                  .map((entry) {
-                                            final action = entry.value;
-                                            // Check if this is the last VISIBLE action for spacing
-                                            final isLastVisible =
-                                                actuallyVisibleExpanded
-                                                        .isNotEmpty &&
-                                                    action ==
-                                                        actuallyVisibleExpanded[
-                                                            actuallyVisibleExpanded
-                                                                    .length -
-                                                                1];
-                                            // Pass bottomPadding to _AnimatedProminentAction so it's inside SizeTransition
-                                            return SizedBox(
-                                              width: double.infinity,
-                                              child: _AnimatedProminentAction(
-                                                key: ValueKey(
-                                                    'prominent_expanded_${action.label}'),
-                                                action: action,
-                                                prominentActionBuilder:
-                                                    prominentActionBuilder ??
-                                                        buildProminentActionCard,
-                                                expandAnimation:
-                                                    expandAnimation,
-                                                callbacks: callbacks,
-                                                toolbarKey: toolbarKey,
-                                                bottomPadding:
-                                                    isLastVisible ? 0 : 8.0,
-                                                debugLogging: debugLogging,
-                                              ),
-                                            );
-                                          }).toList(),
-                                        );
-                                      },
-                                    ),
                                   ),
-                                ),
-                              SizedBox(height: callbacks.isExpanded ? 4 : 4),
-                            ],
-                          );
-                        },
+                                SizedBox(height: callbacks.isExpanded ? 4 : 4),
+                              ],
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-
-              // Only apply width constraints when expanded
-              if (callbacks.isExpanded) {
-                return ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minWidth: expandedWidth.clamp(0.0, double.infinity),
-                    maxWidth: expandedWidth.clamp(0.0, double.infinity),
+                    ],
                   ),
-                  child: content,
                 );
-              }
 
-              // When collapsed, use IntrinsicWidth to prevent full-width expansion
-              return content;
-            },
+                // Only apply width constraints when expanded
+                if (callbacks.isExpanded) {
+                  return ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minWidth: expandedWidth.clamp(0.0, double.infinity),
+                      maxWidth: expandedWidth.clamp(0.0, double.infinity),
+                    ),
+                    child: content,
+                  );
+                }
+
+                // When collapsed, use IntrinsicWidth to prevent full-width expansion
+                return content;
+              },
+            ),
           ),
         ),
-      ),
-    );
-  },
-);
+      );
+    },
+  );
 }
 
 /// Build draggable indicator
@@ -719,7 +767,8 @@ Widget buildCompactIconButton(
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: iconColor.withOpacity(0.15),
-                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                    borderRadius:
+                        Theme.of(context).surfaceStyle.borderRadiusMedium(),
                   ),
                   child: Text(
                     badgeText,
@@ -816,7 +865,8 @@ Widget buildExpandedActionWithLabel(
                       const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
                   decoration: BoxDecoration(
                     color: iconColor.withOpacity(0.15),
-                    borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                    borderRadius:
+                        Theme.of(context).surfaceStyle.borderRadiusMedium(),
                   ),
                   child: Text(
                     badgeText,
@@ -919,7 +969,7 @@ class _AnimatedCollapsedActionsRowState
                 final index = entry.key;
                 final action = entry.value;
                 final isVisible = _isVisibleInCollapsed(action);
-                
+
                 // Find the next visible action in the list (starting from the next index)
                 ActionButtonData? nextVisibleAction;
                 for (var i = index + 1; i < allActionsInOrder.length; i++) {
@@ -928,12 +978,13 @@ class _AnimatedCollapsedActionsRowState
                     break;
                   }
                 }
-                
+
                 // Show divider only if this action is visible AND there's a next visible action
                 final showDivider = isVisible && nextVisibleAction != null;
 
                 return _AnimatedActionButton(
-                  key: ValueKey('${action.enabled ? 'enabled' : 'disabled'}_${action.label}_${action.icon}'),
+                  key: ValueKey(
+                      '${action.enabled ? 'enabled' : 'disabled'}_${action.label}_${action.icon}'),
                   action: action,
                   spacing: widget.spacing,
                   buildCompactIconButton: widget.buildCompactIconButton,

@@ -16,11 +16,15 @@ class StringFunctions {
   bool isStringStartingWith(final String string2) =>
       string.toLowerCase().startsWith(string2.toLowerCase());
 
-  String replaceAllinString(final String string2,
-          [final String replaceWith = '',]) =>
+  String replaceAllinString(
+    final String string2, [
+    final String replaceWith = '',
+  ]) =>
       string.toLowerCase().replaceAll(string2.toLowerCase(), replaceWith);
 
-  String replaceFirstInString(final String string2,
-          [final String replaceWith = '',]) =>
+  String replaceFirstInString(
+    final String string2, [
+    final String replaceWith = '',
+  ]) =>
       string.toLowerCase().replaceFirst(string2.toLowerCase(), replaceWith);
 }

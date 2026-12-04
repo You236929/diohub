@@ -94,13 +94,11 @@ class _IconButton extends StatelessWidget {
           child: Icon(
             icon,
             size: size,
-            color: isActive
-                ? context.colorScheme.primary
-                : color.withOpacity(0.6),
+            color:
+                isActive ? context.colorScheme.primary : color.withOpacity(0.6),
           ),
         ),
       ),
     );
   }
 }
-

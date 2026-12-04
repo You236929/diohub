@@ -30,4 +30,3 @@ class TimelineDeleteContent extends StatelessWidget {
     );
   }
 }
-

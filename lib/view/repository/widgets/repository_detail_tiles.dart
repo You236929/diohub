@@ -7,6 +7,7 @@ import 'package:diohub/common/misc/profile_banner.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Builds the detail tiles section for the repository header
 Widget buildDetailTilesSection(
@@ -108,11 +109,13 @@ Widget buildDetailTilesSection(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DetailTileText('${repo.issues.totalCount} open issues'),
+          DetailTileText(
+              context.l10n.t('${repo.issues.totalCount} open issues')),
           const SizedBox(height: 4),
-          DetailTileText('${repo.forkCount} forks'),
+          DetailTileText(context.l10n.t('${repo.forkCount} forks')),
           const SizedBox(height: 4),
-          DetailTileText('${repo.watchers.totalCount} watchers'),
+          DetailTileText(
+              context.l10n.t('${repo.watchers.totalCount} watchers')),
         ],
       ),
     ),
@@ -125,8 +128,6 @@ Widget buildDetailTilesSection(
       defaultVisibleCount:
           3, // Show 3 tiles by default (Owner, Language, Created)
     ),
-    onExpandChanged: (isExpanded) {
-    
-    },
+    onExpandChanged: (isExpanded) {},
   );
 }

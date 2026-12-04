@@ -182,7 +182,8 @@ class ContributionInfoChip extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: theme.surfaceStyle.borderRadius(size: BorderRadiusSize.large),
+      borderRadius:
+          theme.surfaceStyle.borderRadius(size: BorderRadiusSize.large),
       child: chipContent,
     );
   }

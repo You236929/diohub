@@ -19,6 +19,7 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_portal/flutter_portal.dart';
 import 'package:intl/intl.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class SearchOverlayScreen extends StatefulWidget {
@@ -409,12 +410,12 @@ class SearchOverlayScreenState extends State<SearchOverlayScreen> {
                                 //   context,
                                 //   listen: false,
                                 // ).currentSetting.secondary,
-                                child: const Padding(
+                                child: Padding(
                                   padding: EdgeInsets.all(16),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: <Widget>[
-                                      Text('Back'),
+                                      Text(context.l10n.t('Back')),
                                     ],
                                   ),
                                 ),
@@ -440,12 +441,12 @@ class SearchOverlayScreenState extends State<SearchOverlayScreen> {
                                 //   context,
                                 //   listen: false,
                                 // ).currentSetting.secondary,
-                                child: const Padding(
+                                child: Padding(
                                   padding: EdgeInsets.all(16),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: <Widget>[
-                                      Text('Search'),
+                                      Text(context.l10n.t('Search')),
                                     ],
                                   ),
                                 ),
@@ -641,10 +642,10 @@ class _SearchBarState extends State<_SearchBar> {
                         });
                         widget.onChanged(searchData.cleared);
                       },
-                      child: const Center(
+                      child: Center(
                         child: Padding(
                           padding: EdgeInsets.all(16),
-                          child: Text('Tap to Clear'),
+                          child: Text(context.l10n.t('Tap to Clear')),
                         ),
                       ),
                     ),

@@ -16,7 +16,8 @@ class CommitCardDataModel {
     final payload = event.payload;
     // Use size (total commits) or distinctSize (distinct commits) instead of commits.length
     // because the commits array may be truncated by the GitHub API
-    final commitCount = payload?.size ?? payload?.distinctSize ?? payload?.commits?.length ?? 0;
+    final commitCount =
+        payload?.size ?? payload?.distinctSize ?? payload?.commits?.length ?? 0;
     final date = event.createdAt ?? DateTime.now();
 
     // Extract repo info from event

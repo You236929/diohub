@@ -39,11 +39,13 @@ class ShimmerWidget extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => ClipRRect(
-        borderRadius: borderRadius ??
-            Theme.of(context).surfaceStyle.borderRadiusMedium(),
+        borderRadius:
+            borderRadius ?? Theme.of(context).surfaceStyle.borderRadiusMedium(),
         child: Shimmer.fromColors(
-          baseColor: baseColor ?? context.colorScheme.onSurface.withOpacity(0.06),
-          highlightColor: highlightColor ?? context.colorScheme.onSurface.withOpacity(0.12),
+          baseColor:
+              baseColor ?? context.colorScheme.onSurface.withOpacity(0.06),
+          highlightColor:
+              highlightColor ?? context.colorScheme.onSurface.withOpacity(0.12),
           child: child ?? Container(),
         ),
       );

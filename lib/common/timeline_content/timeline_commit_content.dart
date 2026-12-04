@@ -50,7 +50,8 @@ class TimelineCommitContent extends StatelessWidget {
                 branch: branchName, // Branch name from PushEvent payload.ref
                 commitSha: ref, // Commit SHA from PushEvent payload.head
                 commitShaUrl: commitShaUrl,
-                contributionCount: repoInfo.count, // Commit count for this repository
+                contributionCount:
+                    repoInfo.count, // Commit count for this repository
               ),
             );
           } else {

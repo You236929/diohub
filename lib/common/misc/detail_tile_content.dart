@@ -22,7 +22,8 @@ class DetailTileContent extends StatelessWidget {
         fontWeight: FontWeight.w500,
         height: 1.3,
         color: textColor, // Explicitly override any theme color
-        fontSize: (baseStyle.fontSize ?? 14) * 0.9, // Slightly smaller (90% of original)
+        fontSize: (baseStyle.fontSize ?? 14) *
+            0.9, // Slightly smaller (90% of original)
       ),
       child: child,
     );
@@ -49,15 +50,14 @@ class DetailTileText extends StatelessWidget {
       fontWeight: FontWeight.w500,
       height: 1.3,
       color: textColor, // Explicitly override any theme color
-      fontSize: (themeStyle.fontSize ?? 14) * 0.9, // Slightly smaller (90% of original)
+      fontSize: (themeStyle.fontSize ?? 14) *
+          0.9, // Slightly smaller (90% of original)
     );
-    
+
     return DetailTileContent(
       child: Text(
         text,
-        style: color != null
-            ? baseStyle.copyWith(color: color)
-            : baseStyle,
+        style: color != null ? baseStyle.copyWith(color: color) : baseStyle,
       ),
     );
   }
@@ -153,9 +153,11 @@ class DetailTileUserStack extends StatelessWidget {
           style: (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
             fontWeight: FontWeight.w500,
             height: 1.3,
-            color: context.colorScheme.onSurface.withOpacity(0.6), // Explicitly override
+            color: context.colorScheme.onSurface
+                .withOpacity(0.6), // Explicitly override
             fontStyle: FontStyle.italic,
-            fontSize: ((context.textTheme.bodyMedium?.fontSize ?? 14) * 0.9), // Slightly smaller
+            fontSize: ((context.textTheme.bodyMedium?.fontSize ?? 14) *
+                0.9), // Slightly smaller
           ),
         ),
       );
@@ -189,11 +191,14 @@ class DetailTileUserStack extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               '+${totalCount - 3}',
-              style: (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
+              style:
+                  (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
                 fontWeight: FontWeight.w500,
                 height: 1.3,
-                color: context.colorScheme.onSurface.withOpacity(0.7), // Explicitly override
-                fontSize: ((context.textTheme.bodyMedium?.fontSize ?? 14) * 0.9), // Slightly smaller
+                color: context.colorScheme.onSurface
+                    .withOpacity(0.7), // Explicitly override
+                fontSize: ((context.textTheme.bodyMedium?.fontSize ?? 14) *
+                    0.9), // Slightly smaller
               ),
             ),
           ],
@@ -278,9 +283,11 @@ class DetailTileLinkedIssue extends StatelessWidget {
               children: [
                 Text(
                   '#$number',
-                  style: (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
+                  style: (context.textTheme.bodyMedium ?? const TextStyle())
+                      .copyWith(
                     fontWeight: FontWeight.w600,
-                    fontSize: ((context.textTheme.bodyMedium?.fontSize ?? 14) * 0.9),
+                    fontSize:
+                        ((context.textTheme.bodyMedium?.fontSize ?? 14) * 0.9),
                     color: context.colorScheme.onSurface.withOpacity(0.9),
                   ),
                 ),
@@ -289,20 +296,27 @@ class DetailTileLinkedIssue extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: (context.textTheme.bodySmall ?? const TextStyle()).copyWith(
-                    fontSize: ((context.textTheme.bodySmall?.fontSize ?? 12) * 0.9),
-                    color: context.colorScheme.onSurfaceVariant.withOpacity(0.8),
+                  style: (context.textTheme.bodySmall ?? const TextStyle())
+                      .copyWith(
+                    fontSize:
+                        ((context.textTheme.bodySmall?.fontSize ?? 12) * 0.9),
+                    color:
+                        context.colorScheme.onSurfaceVariant.withOpacity(0.8),
                   ),
                 ),
-                if (repositoryOwner.isNotEmpty || repositoryName.isNotEmpty) ...[
+                if (repositoryOwner.isNotEmpty ||
+                    repositoryName.isNotEmpty) ...[
                   const SizedBox(height: 2),
                   Text(
                     '$repositoryOwner/$repositoryName',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: (context.textTheme.bodySmall ?? const TextStyle()).copyWith(
-                      fontSize: ((context.textTheme.bodySmall?.fontSize ?? 12) * 0.85),
-                      color: context.colorScheme.onSurfaceVariant.withOpacity(0.6),
+                    style: (context.textTheme.bodySmall ?? const TextStyle())
+                        .copyWith(
+                      fontSize: ((context.textTheme.bodySmall?.fontSize ?? 12) *
+                          0.85),
+                      color:
+                          context.colorScheme.onSurfaceVariant.withOpacity(0.6),
                     ),
                   ),
                 ],
@@ -333,4 +347,3 @@ class DetailTileLinkedIssuesStack extends StatelessWidget {
     );
   }
 }
-

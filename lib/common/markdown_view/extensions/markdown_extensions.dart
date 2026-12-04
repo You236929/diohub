@@ -138,7 +138,8 @@ class MyWidgetFactory extends WidgetFactory {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: context.colorScheme.surfaceVariant,
-                borderRadius: Theme.of(context).surfaceStyle.borderRadiusMedium(),
+                borderRadius:
+                    Theme.of(context).surfaceStyle.borderRadiusMedium(),
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -192,7 +193,6 @@ class MyWidgetFactory extends WidgetFactory {
                 color: context.colorScheme.primary,
                 width: 2,
               ),
-
             ),
           ),
           child: Padding(
@@ -453,4 +453,3 @@ class _MarkdownExtension {
 //     return child;
 //   }
 // }
-
