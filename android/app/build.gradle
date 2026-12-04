@@ -103,6 +103,9 @@ android {
             excludes += ['**/lib/armeabi/**', '**/lib/mips/**', '**/lib/mips64/**']
         }
     }
+    buildFeatures {
+        resValues true
+    }
     namespace 'com.felix.diohub'
     lint {
         disable 'InvalidPackage'
