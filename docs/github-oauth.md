@@ -34,8 +34,8 @@ GitHub → Settings → Developer settings → **OAuth Apps** → New OAuth App�
 - 仓库 secrets（推荐，push 触发的构建也能用）：
 
 ```bash
-gh secret set GITHUB_CLIENT_ID     --repo You236929/diohub --body "Iv1.xxxxxxxx"
-gh secret set GITHUB_CLIENT_SECRET --repo You236929/diohub --body "xxxxxxxx"
+gh secret set OAUTH_CLIENT_ID     --repo You236929/diohub --body "Ov23li..."
+gh secret set OAUTH_CLIENT_SECRET --repo You236929/diohub --body "xxxx"
 ```
 
 - 手动触发时临时传入：Actions → my-test-build → Run workflow，填 `client_id` / `client_secret`。
