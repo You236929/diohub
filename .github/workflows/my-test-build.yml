@@ -1,0 +1,209 @@
+name: my-test-build
+
+# Builds the APKs for this fork on every push, and publishes them as a draft
+# release when it is dispatched with a `tag_name` (my-sync-upstream does that
+# after a successful upstream rebase).
+#
+# Signing: if `KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_ALIAS` are set as
+# repository secrets the release flavor is signed with that keystore. Without
+# them the workflow still produces installable APKs, but as debug `dev` builds
+# (debug keystore, ".dev" application id), and the release job is skipped.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "发布 Release 的 Tag（留空则只上传构建产物）"
+        required: false
+  repository_dispatch:
+  watch:
+    types: [started]
+  push:
+    branches:
+      # `**`: every branch, including ones with a slash in the name
+      - '**'
+    paths-ignore:
+      - "**.md"
+      - ".github/**"
+      - "!.github/workflows/my-test-build.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 构建参数的唯一来源：签名字段是否齐全，决定后续 job 打 release 还是 debug。
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      build_mode: ${{ steps.mode.outputs.build_mode }}
+      flavor: ${{ steps.mode.outputs.flavor }}
+      version: ${{ steps.mode.outputs.version }}
+    steps:
+      - name: 签出代码
+        uses: actions/checkout@v4
+
+      - name: 判断构建模式
+        id: mode
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version:\s*//p' pubspec.yaml | head -1 | tr -d '[:space:]')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ -n "${KEYSTORE_B64}" ]; then
+            echo "build_mode=release" >> "$GITHUB_OUTPUT"
+            echo "flavor=rel" >> "$GITHUB_OUTPUT"
+            echo "签名密钥已配置：构建 release（flavor rel）"
+          else
+            echo "build_mode=debug" >> "$GITHUB_OUTPUT"
+            echo "flavor=dev" >> "$GITHUB_OUTPUT"
+            echo "::warning::未配置 KEYSTORE_BASE64，改为构建 debug（flavor dev）APK，跳过 Release"
+          fi
+
+  build-android:
+    runs-on: ubuntu-latest
+    needs: prepare
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      # 三个 ABI 各打一份：每个 job 只跑一个 --target-platform，墙钟时间从
+      # 「三份 AOT + 三份打包」压成「一份 AOT + 一份打包」。
+      matrix:
+        include:
+          - abi: armeabi-v7a
+            platform: android-arm
+          - abi: arm64-v8a
+            platform: android-arm64
+          - abi: x86_64
+            platform: android-x64
+    steps:
+      - name: 签出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Java 环境
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 设置 Flutter 环境
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.0'
+          channel: stable
+          cache: true
+
+      - name: 恢复 pub 缓存
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+
+      - name: 安装依赖
+        run: flutter pub get
+
+      - name: 写入签名密钥
+        if: needs.prepare.outputs.build_mode == 'release'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          echo "$KEYSTORE_B64" | base64 -d > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=${KEYSTORE_PASSWORD}
+          keyPassword=${KEYSTORE_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: 打包 APK
+        run: |
+          set -euo pipefail
+          flutter build apk \
+            --${{ needs.prepare.outputs.build_mode }} \
+            --flavor ${{ needs.prepare.outputs.flavor }} \
+            --split-per-abi \
+            --target-platform=${{ matrix.platform }} \
+            --build-name=${{ needs.prepare.outputs.version }}
+
+      - name: 重命名 APK
+        id: apk
+        run: |
+          set -euo pipefail
+          apk_dir=build/app/outputs/flutter-apk
+          version=${{ needs.prepare.outputs.version }}
+          flavor=${{ needs.prepare.outputs.flavor }}
+          mode=${{ needs.prepare.outputs.build_mode }}
+          src="$apk_dir/app-${{ matrix.abi }}-${flavor}-${mode}.apk"
+          [ -f "$src" ] || { echo "::error::找不到 $src"; ls -l "$apk_dir"; exit 1; }
+          out="$apk_dir/DioHub-v${version}-${{ matrix.abi }}.apk"
+          mv -f "$src" "$out"
+          echo "path=$out" >> "$GITHUB_OUTPUT"
+          ls -l "$out"
+
+      - name: 校验 APK 只含目标 ABI
+        run: |
+          set -euo pipefail
+          apk="${{ steps.apk.outputs.path }}"
+          abi=${{ matrix.abi }}
+          libs=$(unzip -Z1 "$apk" | grep '^lib/' | cut -d/ -f2 | sort -u)
+          echo "libs in $apk: $libs"
+          if [ "$libs" != "$abi" ]; then
+            echo "::error::$apk 里的 ABI 是 [$libs]，期望 [$abi]"
+            exit 1
+          fi
+
+      - name: 删除签名材料
+        if: always()
+        run: |
+          rm -f android/key.properties android/app/upload-keystore.jks
+          rm -f build/app/outputs/flutter-apk/*.idsig
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: diohub-apk-${{ matrix.abi }}
+          path: build/app/outputs/flutter-apk/DioHub-*.apk
+          if-no-files-found: error
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [prepare, build-android]
+    if: needs.prepare.outputs.build_mode == 'release' && inputs.tag_name != ''
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - name: 下载全部 APK
+        uses: actions/download-artifact@v4
+        with:
+          pattern: diohub-apk-*
+          merge-multiple: true
+          path: apks
+
+      - name: 创建 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name }}
+          name: "DioHub ${{ inputs.tag_name }}"
+          target_commitish: ${{ github.sha }}
+          draft: true
+          generate_release_notes: true
+          files: apks/*.apk
+
+  cleanup:
+    runs-on: ubuntu-latest
+    needs: [prepare, build-android]
+    if: always()
+    steps:
+      - name: 清理旧的 workflow 运行记录
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.MY_GITHUB_TOKEN || secrets.GH_PAT || secrets.SYNC_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          retain_days: 7
+          keep_minimum_runs: 5

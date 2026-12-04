@@ -1,0 +1,145 @@
+name: my-sync-upstream
+
+# Hourly rebase of this fork's `development` onto upstream
+# NamanShergill/diohub:development, then hand the resulting version to
+# my-test-build.yml, which builds the APKs and (when given a tag) publishes
+# them as a draft release.
+#
+# The upstream remote is read-only here: nothing is ever pushed to it.
+
+permissions:
+  contents: write
+  actions: write
+
+on:
+  push:
+    branches:
+      - development
+    # Only this file, so a normal code push cannot re-trigger the sync loop.
+    paths:
+      - ".github/workflows/my_sync_upstream.yml"
+  schedule:
+    # Every hour at :20, off the top of the hour when GitHub is busiest.
+    - cron: "20 * * * *"
+  workflow_dispatch:
+  watch:
+    types: [started]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 签出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+          # 自定义 token 优先：secrets.MY_GITHUB_TOKEN（或 GH_PAT /
+          # SYNC_GITHUB_TOKEN）配了就用它，否则回落到仓库默认的 GITHUB_TOKEN。
+          # 自定义 token 需要 repo(contents: write) + workflow 权限。
+          token: ${{ secrets.MY_GITHUB_TOKEN || secrets.GH_PAT || secrets.SYNC_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: 配置 Git
+        run: |
+          set -euo pipefail
+          git config --global user.name "${{ github.repository_owner }}"
+          git config --global user.email "${{ github.repository_owner }}@users.noreply.github.com"
+
+      - name: 添加上游远程并拉取
+        run: |
+          set -euo pipefail
+          git remote remove upstream 2>/dev/null || true
+          git remote add upstream https://github.com/NamanShergill/diohub.git
+          git fetch --prune upstream development
+
+      - name: 检查上游是否有更新
+        id: check_update
+        run: |
+          set -euo pipefail
+          # 本地 development 先严格对齐 origin/development，作为 rebase 的干净基线。
+          git fetch origin development
+          git checkout -B development origin/development
+
+          BEHIND=$(git rev-list --count HEAD..upstream/development)
+          echo "behind_commits=$BEHIND"
+
+          if [ "$BEHIND" -eq 0 ]; then
+            echo "has_update=false" >> "$GITHUB_OUTPUT"
+            echo "当前 development 已包含上游最新提交，无更新"
+            exit 0
+          fi
+
+          echo "has_update=true" >> "$GITHUB_OUTPUT"
+          echo "上游有 $BEHIND 个新提交待同步"
+
+      - name: Rebase 上游提交
+        if: ${{ steps.check_update.outputs.has_update == 'true' }}
+        run: |
+          set -euo pipefail
+          git rebase upstream/development
+
+      - name: 推送 rebase 结果
+        if: ${{ steps.check_update.outputs.has_update == 'true' }}
+        run: |
+          set -euo pipefail
+          git push origin HEAD:development --force-with-lease
+        env:
+          GITHUB_TOKEN: ${{ secrets.MY_GITHUB_TOKEN || secrets.GH_PAT || secrets.SYNC_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+
+      # 版本号的唯一来源是 pubspec.yaml 的 `version:`（如 1.0.0-dev.2+5），
+      # tag 用 `v1.0.0-dev.2`：构建号 +5 不进 tag，否则每次改动都会造一个新
+      # release。同名 tag 已存在时补 `-pre.N`。
+      - name: 计算 Release Tag
+        id: compute_tag
+        if: ${{ steps.check_update.outputs.has_update == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.MY_GITHUB_TOKEN || secrets.GH_PAT || secrets.SYNC_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          base=$(sed -n 's/^version:\s*//p' pubspec.yaml | head -1 | tr -d '[:space:]')
+          base=${base%%+*}
+          echo "pubspec_version=$base"
+          final_tag="v${base}"
+
+          mapfile -t tags < <(gh api --paginate "repos/${REPO}/releases" --jq '.[].tag_name' || true)
+          printf 'existing tags:\n%s\n' "${tags[*]:-<none>}"
+
+          count=0
+          while printf '%s\n' "${tags[@]}" | grep -qxF "$final_tag"; do
+            count=$((count + 1))
+            final_tag="v${base}-pre.${count}"
+          done
+
+          echo "final_tag=$final_tag"
+          echo "tag=$final_tag" >> "$GITHUB_OUTPUT"
+
+      - name: 触发 my-test-build
+        if: ${{ steps.check_update.outputs.has_update == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.MY_GITHUB_TOKEN || secrets.GH_PAT || secrets.SYNC_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG_NAME: ${{ steps.compute_tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          echo "dispatch my-test-build.yml with tag_name=$TAG_NAME"
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            "/repos/${REPO}/actions/workflows/my-test-build.yml/dispatches" \
+            -f "ref=development" \
+            -f "inputs[tag_name]=${TAG_NAME}"
+
+      - name: 清理旧的 workflow 运行记录
+        if: always()
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.MY_GITHUB_TOKEN || secrets.GH_PAT || secrets.SYNC_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          retain_days: 7
+          keep_minimum_runs: 5
