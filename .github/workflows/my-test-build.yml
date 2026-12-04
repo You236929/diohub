@@ -159,8 +159,8 @@ jobs:
 
       - name: 打包 APK
         env:
-          GITHUB_CLIENT_ID: ${{ github.event.inputs.client_id || secrets.GITHUB_CLIENT_ID }}
-          GITHUB_CLIENT_SECRET: ${{ github.event.inputs.client_secret || secrets.GITHUB_CLIENT_SECRET }}
+          GITHUB_CLIENT_ID: ${{ github.event.inputs.client_id || secrets.OAUTH_CLIENT_ID }}
+          GITHUB_CLIENT_SECRET: ${{ github.event.inputs.client_secret || secrets.OAUTH_CLIENT_SECRET }}
         run: |
           set -euo pipefail
           if [ -z "${GITHUB_CLIENT_ID:-}" ]; then
