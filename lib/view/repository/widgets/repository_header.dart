@@ -60,14 +60,14 @@ Widget buildCollapsedHeader(
 Widget buildExpandedHeader(
   BuildContext context,
   GrepositoryInfoData_repository repo,
-  ValueNotifier<String> activeTabNotifier,
   DynamicTabsController tabController,
 ) {
   const double leadingWidth =
       56.0; // Standard Material Design back button width
-  return ValueListenableBuilder<String>(
-    valueListenable: activeTabNotifier,
-    builder: (context, currentTab, _) {
+  return ListenableBuilder(
+    listenable: tabController,
+    builder: (context, _) {
+      final String currentTab = tabController.activeIdentifier;
       final tabState = TabState(currentTab: currentTab);
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),

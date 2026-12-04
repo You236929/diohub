@@ -206,10 +206,11 @@ class RepositoryScreenState extends DeepLinkWidgetState<RepositoryScreen>
                     builder: (context) => SizedBox.expand(
                       child: FloatingToolbarWrapper(
                         toolbarBuilder: (scrollNotificationNotifier) {
-                          return ValueListenableBuilder<String>(
-                            valueListenable:
-                                tabController.activeIdentifierNotifier,
-                            builder: (context, currentTab, _) {
+                          return ListenableBuilder(
+                            listenable: tabController,
+                            builder: (context, _) {
+                              final String currentTab =
+                                  tabController.activeIdentifier;
                               final tabState = _getTabState(currentTab);
                               final ownerLogin = repo.owner.when(
                                 user: (u) => u.login,
@@ -251,7 +252,6 @@ class RepositoryScreenState extends DeepLinkWidgetState<RepositoryScreen>
                               expandedWidget: buildExpandedHeader(
                                 context,
                                 repo,
-                                tabController.activeIdentifierNotifier,
                                 tabController,
                               ),
                               actions: <Widget>[

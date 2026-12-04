@@ -343,10 +343,11 @@ class _InfinitePaginationListViewState<T>
                         padding: EdgeInsets.only(bottom: widget.padding.bottom),
                         child: Container(),
                       ),
-            firstPageErrorIndicatorBuilder: (final BuildContext context) =>
-                _FirstPageErrorIndicator(
+            firstPageErrorIndicatorBuilder:
+                (final BuildContext context, final Object error) =>
+                    _FirstPageErrorIndicator(
               onTryAgain: () => _pagingController.refresh(),
-              error: state.error,
+              error: error,
             ),
           ),
         ),

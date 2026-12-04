@@ -19,11 +19,11 @@ class AssigneeInfoCard extends StatelessWidget {
     super.key,
   });
 
-  final UnfinishedList<NodeWithPaginationInfo<Gactor>> availableList;
+  final UnfinishedList<NodeWithPaginationInfo<dynamic>> availableList;
   final String Function(
-    UnfinishedList<NodeWithPaginationInfo<Gactor>> availableList,
+    UnfinishedList<NodeWithPaginationInfo<dynamic>> availableList,
   ) titleBuilder;
-  final ScrollWrapperFuture<NodeWithPaginationInfo<Gactor>> fetchActorsList;
+  final ScrollWrapperFuture<NodeWithPaginationInfo<dynamic>> fetchActorsList;
   final VoidCallback? onTap;
   final Widget? trailing;
 
@@ -33,7 +33,7 @@ class AssigneeInfoCard extends StatelessWidget {
             ? null
             : () async {
                 if (availableList.totalCount > 1) {
-                  await BottomSheetPagination<NodeWithPaginationInfo<Gactor>>(
+                  await BottomSheetPagination<NodeWithPaginationInfo<dynamic>>(
                     paginatedListItemBuilder: _paginatedListItemBuilder,
                     paginationFuture: fetchActorsList,
                     title: titleBuilder.call(availableList),
@@ -72,7 +72,7 @@ class AssigneeInfoCard extends StatelessWidget {
             widgetBorderWidth: 0,
             children: availableList.limitedAvailableList
                 .map(
-                  (final NodeWithPaginationInfo<Gactor> e) =>
+                  (final NodeWithPaginationInfo<dynamic> e) =>
                       ProfileTile.avatar(
                     avatarUrl: e.node.avatarUrl.toString(),
                     padding: EdgeInsets.zero,
@@ -83,10 +83,10 @@ class AssigneeInfoCard extends StatelessWidget {
       };
 }
 
-ScrollWrapperBuilder<NodeWithPaginationInfo<Gactor>>
+ScrollWrapperBuilder<NodeWithPaginationInfo<dynamic>>
     get _paginatedListItemBuilder => (
           final BuildContext context,
-          final ScrollWrapperBuilderData<NodeWithPaginationInfo<Gactor>> data,
+          final ScrollWrapperBuilderData<NodeWithPaginationInfo<dynamic>> data,
         ) =>
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -111,7 +111,7 @@ Icon? _getIcon(final int listLength) => switch (listLength) {
     };
 
 List<Widget> _buildListItemChildren(
-  final ScrollWrapperBuilderData<NodeWithPaginationInfo<Gactor>> data,
+  final ScrollWrapperBuilderData<NodeWithPaginationInfo<dynamic>> data,
   final BuildContext context,
   final Widget child,
 ) =>

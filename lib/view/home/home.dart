@@ -133,9 +133,10 @@ class HomeScreenState extends State<HomeScreen>
     return SizedBox.expand(
       child: FloatingToolbarWrapper(
         toolbarBuilder: (scrollNotificationNotifier) =>
-            ValueListenableBuilder<String>(
-          valueListenable: tabsController.activeIdentifierNotifier,
-          builder: (context, currentTab, _) {
+            ListenableBuilder(
+          listenable: tabsController,
+          builder: (context, _) {
+            final String currentTab = tabsController.activeIdentifier;
             final isIssuesTab = currentTab == 'Issues';
             final isPullsTab = currentTab == 'Pulls';
             final hasSearchTab = isIssuesTab || isPullsTab;

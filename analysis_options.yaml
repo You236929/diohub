@@ -1,10 +1,15 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
-    exclude: [
-            dependencies/**,
-            # Only analyze the root lib/ directory
-        ]
+    exclude:
+        - dependencies/**
+        - vendor/**
+        - build/**
+        - android/**
+        - ios/**
+        - windows/**
+        - macos/**
+        - linux/**
     errors:
         # Workaround for Ferry also adding ignore all lint rules.
         duplicate_ignore: ignore

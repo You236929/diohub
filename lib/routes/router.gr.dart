@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:auto_route/auto_route.dart' as _i16;
 import 'package:diohub/adapters/deep_linking_handler.dart' as _i18;
 import 'package:diohub/common/search_overlay/search_overlay.dart' as _i12;

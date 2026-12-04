@@ -98,18 +98,15 @@ class LiquidGlassWrapper extends StatelessWidget {
     final effectiveGlassColor = glassColor ??
         colorScheme.surfaceContainerHighest
             .withOpacity(glassColorOpacity ?? 0.25);
-    final effectiveThickness = thickness ?? 2.5;
-    final effectiveRefractiveIndex = refractiveIndex ?? 1.5;
+    // 1.0 版的 LiquidGlassSettings 用 0..1 的 frost 取代了旧版的 blur(sigma)，
+    // 并把 per-shape 的颜色挪到了 LiquidGlassAppearance.tint。
+    final effectiveFrost = (effectiveBlur / 24.0).clamp(0.0, 1.0);
 
     final glassLayer = LiquidGlassLayer(
-      settings: LiquidGlassSettings(
-        blur: effectiveBlur,
-        glassColor: effectiveGlassColor,
-        thickness: effectiveThickness,
-        refractiveIndex: effectiveRefractiveIndex,
-      ),
+      settings: LiquidGlassSettings(frost: effectiveFrost),
       child: _hasShape
           ? LiquidGlass(
+              appearance: LiquidGlassAppearance(tint: effectiveGlassColor),
               shape: theme.surfaceStyle.shapeType == BorderShapeType.squircle
                   ? LiquidRoundedSuperellipse(
                       borderRadius: theme.surfaceStyle.radius(size!),

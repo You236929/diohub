@@ -80,29 +80,6 @@ jobs:
     steps:
       - name: 签出代码
         uses: actions/checkout@v4
-        with:
-          # 子模块在 .gitmodules 里用的是 SSH 地址，先普通签出再手动初始化（见下一步）
-          submodules: false
-
-      - name: 初始化子模块
-        run: |
-          set -euo pipefail
-          git config --global url."https://github.com/".insteadOf "git@github.com:"
-          # dependencies/appauth_ios 是历史遗留的 gitlink，.gitmodules 里没有对应条目，
-          # 也没找到可用的上游仓库，直接让 git submodule 以 128 退出。只从 CI 工作树的
-          # 索引里摘掉它，不改仓库内容。
-          git rm --cached -q dependencies/appauth_ios || true
-          git submodule sync --recursive
-          git submodule update --init --recursive
-          git submodule status
-
-      - name: 准备仓库外的 path 依赖
-        run: |
-          set -euo pipefail
-          # pubspec.yaml 的 animated_theme_switcher 指向 ../animated_theme_switcher，
-          # 在仓库目录之外，CI 里要自己拉一份（版本 2.0.9，与 pubspec.lock 一致）。
-          git clone --depth 1 https://github.com/NamanShergill/animated_theme_switcher.git ../animated_theme_switcher
-          sed -n '1,5p' ../animated_theme_switcher/pubspec.yaml
 
       - name: 设置 Java 环境
         uses: actions/setup-java@v4
@@ -113,7 +90,7 @@ jobs:
       - name: 设置 Flutter 环境
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.35.0'
+          flutter-version: '3.50.1'
           channel: stable
           cache: true
 
@@ -146,6 +123,20 @@ jobs:
           keyPassword=${KEYSTORE_PASSWORD}
           keyAlias=${KEY_ALIAS}
           storeFile=upload-keystore.jks
+          EOF
+
+      - name: 生成私有 keys
+        env:
+          GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
+          GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
+        run: |
+          set -euo pipefail
+          # lib/app/keys.dart 在 .gitignore 里（存放 OAuth 应用凭据），签出后不存在。
+          cat > lib/app/keys.dart <<EOF
+          class PrivateKeys {
+            static const String clientID = '${GITHUB_CLIENT_ID}';
+            static const String clientSecret = '${GITHUB_CLIENT_SECRET}';
+          }
           EOF
 
       - name: 打包 APK

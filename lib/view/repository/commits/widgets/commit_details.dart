@@ -13,9 +13,15 @@ import 'package:provider/provider.dart';
 
 class CommitDetails extends StatelessWidget {
   const CommitDetails({super.key});
+
   @override
   Widget build(final BuildContext context) {
     final CommitProvider commit = Provider.of<CommitProvider>(context);
+    final commitData = commit.data;
+    final parents = commitData.parents.edges;
+    final int additions = commitData.additions;
+    final int deletions = commitData.deletions;
+    final String commitUrl = commitData.url.toString();
 
     return SingleChildScrollView(
       child: Column(
@@ -30,7 +36,7 @@ class CommitDetails extends StatelessWidget {
               children: <Widget>[
                 Flexible(
                   child: Text(
-                    commit.data.commit!.message!,
+                    commitData.message,
                   ),
                 ),
               ],
@@ -42,8 +48,8 @@ class CommitDetails extends StatelessWidget {
               children: <Widget>[
                 Flexible(
                   child: ProfileTile.login(
-                    avatarUrl: commit.data.author?.avatarUrl,
-                    userLogin: commit.data.author?.login,
+                    avatarUrl: commitData.author?.avatarUrl.toString(),
+                    userLogin: commitData.author?.user?.login,
                     padding: EdgeInsets.zero,
                   ),
                 ),
@@ -56,7 +62,7 @@ class CommitDetails extends StatelessWidget {
               children: <Widget>[
                 Text(
                   getDate(
-                    commit.data.commit!.committer!.date.toString(),
+                    commitData.committedDate.toString(),
                     shorten: false,
                   ),
                 ),
@@ -65,7 +71,7 @@ class CommitDetails extends StatelessWidget {
           ),
           InfoCard(
             title: 'Parents',
-            child: commit.data.parents!.isEmpty
+            child: (parents == null || parents.isEmpty)
                 ? const Row(
                     children: <Widget>[
                       Text('No parents.'),
@@ -74,18 +80,20 @@ class CommitDetails extends StatelessWidget {
                 : ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: commit.data.parents!.length,
+                    itemCount: parents.length,
                     separatorBuilder:
                         (final BuildContext context, final int index) =>
                             const SizedBox(
                       height: 8,
                     ),
                     itemBuilder:
-                        (final BuildContext context, final int index) =>
-                            CommitSHAButton(
-                      commit.data.parents![index].sha,
-                      commit.data.parents![index].url,
-                    ),
+                        (final BuildContext context, final int index) {
+                      final node = parents[index]?.node;
+                      return CommitSHAButton(
+                        node?.oid,
+                        node?.url.toString(),
+                      );
+                    },
                   ),
           ),
           InfoCard(
@@ -95,19 +103,19 @@ class CommitDetails extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text('Files Changed: ${commit.data.files!.length}'),
+                    Text('Files Changed: ${commit.files?.length ?? 0}'),
                     const SizedBox(
                       height: 8,
                     ),
-                    Text('Total Changes: ${commit.data.stats!.total}'),
+                    Text('Total Changes: ${additions + deletions}'),
                     const SizedBox(
                       height: 8,
                     ),
-                    Text('Additions: ${commit.data.stats!.additions}'),
+                    Text('Additions: $additions'),
                     const SizedBox(
                       height: 8,
                     ),
-                    Text('Deletions: ${commit.data.stats!.deletions}'),
+                    Text('Deletions: $deletions'),
                   ],
                 ),
               ],
@@ -116,8 +124,8 @@ class CommitDetails extends StatelessWidget {
           InfoCard(
             title: 'Repo',
             child: RepoCardLoading(
-              _repoURLFromCommitURL(commit.data.url!),
-              _repoNameFromCommitURL(commit.data.url!),
+              _repoURLFromCommitURL(commitUrl),
+              _repoNameFromCommitURL(commitUrl),
             ),
           ),
           Padding(
@@ -126,8 +134,8 @@ class CommitDetails extends StatelessWidget {
               onTap: () async {
                 await AutoRouter.of(context).push(
                   RepositoryRoute(
-                    repositoryURL: _repoURLFromCommitURL(commit.data.url!),
-                    initSHA: commit.data.sha,
+                    repositoryURL: _repoURLFromCommitURL(commitUrl),
+                    initSHA: commitData.oid,
                     index: 2,
                   ),
                 );

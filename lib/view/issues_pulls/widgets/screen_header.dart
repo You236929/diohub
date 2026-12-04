@@ -20,7 +20,7 @@ class ScreenHeader extends StatelessWidget {
 
   final IssuePullInfoTemplate widget;
   final EditingController<String> titleEditingController;
-  final EditingController<List<Glabel?>> labelsEditingController;
+  final EditingController<List<dynamic?>> labelsEditingController;
 
   @override
   Widget build(final BuildContext context) => Column(
@@ -83,11 +83,11 @@ class ScreenHeader extends StatelessWidget {
         ],
       );
 
-  EditWidget<List<Glabel?>> buildLabelsWidget() => EditWidget<List<Glabel?>>(
+  EditWidget<List<dynamic?>> buildLabelsWidget() => EditWidget<List<dynamic?>>(
         editingController: labelsEditingController,
         builder: (
           final BuildContext context,
-          final EditingData<List<Glabel?>> data,
+          final EditingData<List<dynamic?>> data,
         ) {
           return Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -108,7 +108,7 @@ class ScreenHeader extends StatelessWidget {
                       runSpacing: 4,
                       children: data.editingController.currentValue
                           .map(
-                            (final Glabel? e) => IssueLabel.gql(e!),
+                            (final dynamic? e) => IssueLabel.gql(e!),
                           )
                           .toList(),
                     ),
