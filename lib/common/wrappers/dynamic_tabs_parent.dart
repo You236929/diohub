@@ -37,8 +37,6 @@ class DynamicTabsParent extends StatelessWidget {
         indicator: const BoxDecoration(),
         indicatorSize: TabBarIndicatorSize.label,
         indicatorPadding: EdgeInsets.zero,
-        dividerColor: Colors.transparent,
-        tabAlignment: TabAlignment.center,
         labelStyle: theme.textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w700,
           fontSize: 13,

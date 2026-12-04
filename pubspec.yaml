@@ -6,7 +6,7 @@ publish_to: "none"
 version: 1.0.0-dev.2+5
 
 environment:
-  sdk: ">=3.2.0 <4.0.0"
+  sdk: ">=3.8.0 <4.0.0"
 
 dependencies:
   animated_theme_switcher:
@@ -14,7 +14,7 @@ dependencies:
   animations: ^2.0.11
   another_flushbar: ^1.12.30
   app_links: ^6.3.3
-  auto_route: ^10.3.0
+  auto_route: ^11.0.0
   built_value: ^8.10.1
   cached_network_image: ^3.4.1
   chucker_flutter: ^1.8.5
@@ -119,17 +119,17 @@ dependencies:
   liquid_pull_to_refresh: ^3.0.1
 
 dev_dependencies:
-  auto_route_generator: ^10.2.3
-  build_runner: ^2.5.4
+  auto_route_generator: ^10.6.0
+  build_runner: ^2.15.0
   # pub run dependency_validator
   # dependency_validator: ^5.0.2
-  ferry_generator: ^0.12.1-dev.2
+  ferry_generator: ^0.12.0+6
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_native_splash: ^2.4.6
   flutter_test:
     sdk: flutter
-  json_serializable: ^6.9.0
+  json_serializable: ^6.15.0
   melos: ^7.3.0
 
 #dependency_overrides:

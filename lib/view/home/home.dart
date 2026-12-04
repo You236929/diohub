@@ -16,6 +16,7 @@ import 'package:diohub/common/misc/surface_shape_resolver.dart';
 import 'package:diohub/common/search_overlay/search_bar.dart';
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:diohub/common/search_overlay/search_overlay.dart';
+import 'package:diohub/common/wrappers/active_identifier_notifier.dart';
 import 'package:diohub/common/wrappers/dynamic_tabs_parent.dart';
 import 'package:diohub/common/wrappers/infinite_scroll_wrapper.dart';
 import 'package:diohub/common/wrappers/search_scroll_wrapper.dart';

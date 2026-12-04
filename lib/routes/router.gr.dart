@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:auto_route/auto_route.dart' as _i16;
 import 'package:diohub/adapters/deep_linking_handler.dart' as _i18;
 import 'package:diohub/common/search_overlay/search_overlay.dart' as _i12;
@@ -39,10 +40,10 @@ class AuthRoute extends _i16.PageRouteInfo<AuthRouteArgs> {
     _i17.VoidCallback? onAuthenticated,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          AuthRoute.name,
-          args: AuthRouteArgs(key: key, onAuthenticated: onAuthenticated),
-          initialChildren: children,
-        );
+         AuthRoute.name,
+         args: AuthRouteArgs(key: key, onAuthenticated: onAuthenticated),
+         initialChildren: children,
+       );
 
   static const String name = 'AuthRoute';
 
@@ -93,15 +94,15 @@ class ChangesViewer extends _i16.PageRouteInfo<ChangesViewerArgs> {
     _i17.Key? key,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          ChangesViewer.name,
-          args: ChangesViewerArgs(
-            patch: patch,
-            contentURL: contentURL,
-            fileType: fileType,
-            key: key,
-          ),
-          initialChildren: children,
-        );
+         ChangesViewer.name,
+         args: ChangesViewerArgs(
+           patch: patch,
+           contentURL: contentURL,
+           fileType: fileType,
+           key: key,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'ChangesViewer';
 
@@ -163,10 +164,10 @@ class CommitInfoRoute extends _i16.PageRouteInfo<CommitInfoRouteArgs> {
     _i17.Key? key,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          CommitInfoRoute.name,
-          args: CommitInfoRouteArgs(commitURL: commitURL, key: key),
-          initialChildren: children,
-        );
+         CommitInfoRoute.name,
+         args: CommitInfoRouteArgs(commitURL: commitURL, key: key),
+         initialChildren: children,
+       );
 
   static const String name = 'CommitInfoRoute';
 
@@ -214,17 +215,17 @@ class FileViewerAPI extends _i16.PageRouteInfo<FileViewerAPIArgs> {
     _i17.Key? key,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          FileViewerAPI.name,
-          args: FileViewerAPIArgs(
-            sha: sha,
-            repoURL: repoURL,
-            fileName: fileName,
-            branch: branch,
-            repoName: repoName,
-            key: key,
-          ),
-          initialChildren: children,
-        );
+         FileViewerAPI.name,
+         args: FileViewerAPIArgs(
+           sha: sha,
+           repoURL: repoURL,
+           fileName: fileName,
+           branch: branch,
+           repoName: repoName,
+           key: key,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'FileViewerAPI';
 
@@ -302,14 +303,14 @@ class HomeRoute extends _i16.PageRouteInfo<HomeRouteArgs> {
     dynamic buildThemePZero,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          HomeRoute.name,
-          args: HomeRouteArgs(
-            key: key,
-            deepLinkData: deepLinkData,
-            buildThemePZero: buildThemePZero,
-          ),
-          initialChildren: children,
-        );
+         HomeRoute.name,
+         args: HomeRouteArgs(
+           key: key,
+           deepLinkData: deepLinkData,
+           buildThemePZero: buildThemePZero,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'HomeRoute';
 
@@ -368,17 +369,17 @@ class IssuePullRoute extends _i16.PageRouteInfo<IssuePullRouteArgs> {
     int initialIndex = 0,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          IssuePullRoute.name,
-          args: IssuePullRouteArgs(
-            number: number,
-            repoName: repoName,
-            ownerName: ownerName,
-            key: key,
-            commentsSince: commentsSince,
-            initialIndex: initialIndex,
-          ),
-          initialChildren: children,
-        );
+         IssuePullRoute.name,
+         args: IssuePullRouteArgs(
+           number: number,
+           repoName: repoName,
+           ownerName: ownerName,
+           key: key,
+           commentsSince: commentsSince,
+           initialIndex: initialIndex,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'IssuePullRoute';
 
@@ -455,10 +456,10 @@ class LandingLoadingRoute extends _i16.PageRouteInfo<LandingLoadingRouteArgs> {
     Uri? initLink,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          LandingLoadingRoute.name,
-          args: LandingLoadingRouteArgs(key: key, initLink: initLink),
-          initialChildren: children,
-        );
+         LandingLoadingRoute.name,
+         args: LandingLoadingRouteArgs(key: key, initLink: initLink),
+         initialChildren: children,
+       );
 
   static const String name = 'LandingLoadingRoute';
 
@@ -506,15 +507,15 @@ class NewIssueRoute extends _i16.PageRouteInfo<NewIssueRouteArgs> {
     _i19.GrepositoryInfoData_repository_issueTemplates? template,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          NewIssueRoute.name,
-          args: NewIssueRouteArgs(
-            repo: repo,
-            owner: owner,
-            key: key,
-            template: template,
-          ),
-          initialChildren: children,
-        );
+         NewIssueRoute.name,
+         args: NewIssueRouteArgs(
+           repo: repo,
+           owner: owner,
+           key: key,
+           template: template,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'NewIssueRoute';
 
@@ -577,14 +578,14 @@ class PRReviewRoute extends _i16.PageRouteInfo<PRReviewRouteArgs> {
     _i17.Key? key,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          PRReviewRoute.name,
-          args: PRReviewRouteArgs(
-            nodeID: nodeID,
-            pullNodeID: pullNodeID,
-            key: key,
-          ),
-          initialChildren: children,
-        );
+         PRReviewRoute.name,
+         args: PRReviewRouteArgs(
+           nodeID: nodeID,
+           pullNodeID: pullNodeID,
+           key: key,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'PRReviewRoute';
 
@@ -636,7 +637,7 @@ class PRReviewRouteArgs {
 /// [_i10.PlaceHolderScreen]
 class PlaceHolderRoute extends _i16.PageRouteInfo<void> {
   const PlaceHolderRoute({List<_i16.PageRouteInfo>? children})
-      : super(PlaceHolderRoute.name, initialChildren: children);
+    : super(PlaceHolderRoute.name, initialChildren: children);
 
   static const String name = 'PlaceHolderRoute';
 
@@ -660,17 +661,17 @@ class RepositoryRoute extends _i16.PageRouteInfo<RepositoryRouteArgs> {
     String? initSHA,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          RepositoryRoute.name,
-          args: RepositoryRouteArgs(
-            repositoryURL: repositoryURL,
-            branch: branch,
-            index: index,
-            deepLinkData: deepLinkData,
-            key: key,
-            initSHA: initSHA,
-          ),
-          initialChildren: children,
-        );
+         RepositoryRoute.name,
+         args: RepositoryRouteArgs(
+           repositoryURL: repositoryURL,
+           branch: branch,
+           index: index,
+           deepLinkData: deepLinkData,
+           key: key,
+           initSHA: initSHA,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'RepositoryRoute';
 
@@ -751,17 +752,17 @@ class SearchOverlayRoute extends _i16.PageRouteInfo<SearchOverlayRouteArgs> {
     _i17.Key? key,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          SearchOverlayRoute.name,
-          args: SearchOverlayRouteArgs(
-            searchData: searchData,
-            multiHero: multiHero,
-            onSubmit: onSubmit,
-            message: message,
-            heroTag: heroTag,
-            key: key,
-          ),
-          initialChildren: children,
-        );
+         SearchOverlayRoute.name,
+         args: SearchOverlayRouteArgs(
+           searchData: searchData,
+           multiHero: multiHero,
+           onSubmit: onSubmit,
+           message: message,
+           heroTag: heroTag,
+           key: key,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'SearchOverlayRoute';
 
@@ -834,7 +835,7 @@ class SearchOverlayRouteArgs {
 /// [_i13.SearchScreen]
 class SearchRoute extends _i16.PageRouteInfo<void> {
   const SearchRoute({List<_i16.PageRouteInfo>? children})
-      : super(SearchRoute.name, initialChildren: children);
+    : super(SearchRoute.name, initialChildren: children);
 
   static const String name = 'SearchRoute';
 
@@ -854,10 +855,10 @@ class UserProfileRoute extends _i16.PageRouteInfo<UserProfileRouteArgs> {
     _i17.Key? key,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          UserProfileRoute.name,
-          args: UserProfileRouteArgs(login: login, key: key),
-          initialChildren: children,
-        );
+         UserProfileRoute.name,
+         args: UserProfileRouteArgs(login: login, key: key),
+         initialChildren: children,
+       );
 
   static const String name = 'UserProfileRoute';
 
@@ -901,10 +902,10 @@ class WikiViewer extends _i16.PageRouteInfo<WikiViewerArgs> {
     String? repoURL,
     List<_i16.PageRouteInfo>? children,
   }) : super(
-          WikiViewer.name,
-          args: WikiViewerArgs(key: key, repoURL: repoURL),
-          initialChildren: children,
-        );
+         WikiViewer.name,
+         args: WikiViewerArgs(key: key, repoURL: repoURL),
+         initialChildren: children,
+       );
 
   static const String name = 'WikiViewer';
 
