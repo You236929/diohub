@@ -88,6 +88,10 @@ jobs:
         run: |
           set -euo pipefail
           git config --global url."https://github.com/".insteadOf "git@github.com:"
+          # dependencies/appauth_ios 是历史遗留的 gitlink，.gitmodules 里没有对应条目，
+          # 也没找到可用的上游仓库，直接让 git submodule 以 128 退出。只从 CI 工作树的
+          # 索引里摘掉它，不改仓库内容。
+          git rm --cached -q dependencies/appauth_ios || true
           git submodule sync --recursive
           git submodule update --init --recursive
           git submodule status
