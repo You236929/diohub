@@ -127,6 +127,11 @@ jobs:
       - name: 安装依赖
         run: flutter pub get
 
+      # 仓库只提交了 GraphQL schema 与 .graphql 查询，`**/__generated__/**` 被 gitignore，
+      # Ferry 的 G* 类、auto_route 的路由表、json_serializable 的 .g.dart 都必须在构建前生成。
+      - name: 生成代码
+        run: dart run build_runner build --delete-conflicting-outputs
+
       - name: 写入签名密钥
         if: needs.prepare.outputs.build_mode == 'release'
         env:
