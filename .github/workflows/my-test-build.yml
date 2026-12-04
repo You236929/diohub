@@ -243,7 +243,7 @@ jobs:
           # 每次运行都用独立 tag 建一个正式 Release，APK 直接对外可下载；
           # 如果是手动 dispatch 且填了 tag_name，则改用那个 tag。
           tag_name: ${{ inputs.tag_name != '' && inputs.tag_name || format('build-{0}', github.run_number) }}
-          name: ${{ inputs.tag_name != '' && inputs.tag_name || format('DioHub build #{0}', github.run_number) }}
+          name: ${{ inputs.tag_name != '' && inputs.tag_name || format('DioHub build {0}', github.run_number) }}
           target_commitish: ${{ github.sha }}
           draft: false
           generate_release_notes: true
