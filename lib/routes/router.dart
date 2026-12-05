@@ -106,6 +106,18 @@ class AppRouter extends RootStackRouter {
             authGuard,
           ],
         ),
+        AutoRoute(
+          page: SettingsRoute.page,
+          guards: <AutoRouteGuard>[
+            authGuard,
+          ],
+        ),
+        AutoRoute(
+          page: NotificationsRoute.page,
+          guards: <AutoRouteGuard>[
+            authGuard,
+          ],
+        ),
       ];
 }
 

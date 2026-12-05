@@ -32,7 +32,9 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    compileSdkVersion flutter.compileSdkVersion
+    // toolchain.env (PureLive-V5) 固定 compileSdk 37 / build-tools 37.0.0
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
     ndkVersion flutter.ndkVersion
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'

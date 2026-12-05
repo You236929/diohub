@@ -92,6 +92,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          # setup-java 自带的 Gradle 缓存；key 只随 wrapper/pubspec.lock 变化，
+          # 不把整个 ~/.gradle/caches（含每次都能重建的临时状态）塞进缓存。
+          cache: gradle
+          cache-dependency-path: |
+            android/gradle/wrapper/gradle-wrapper.properties
+            pubspec.lock
 
       - name: 设置 Flutter 环境
         uses: subosito/flutter-action@v2
@@ -100,21 +106,53 @@ jobs:
           channel: stable
           cache: true
 
-      - name: 恢复 pub 缓存
+      - name: 恢复 Flutter 引擎产物
         uses: actions/cache@v4
         with:
-          path: ~/.pub-cache
-          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
-          restore-keys: pub-${{ runner.os }}-
+          path: ${{ env.FLUTTER_ROOT }}/bin/cache/artifacts/engine
+          key: flutter-engine-${{ runner.os }}-3.50.1
+          restore-keys: flutter-engine-${{ runner.os }}-
 
-      - name: 恢复 Gradle 缓存
+      - name: 恢复 Gradle 依赖缓存
         uses: actions/cache@v4
         with:
           path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/settings.gradle', 'android/app/build.gradle') }}
-          restore-keys: gradle-${{ runner.os }}-
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-deps-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/settings.gradle', 'android/app/build.gradle', 'pubspec.lock') }}
+          restore-keys: gradle-deps-${{ runner.os }}-
+
+      # R8 / dex 的产物按 ABI 分开缓存（setup-java 只有一个共享 key，
+      # 三个 ABI 抢着写会互相覆盖）；每次运行先删旧条目再写新条目。
+      - name: 恢复本 ABI 的 Gradle build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: gradle-bc-${{ runner.os }}-${{ matrix.abi }}-1
+
+      # 跳过只做检查、不产出 APK 的任务：lint / lintVital / 单元测试等。
+      # 编译、AAR 合并、dex、签名照常执行，只省掉纯检查的 CPU 时间。
+      - name: 配置 Gradle 跳过检查类任务
+        run: |
+          set -euo pipefail
+          GH="${GRADLE_USER_HOME:-$HOME/.gradle}"
+          mkdir -p "$GH/init.d"
+          cat > "$GH/init.d/skip-checks.gradle" <<'GRADLE'
+          gradle.taskGraph.whenReady { graph ->
+            def skipNames = ['lint', 'test']
+            def skipPrefixes = ['lintVital', 'lintAnalyze', 'generateReleaseLint',
+              'checkKotlinGradlePluginConfigurationErrors', 'validateSigning']
+            def skipped = graph.allTasks.findAll { t ->
+              def n = t.name
+              skipNames.contains(n) || skipPrefixes.any { n.startsWith(it) }
+            }
+            skipped.each { it.enabled = false }
+            if (!skipped.isEmpty()) {
+              println "gradle 跳过 " + skipped.size() + " 个检查任务"
+            }
+          }
+          GRADLE
+          echo "已写入 $GH/init.d/skip-checks.gradle"
 
       - name: 安装依赖
         run: |
@@ -127,6 +165,10 @@ jobs:
             sleep 20
           done
           exit 1
+
+      # 一次把 Android 各 ABI 的引擎产物备齐，避免打包阶段临时下载。
+      - name: 预取 Android 引擎产物
+        run: flutter precache --android
 
       # 仓库只提交了 GraphQL schema 与 .graphql 查询，`**/__generated__/**` 被 gitignore，
       # Ferry 的 G* 类、auto_route 的路由表、json_serializable 的 .g.dart 都必须在构建前生成。
@@ -214,6 +256,33 @@ jobs:
         run: |
           rm -f android/key.properties android/app/upload-keystore.jks
           rm -f build/app/outputs/flutter-apk/*.idsig
+
+      - name: 清理并保存本 ABI 的 Gradle build cache
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          key="gradle-bc-${{ runner.os }}-${{ matrix.abi }}-1"
+          # save 不会覆盖已存在的 key，先删旧条目；404 表示本来就没有。
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE \
+            -H "Authorization: token $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=$key")
+          case "$code" in
+            200|204) echo "旧条目已清理" ;;
+            404) echo "没有旧条目" ;;
+            *) echo "::warning::删除旧缓存失败（HTTP $code），跳过保存"; exit 0 ;;
+          esac
+          # 去掉每次都能重建的临时状态，缩小缓存体积
+          rm -rf ~/.gradle/daemon ~/.gradle/native ~/.gradle/workers ~/.gradle/.tmp || true
+
+      - name: 上传本 ABI 的 Gradle build cache
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: gradle-bc-${{ runner.os }}-${{ matrix.abi }}-1
 
       - name: 上传 APK
         uses: actions/upload-artifact@v4

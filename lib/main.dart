@@ -194,18 +194,13 @@ class _RootAppState extends State<RootApp> {
   Widget build(final BuildContext context) => DynamicColorBuilder(
         builder:
             (final ColorScheme? lightDynamic, final ColorScheme? darkDynamic) {
-          ColorScheme? lightScheme;
-          ColorScheme? darkScheme;
-          print('hjbs jhbf s');
-          print(lightDynamic);
-          print(darkDynamic);
-          // if (lightDynamic != null && darkDynamic != null) {
-          //   (lightScheme, darkScheme) =
-          //       _generateDynamicColourSchemes(lightDynamic, darkDynamic);
-          // } else {
-          //   lightScheme = _defaultLightColorScheme;
-          //   darkScheme = _defaultDarkColorScheme;
-          // }
+          // colorScheme 为 null 时 ThemeData 会回退到浅色默认方案：darkTheme
+          // 也拿到浅色 surface，于是深色模式下页面背景是白色、转场时出现白屏
+          // 闪烁。这里始终给出一套明确的方案。
+          final ColorScheme? lightScheme =
+              lightDynamic ?? _defaultLightColorScheme;
+          final ColorScheme? darkScheme =
+              darkDynamic ?? _defaultDarkColorScheme;
           return riverpod.ProviderScope(
             child: Consumer<AppLocaleSettings>(
               builder: (
@@ -300,6 +295,18 @@ ThemeData getTheme(
       ),
     ),
     colorScheme: cs,
+    // 让 Scaffold / 页面转场底色与主题表面色一致，避免跳转时露出白色底。
+    scaffoldBackgroundColor: cs?.surface,
+    canvasColor: cs?.surface,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: <TargetPlatform, PageTransitionsBuilder>{
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+      },
+    ),
     extensions: <ThemeExtension<dynamic>>[
       surfaceStyle,
     ],

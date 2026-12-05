@@ -33,8 +33,11 @@ Future<void> showHomeMenu(
       }
 
       void pushPage(final PageRouteInfo<dynamic> route) {
+        // 必须先取到 router：pop 之后 sheetContext 已被卸载，
+        // AutoRouter.of 会直接抛异常，表现为「点了没反应」。
+        final router = AutoRouter.of(sheetContext);
         Navigator.pop(sheetContext);
-        AutoRouter.of(sheetContext).push(route);
+        router.push(route);
       }
 
       Widget entry({
@@ -42,22 +45,24 @@ Future<void> showHomeMenu(
         required final String label,
         required final VoidCallback onTap,
         final Color? color,
-      }) => ListTile(
-        leading: Icon(icon, size: 22, color: color),
-        title: Text(label, style: sheetContext.textTheme.bodyLarge),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 2),
-        onTap: onTap,
-      );
+      }) =>
+          ListTile(
+            leading: Icon(icon, size: 22, color: color),
+            title: Text(label, style: sheetContext.textTheme.bodyLarge),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 24, vertical: 2),
+            onTap: onTap,
+          );
 
       Widget sectionTitle(final String title) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 4),
-        child: Text(
-          title,
-          style: sheetContext.textTheme.labelLarge?.copyWith(
-            color: sheetContext.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      );
+            padding: const EdgeInsets.fromLTRB(24, 12, 24, 4),
+            child: Text(
+              title,
+              style: sheetContext.textTheme.labelLarge?.copyWith(
+                color: sheetContext.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          );
 
       return SafeArea(
         child: ConstrainedBox(
@@ -77,7 +82,8 @@ Future<void> showHomeMenu(
                         height: 32,
                         width: 32,
                         child: Image.network(
-                          sheetContext.provider<CurrentUserProvider>()
+                          sheetContext
+                              .provider<CurrentUserProvider>()
                               .data
                               .avatarUrl
                               .toString(),
@@ -86,7 +92,8 @@ Future<void> showHomeMenu(
                             final BuildContext _,
                             final Object __,
                             final StackTrace? ___,
-                          ) => const Icon(Icons.account_circle, size: 32),
+                          ) =>
+                              const Icon(Icons.account_circle, size: 32),
                         ),
                       ),
                     ),
