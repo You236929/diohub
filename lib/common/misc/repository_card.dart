@@ -11,6 +11,7 @@ import 'package:diohub/style/surface_style_theme.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class PaddedBuilder {
   const PaddedBuilder({
@@ -114,7 +115,7 @@ class RepositoryCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        'Fork',
+                        context.l10n.t('Fork'),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: context.colorScheme.onSurfaceVariant,
                               fontSize: 11,

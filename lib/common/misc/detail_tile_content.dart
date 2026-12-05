@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:image_stack/image_stack.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Base content widget for DetailTile with consistent styling
 class DetailTileContent extends StatelessWidget {
@@ -149,7 +150,7 @@ class DetailTileUserStack extends StatelessWidget {
     if (avatars.isEmpty) {
       return DetailTileContent(
         child: Text(
-          'None',
+          context.l10n.t('None'),
           style: (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
             fontWeight: FontWeight.w500,
             height: 1.3,

@@ -11,6 +11,7 @@ import 'package:diohub/utils/parse_base64.dart';
 import 'package:diohub/utils/type_cast.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class WrapIconButton extends StatelessWidget {
   const WrapIconButton({
@@ -289,8 +290,8 @@ class PatchViewerState extends State<PatchViewer> {
                                     // color: transparent,
                                   ),
                                 ),
-                                const Text(
-                                  'Patch Diff',
+                                Text(
+                                  context.l10n.t('Patch Diff'),
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                   ),

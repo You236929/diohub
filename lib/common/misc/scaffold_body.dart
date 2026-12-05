@@ -2,6 +2,7 @@ import 'package:diohub/adapters/internet_connectivity.dart';
 import 'package:diohub/common/animations/size_expanded_widget.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ScaffoldBody extends StatefulWidget {
   const ScaffoldBody({
@@ -41,7 +42,8 @@ class ScaffoldBodyState extends State<ScaffoldBody> {
                           padding: const EdgeInsets.all(8),
                           child: Center(
                             child: Text(
-                              'Network Lost. Showing cached data.',
+                              context.l10n
+                                  .t('Network Lost. Showing cached data.'),
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                           ),
@@ -59,7 +61,7 @@ class ScaffoldBodyState extends State<ScaffoldBody> {
                           padding: const EdgeInsets.all(8),
                           child: Center(
                             child: Text(
-                              'Online',
+                              context.l10n.t('Online'),
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                           ),

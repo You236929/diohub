@@ -4,6 +4,7 @@ import 'package:diohub/models/commits/commit_model.dart';
 import 'package:diohub/routes/router.gr.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ChangedFilesListCard extends StatelessWidget {
   const ChangedFilesListCard(this.file, {super.key});
@@ -16,14 +17,14 @@ class ChangedFilesListCard extends StatelessWidget {
       if (file.status == CommitStatus.ADDED) {
         return Text.rich(
           TextSpan(
-            text: 'File added: +${file.additions}',
+            text: '${context.l10n.t('File added')}: +${file.additions}',
             style: context.textTheme.bodySmall,
           ),
         );
       } else if (file.status == CommitStatus.REMOVED) {
         return Text.rich(
           TextSpan(
-            text: 'File removed: -${file.deletions}',
+            text: '${context.l10n.t('File removed')}: -${file.deletions}',
             style: context.textTheme.bodySmall,
           ),
         );
@@ -90,13 +91,13 @@ class ChangedFilesListCard extends StatelessWidget {
                     );
                   }
                 : null,
-            child: const Padding(
-              padding: EdgeInsets.all(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Text(
-                    'View Changes',
+                    context.l10n.t('View Changes'),
                     style: TextStyle(
                         // color: file.patch != null
                         //     ? Provider.of<PaletteSettings>(context)

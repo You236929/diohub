@@ -25,6 +25,7 @@ import 'package:diohub/routes/router.gr.dart';
 import 'package:diohub/services/users/user_info_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard(
@@ -98,7 +99,7 @@ class ProfileCard extends StatelessWidget {
                             Text(
                               user.followers != null
                                   ? user.followers.toString()
-                                  : 'None',
+                                  : context.l10n.t('None'),
                               // style:
                               // AppThemeTextStyles.eventCardChildFooter(
                               // context,

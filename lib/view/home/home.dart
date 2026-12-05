@@ -263,7 +263,7 @@ class HomeScreenState extends State<HomeScreen>
                 final sortSubtitle = (sortOptions != null &&
                         currentSort != null &&
                         sortOptions.containsKey(currentSort))
-                    ? sortOptions[currentSort]!
+                    ? context.l10n.t(sortOptions[currentSort]!)
                     : null;
                 allActions.add(
                   ExpandableActionButton(

@@ -9,6 +9,7 @@ import 'package:diohub/services/search/search_service.dart';
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class UserSearchDropdown extends StatelessWidget {
   const UserSearchDropdown(
@@ -98,7 +99,14 @@ class UserSearchDropdown extends StatelessWidget {
             : Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  'Start typing to search ${_type == 'org' ? 'organizations' : 'users'}.',
+                  context.l10n.t(
+                    'Start typing to search {type}.',
+                    <String, String>{
+                      'type': _type == 'org'
+                          ? context.l10n.t('organizations')
+                          : context.l10n.t('users'),
+                    },
+                  ),
                 ),
               ),
       ),

@@ -1,5 +1,6 @@
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Data for a language in the distribution chart
 class LanguageData {
@@ -81,7 +82,7 @@ class LanguageDistributionChart extends StatelessWidget {
     if (languages.isEmpty) {
       return Center(
         child: Text(
-          'No language data available',
+          context.l10n.t('No language data available'),
           style: theme.textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurfaceVariant,
           ),

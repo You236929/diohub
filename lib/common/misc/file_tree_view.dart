@@ -356,7 +356,7 @@ class FileTreeView extends ConsumerWidget {
           fontSize: 10,
         ),
       );
-      subtitleText = 'File added';
+      subtitleText = context.l10n.t('File added');
     } else if (status == CommitStatus.REMOVED) {
       statusColor = Colors.red.shade400;
       statusIcon = Octicons.diff_removed;
@@ -369,7 +369,7 @@ class FileTreeView extends ConsumerWidget {
           fontSize: 10,
         ),
       );
-      subtitleText = 'File removed';
+      subtitleText = context.l10n.t('File removed');
     } else {
       statusColor = context.colorScheme.primary;
       statusIcon = Octicons.diff_modified;
@@ -705,8 +705,9 @@ class _ExpandableToolbarState extends State<_ExpandableToolbar>
                         icon: widget.showTreeView
                             ? Octicons.file_directory
                             : Icons.list,
-                        tooltip:
-                            widget.showTreeView ? 'Tree View' : 'List View',
+                        tooltip: widget.showTreeView
+                            ? context.l10n.t('Tree View')
+                            : context.l10n.t('List View'),
                         onTap: () =>
                             widget.onViewModeChanged(!widget.showTreeView),
                       ),
@@ -716,7 +717,9 @@ class _ExpandableToolbarState extends State<_ExpandableToolbar>
                         icon: _isExpanded
                             ? Icons.expand_less_rounded
                             : Icons.expand_more_rounded,
-                        tooltip: _isExpanded ? 'Collapse' : 'Expand',
+                        tooltip: _isExpanded
+                            ? context.l10n.t('Collapse')
+                            : context.l10n.t('Expand'),
                         onTap: _toggleExpanded,
                       ),
                       const SizedBox(width: 6),
@@ -768,8 +771,8 @@ class _ExpandableToolbarState extends State<_ExpandableToolbar>
                                   ? Octicons.file_directory
                                   : Icons.list,
                               label: widget.showTreeView
-                                  ? 'Tree View'
-                                  : 'List View',
+                                  ? context.l10n.t('Tree View')
+                                  : context.l10n.t('List View'),
                               onTap: () => widget
                                   .onViewModeChanged(!widget.showTreeView),
                             ),

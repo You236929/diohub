@@ -7,6 +7,7 @@ import 'package:diohub/style/surface_style_theme.dart';
 import 'package:diohub/utils/string_compare.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class AppSearchBar extends StatefulWidget {
   const AppSearchBar({
@@ -293,7 +294,7 @@ class AppSearchBarState extends State<AppSearchBar> {
                       icon: Icons.sort_rounded,
                       label: searchData!
                               .searchFilters!.sortOptions[searchData!.sort] ??
-                          'Best Match',
+                          context.l10n.t('Best Match'),
                       isActive: sortExpanded,
                       onTap: () => changeSortExpanded(),
                     ),
@@ -428,7 +429,7 @@ class AppSearchBarState extends State<AppSearchBar> {
                 selected: isSelected,
                 selectedTileColor: context.colorScheme.primary,
                 title: Text(
-                  entry.value,
+                  context.l10n.t(entry.value),
                   style: context.textTheme.labelMedium?.copyWith(
                     color: isSelected
                         ? context.colorScheme.onPrimary
@@ -503,7 +504,7 @@ class AppSearchBarState extends State<AppSearchBar> {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 selected: false,
                 title: Text(
-                  entry.value,
+                  context.l10n.t(entry.value),
                   style: context.textTheme.labelMedium?.copyWith(
                     color: context.colorScheme.onSurface,
                     fontWeight: FontWeight.w400,
@@ -540,7 +541,7 @@ class AppSearchBarState extends State<AppSearchBar> {
                     ? context.colorScheme.primary.withOpacity(0.1)
                     : null,
                 title: Text(
-                  entry.value,
+                  context.l10n.t(entry.value),
                   style: context.textTheme.labelMedium?.copyWith(
                     color: context.colorScheme.onSurface,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
