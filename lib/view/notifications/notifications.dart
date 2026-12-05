@@ -11,8 +11,10 @@ import 'package:diohub/view/notifications/widgets/notification_cards/issue_notif
 import 'package:diohub/view/notifications/widgets/notification_cards/pull_request_notification_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:diohub/l10n/app_localizations.dart';
 
+@RoutePage()
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 

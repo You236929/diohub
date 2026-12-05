@@ -10,35 +10,38 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i16;
-import 'package:diohub/adapters/deep_linking_handler.dart' as _i18;
-import 'package:diohub/common/search_overlay/search_overlay.dart' as _i12;
+import 'package:auto_route/auto_route.dart' as _i18;
+import 'package:diohub/adapters/deep_linking_handler.dart' as _i20;
+import 'package:diohub/common/search_overlay/search_overlay.dart' as _i13;
 import 'package:diohub/graphql/queries/repositories/__generated__/repo_info.data.gql.dart'
-    as _i19;
+    as _i21;
 import 'package:diohub/view/authentication/auth_screen.dart' as _i1;
 import 'package:diohub/view/home/home.dart' as _i5;
 import 'package:diohub/view/issues_pulls/issue_pull_screen.dart' as _i6;
-import 'package:diohub/view/issues_pulls/widgets/p_r_review_screen.dart' as _i9;
+import 'package:diohub/view/issues_pulls/widgets/p_r_review_screen.dart'
+    as _i10;
 import 'package:diohub/view/landing/widgets/landing_loading_screen.dart' as _i7;
-import 'package:diohub/view/landing/widgets/place_holder_screen.dart' as _i10;
-import 'package:diohub/view/profile/user_profile_screen.dart' as _i14;
+import 'package:diohub/view/landing/widgets/place_holder_screen.dart' as _i11;
+import 'package:diohub/view/notifications/notifications.dart' as _i9;
+import 'package:diohub/view/profile/user_profile_screen.dart' as _i16;
 import 'package:diohub/view/repository/code/file_viewer.dart' as _i4;
 import 'package:diohub/view/repository/commits/commit_info_screen.dart' as _i3;
 import 'package:diohub/view/repository/commits/widgets/changes_viewer.dart'
     as _i2;
 import 'package:diohub/view/repository/issues/new_issue_screen.dart' as _i8;
-import 'package:diohub/view/repository/repository_screen.dart' as _i11;
-import 'package:diohub/view/repository/wiki/wiki_viewer.dart' as _i15;
-import 'package:diohub/view/search/search.dart' as _i13;
-import 'package:flutter/material.dart' as _i17;
+import 'package:diohub/view/repository/repository_screen.dart' as _i12;
+import 'package:diohub/view/repository/wiki/wiki_viewer.dart' as _i17;
+import 'package:diohub/view/search/search.dart' as _i14;
+import 'package:diohub/view/settings/settings.dart' as _i15;
+import 'package:flutter/material.dart' as _i19;
 
 /// generated route for
 /// [_i1.AuthScreen]
-class AuthRoute extends _i16.PageRouteInfo<AuthRouteArgs> {
+class AuthRoute extends _i18.PageRouteInfo<AuthRouteArgs> {
   AuthRoute({
-    _i17.Key? key,
-    _i17.VoidCallback? onAuthenticated,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    _i19.VoidCallback? onAuthenticated,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           AuthRoute.name,
           args: AuthRouteArgs(key: key, onAuthenticated: onAuthenticated),
@@ -47,7 +50,7 @@ class AuthRoute extends _i16.PageRouteInfo<AuthRouteArgs> {
 
   static const String name = 'AuthRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AuthRouteArgs>(
@@ -64,9 +67,9 @@ class AuthRoute extends _i16.PageRouteInfo<AuthRouteArgs> {
 class AuthRouteArgs {
   const AuthRouteArgs({this.key, this.onAuthenticated});
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
-  final _i17.VoidCallback? onAuthenticated;
+  final _i19.VoidCallback? onAuthenticated;
 
   @override
   String toString() {
@@ -86,13 +89,13 @@ class AuthRouteArgs {
 
 /// generated route for
 /// [_i2.ChangesViewer]
-class ChangesViewer extends _i16.PageRouteInfo<ChangesViewerArgs> {
+class ChangesViewer extends _i18.PageRouteInfo<ChangesViewerArgs> {
   ChangesViewer({
     required String? patch,
     required String? contentURL,
     required String? fileType,
-    _i17.Key? key,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           ChangesViewer.name,
           args: ChangesViewerArgs(
@@ -106,7 +109,7 @@ class ChangesViewer extends _i16.PageRouteInfo<ChangesViewerArgs> {
 
   static const String name = 'ChangesViewer';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ChangesViewerArgs>();
@@ -134,7 +137,7 @@ class ChangesViewerArgs {
 
   final String? fileType;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   @override
   String toString() {
@@ -158,11 +161,11 @@ class ChangesViewerArgs {
 
 /// generated route for
 /// [_i3.CommitInfoScreen]
-class CommitInfoRoute extends _i16.PageRouteInfo<CommitInfoRouteArgs> {
+class CommitInfoRoute extends _i18.PageRouteInfo<CommitInfoRouteArgs> {
   CommitInfoRoute({
     required String commitURL,
-    _i17.Key? key,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           CommitInfoRoute.name,
           args: CommitInfoRouteArgs(commitURL: commitURL, key: key),
@@ -171,7 +174,7 @@ class CommitInfoRoute extends _i16.PageRouteInfo<CommitInfoRouteArgs> {
 
   static const String name = 'CommitInfoRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CommitInfoRouteArgs>();
@@ -185,7 +188,7 @@ class CommitInfoRouteArgs {
 
   final String commitURL;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   @override
   String toString() {
@@ -205,15 +208,15 @@ class CommitInfoRouteArgs {
 
 /// generated route for
 /// [_i4.FileViewerAPI]
-class FileViewerAPI extends _i16.PageRouteInfo<FileViewerAPIArgs> {
+class FileViewerAPI extends _i18.PageRouteInfo<FileViewerAPIArgs> {
   FileViewerAPI({
     required String? sha,
     String? repoURL,
     String? fileName,
     String? branch,
     String? repoName,
-    _i17.Key? key,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           FileViewerAPI.name,
           args: FileViewerAPIArgs(
@@ -229,7 +232,7 @@ class FileViewerAPI extends _i16.PageRouteInfo<FileViewerAPIArgs> {
 
   static const String name = 'FileViewerAPI';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<FileViewerAPIArgs>();
@@ -265,7 +268,7 @@ class FileViewerAPIArgs {
 
   final String? repoName;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   @override
   String toString() {
@@ -296,12 +299,12 @@ class FileViewerAPIArgs {
 
 /// generated route for
 /// [_i5.HomeScreen]
-class HomeRoute extends _i16.PageRouteInfo<HomeRouteArgs> {
+class HomeRoute extends _i18.PageRouteInfo<HomeRouteArgs> {
   HomeRoute({
-    _i17.Key? key,
-    _i18.PathData? deepLinkData,
+    _i19.Key? key,
+    _i20.PathData? deepLinkData,
     dynamic buildThemePZero,
-    List<_i16.PageRouteInfo>? children,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           HomeRoute.name,
           args: HomeRouteArgs(
@@ -314,7 +317,7 @@ class HomeRoute extends _i16.PageRouteInfo<HomeRouteArgs> {
 
   static const String name = 'HomeRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<HomeRouteArgs>(
@@ -332,9 +335,9 @@ class HomeRoute extends _i16.PageRouteInfo<HomeRouteArgs> {
 class HomeRouteArgs {
   const HomeRouteArgs({this.key, this.deepLinkData, this.buildThemePZero});
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
-  final _i18.PathData? deepLinkData;
+  final _i20.PathData? deepLinkData;
 
   final dynamic buildThemePZero;
 
@@ -359,15 +362,15 @@ class HomeRouteArgs {
 
 /// generated route for
 /// [_i6.IssuePullScreen]
-class IssuePullRoute extends _i16.PageRouteInfo<IssuePullRouteArgs> {
+class IssuePullRoute extends _i18.PageRouteInfo<IssuePullRouteArgs> {
   IssuePullRoute({
     required int number,
     required String repoName,
     required String ownerName,
-    _i17.Key? key,
+    _i19.Key? key,
     DateTime? commentsSince,
     int initialIndex = 0,
-    List<_i16.PageRouteInfo>? children,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           IssuePullRoute.name,
           args: IssuePullRouteArgs(
@@ -383,7 +386,7 @@ class IssuePullRoute extends _i16.PageRouteInfo<IssuePullRouteArgs> {
 
   static const String name = 'IssuePullRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<IssuePullRouteArgs>();
@@ -415,7 +418,7 @@ class IssuePullRouteArgs {
 
   final String ownerName;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   final DateTime? commentsSince;
 
@@ -450,11 +453,11 @@ class IssuePullRouteArgs {
 
 /// generated route for
 /// [_i7.LandingLoadingScreen]
-class LandingLoadingRoute extends _i16.PageRouteInfo<LandingLoadingRouteArgs> {
+class LandingLoadingRoute extends _i18.PageRouteInfo<LandingLoadingRouteArgs> {
   LandingLoadingRoute({
-    _i17.Key? key,
+    _i19.Key? key,
     Uri? initLink,
-    List<_i16.PageRouteInfo>? children,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           LandingLoadingRoute.name,
           args: LandingLoadingRouteArgs(key: key, initLink: initLink),
@@ -463,7 +466,7 @@ class LandingLoadingRoute extends _i16.PageRouteInfo<LandingLoadingRouteArgs> {
 
   static const String name = 'LandingLoadingRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<LandingLoadingRouteArgs>(
@@ -477,7 +480,7 @@ class LandingLoadingRoute extends _i16.PageRouteInfo<LandingLoadingRouteArgs> {
 class LandingLoadingRouteArgs {
   const LandingLoadingRouteArgs({this.key, this.initLink});
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   final Uri? initLink;
 
@@ -499,13 +502,13 @@ class LandingLoadingRouteArgs {
 
 /// generated route for
 /// [_i8.NewIssueScreen]
-class NewIssueRoute extends _i16.PageRouteInfo<NewIssueRouteArgs> {
+class NewIssueRoute extends _i18.PageRouteInfo<NewIssueRouteArgs> {
   NewIssueRoute({
     required String repo,
     required String owner,
-    _i17.Key? key,
-    _i19.GrepositoryInfoData_repository_issueTemplates? template,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    _i21.GrepositoryInfoData_repository_issueTemplates? template,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           NewIssueRoute.name,
           args: NewIssueRouteArgs(
@@ -519,7 +522,7 @@ class NewIssueRoute extends _i16.PageRouteInfo<NewIssueRouteArgs> {
 
   static const String name = 'NewIssueRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<NewIssueRouteArgs>();
@@ -545,9 +548,9 @@ class NewIssueRouteArgs {
 
   final String owner;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
-  final _i19.GrepositoryInfoData_repository_issueTemplates? template;
+  final _i21.GrepositoryInfoData_repository_issueTemplates? template;
 
   @override
   String toString() {
@@ -570,13 +573,29 @@ class NewIssueRouteArgs {
 }
 
 /// generated route for
-/// [_i9.PRReviewScreen]
-class PRReviewRoute extends _i16.PageRouteInfo<PRReviewRouteArgs> {
+/// [_i9.NotificationsScreen]
+class NotificationsRoute extends _i18.PageRouteInfo<void> {
+  const NotificationsRoute({List<_i18.PageRouteInfo>? children})
+      : super(NotificationsRoute.name, initialChildren: children);
+
+  static const String name = 'NotificationsRoute';
+
+  static _i18.PageInfo page = _i18.PageInfo(
+    name,
+    builder: (data) {
+      return const _i9.NotificationsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i10.PRReviewScreen]
+class PRReviewRoute extends _i18.PageRouteInfo<PRReviewRouteArgs> {
   PRReviewRoute({
     required String nodeID,
     required String pullNodeID,
-    _i17.Key? key,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           PRReviewRoute.name,
           args: PRReviewRouteArgs(
@@ -589,11 +608,11 @@ class PRReviewRoute extends _i16.PageRouteInfo<PRReviewRouteArgs> {
 
   static const String name = 'PRReviewRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PRReviewRouteArgs>();
-      return _i9.PRReviewScreen(
+      return _i10.PRReviewScreen(
         args.nodeID,
         pullNodeID: args.pullNodeID,
         key: args.key,
@@ -613,7 +632,7 @@ class PRReviewRouteArgs {
 
   final String pullNodeID;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   @override
   String toString() {
@@ -634,32 +653,32 @@ class PRReviewRouteArgs {
 }
 
 /// generated route for
-/// [_i10.PlaceHolderScreen]
-class PlaceHolderRoute extends _i16.PageRouteInfo<void> {
-  const PlaceHolderRoute({List<_i16.PageRouteInfo>? children})
+/// [_i11.PlaceHolderScreen]
+class PlaceHolderRoute extends _i18.PageRouteInfo<void> {
+  const PlaceHolderRoute({List<_i18.PageRouteInfo>? children})
       : super(PlaceHolderRoute.name, initialChildren: children);
 
   static const String name = 'PlaceHolderRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
-      return const _i10.PlaceHolderScreen();
+      return const _i11.PlaceHolderScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i11.RepositoryScreen]
-class RepositoryRoute extends _i16.PageRouteInfo<RepositoryRouteArgs> {
+/// [_i12.RepositoryScreen]
+class RepositoryRoute extends _i18.PageRouteInfo<RepositoryRouteArgs> {
   RepositoryRoute({
     required String repositoryURL,
     String? branch,
     int index = 0,
-    _i18.PathData? deepLinkData,
-    _i17.Key? key,
+    _i20.PathData? deepLinkData,
+    _i19.Key? key,
     String? initSHA,
-    List<_i16.PageRouteInfo>? children,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           RepositoryRoute.name,
           args: RepositoryRouteArgs(
@@ -675,11 +694,11 @@ class RepositoryRoute extends _i16.PageRouteInfo<RepositoryRouteArgs> {
 
   static const String name = 'RepositoryRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<RepositoryRouteArgs>();
-      return _i11.RepositoryScreen(
+      return _i12.RepositoryScreen(
         args.repositoryURL,
         branch: args.branch,
         index: args.index,
@@ -707,9 +726,9 @@ class RepositoryRouteArgs {
 
   final int index;
 
-  final _i18.PathData? deepLinkData;
+  final _i20.PathData? deepLinkData;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   final String? initSHA;
 
@@ -741,16 +760,16 @@ class RepositoryRouteArgs {
 }
 
 /// generated route for
-/// [_i12.SearchOverlayScreen]
-class SearchOverlayRoute extends _i16.PageRouteInfo<SearchOverlayRouteArgs> {
+/// [_i13.SearchOverlayScreen]
+class SearchOverlayRoute extends _i18.PageRouteInfo<SearchOverlayRouteArgs> {
   SearchOverlayRoute({
-    required _i12.SearchData searchData,
+    required _i13.SearchData searchData,
     required bool multiHero,
-    required _i17.ValueChanged<_i12.SearchData> onSubmit,
+    required _i19.ValueChanged<_i13.SearchData> onSubmit,
     String? message,
     String heroTag = 'search_bar',
-    _i17.Key? key,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           SearchOverlayRoute.name,
           args: SearchOverlayRouteArgs(
@@ -766,11 +785,11 @@ class SearchOverlayRoute extends _i16.PageRouteInfo<SearchOverlayRouteArgs> {
 
   static const String name = 'SearchOverlayRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SearchOverlayRouteArgs>();
-      return _i12.SearchOverlayScreen(
+      return _i13.SearchOverlayScreen(
         args.searchData,
         multiHero: args.multiHero,
         onSubmit: args.onSubmit,
@@ -792,17 +811,17 @@ class SearchOverlayRouteArgs {
     this.key,
   });
 
-  final _i12.SearchData searchData;
+  final _i13.SearchData searchData;
 
   final bool multiHero;
 
-  final _i17.ValueChanged<_i12.SearchData> onSubmit;
+  final _i19.ValueChanged<_i13.SearchData> onSubmit;
 
   final String? message;
 
   final String heroTag;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   @override
   String toString() {
@@ -832,28 +851,44 @@ class SearchOverlayRouteArgs {
 }
 
 /// generated route for
-/// [_i13.SearchScreen]
-class SearchRoute extends _i16.PageRouteInfo<void> {
-  const SearchRoute({List<_i16.PageRouteInfo>? children})
+/// [_i14.SearchScreen]
+class SearchRoute extends _i18.PageRouteInfo<void> {
+  const SearchRoute({List<_i18.PageRouteInfo>? children})
       : super(SearchRoute.name, initialChildren: children);
 
   static const String name = 'SearchRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
-      return const _i13.SearchScreen();
+      return const _i14.SearchScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i14.UserProfileScreen]
-class UserProfileRoute extends _i16.PageRouteInfo<UserProfileRouteArgs> {
+/// [_i15.SettingsScreen]
+class SettingsRoute extends _i18.PageRouteInfo<void> {
+  const SettingsRoute({List<_i18.PageRouteInfo>? children})
+      : super(SettingsRoute.name, initialChildren: children);
+
+  static const String name = 'SettingsRoute';
+
+  static _i18.PageInfo page = _i18.PageInfo(
+    name,
+    builder: (data) {
+      return const _i15.SettingsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i16.UserProfileScreen]
+class UserProfileRoute extends _i18.PageRouteInfo<UserProfileRouteArgs> {
   UserProfileRoute({
     required String login,
-    _i17.Key? key,
-    List<_i16.PageRouteInfo>? children,
+    _i19.Key? key,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           UserProfileRoute.name,
           args: UserProfileRouteArgs(login: login, key: key),
@@ -862,11 +897,11 @@ class UserProfileRoute extends _i16.PageRouteInfo<UserProfileRouteArgs> {
 
   static const String name = 'UserProfileRoute';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<UserProfileRouteArgs>();
-      return _i14.UserProfileScreen(args.login, key: args.key);
+      return _i16.UserProfileScreen(args.login, key: args.key);
     },
   );
 }
@@ -876,7 +911,7 @@ class UserProfileRouteArgs {
 
   final String login;
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   @override
   String toString() {
@@ -895,12 +930,12 @@ class UserProfileRouteArgs {
 }
 
 /// generated route for
-/// [_i15.WikiViewer]
-class WikiViewer extends _i16.PageRouteInfo<WikiViewerArgs> {
+/// [_i17.WikiViewer]
+class WikiViewer extends _i18.PageRouteInfo<WikiViewerArgs> {
   WikiViewer({
-    _i17.Key? key,
+    _i19.Key? key,
     String? repoURL,
-    List<_i16.PageRouteInfo>? children,
+    List<_i18.PageRouteInfo>? children,
   }) : super(
           WikiViewer.name,
           args: WikiViewerArgs(key: key, repoURL: repoURL),
@@ -909,13 +944,13 @@ class WikiViewer extends _i16.PageRouteInfo<WikiViewerArgs> {
 
   static const String name = 'WikiViewer';
 
-  static _i16.PageInfo page = _i16.PageInfo(
+  static _i18.PageInfo page = _i18.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<WikiViewerArgs>(
         orElse: () => const WikiViewerArgs(),
       );
-      return _i15.WikiViewer(key: args.key, repoURL: args.repoURL);
+      return _i17.WikiViewer(key: args.key, repoURL: args.repoURL);
     },
   );
 }
@@ -923,7 +958,7 @@ class WikiViewer extends _i16.PageRouteInfo<WikiViewerArgs> {
 class WikiViewerArgs {
   const WikiViewerArgs({this.key, this.repoURL});
 
-  final _i17.Key? key;
+  final _i19.Key? key;
 
   final String? repoURL;
 

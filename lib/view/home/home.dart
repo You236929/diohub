@@ -20,6 +20,9 @@ import 'package:diohub/common/wrappers/dynamic_tabs_parent.dart';
 import 'package:diohub/common/wrappers/infinite_scroll_wrapper.dart';
 import 'package:diohub/common/wrappers/search_scroll_wrapper.dart';
 import 'package:diohub/graphql/queries/viewer/__generated__/viewer.query.data.gql.dart';
+import 'package:diohub/graphql/queries/users/__generated__/user_info.data.gql.dart';
+import 'package:diohub/common/misc/repository_card.dart';
+import 'package:diohub/models/repositories/repo_card_data_model.dart';
 import 'package:diohub/providers/base_provider.dart';
 import 'package:diohub/providers/search_data_provider.dart';
 import 'package:diohub/providers/users/current_user_provider.dart';
@@ -86,6 +89,52 @@ class HomeScreenState extends State<HomeScreen>
                 ? widget.deepLinkData
                 : null,
             searchWrapperKey: _pullsSearchKey,
+          ),
+        ),
+        DynamicTab(
+          identifier: 'repos',
+          tab: TabBarItem(label: context.l10n.t('Repositories')),
+          tabViewBuilder: (final BuildContext context) => InfiniteScrollWrapper<
+              GgetUserRepositoriesData_user_repositories_edges?>(
+            future: (
+              final ScrollWrapperFutureArguments<
+                      GgetUserRepositoriesData_user_repositories_edges?>
+                  data,
+            ) async {
+              final connection = await UserInfoService.getUserRepositories(
+                context.provider<CurrentUserProvider>().data.login,
+                data.pageSize,
+                after: data.lastItem?.cursor,
+                refresh: data.refresh,
+              );
+              return connection.edges?.toList() ??
+                  <GgetUserRepositoriesData_user_repositories_edges?>[];
+            },
+            separatorBuilder: (final BuildContext context, final int index) =>
+                const Divider(height: 8),
+            listEndIndicator: false,
+            builder: (
+              final BuildContext context,
+              final ScrollWrapperBuilderData<
+                      GgetUserRepositoriesData_user_repositories_edges?>
+                  data,
+            ) {
+              final node = data.item?.node;
+              if (node == null) {
+                return const SizedBox.shrink();
+              }
+              return RepositoryCard(
+                RepoCardDataModel(
+                  name: node.name,
+                  url: node.url.toString(),
+                  description: node.description,
+                  language: node.primaryLanguage?.name,
+                  stargazersCount: node.stargazerCount,
+                  private: node.isPrivate,
+                  fork: node.isFork,
+                ),
+              );
+            },
           ),
         ),
         DynamicTab(
@@ -415,9 +464,7 @@ class HomeScreenState extends State<HomeScreen>
                     visibilityState: currentTab == 'repos'
                         ? ActionButtonVisibilityState.none
                         : ActionButtonVisibilityState.expandedOnly,
-                    onTap: () {
-                      // tabsController.openTab('repos');
-                    },
+                    onTap: () => tabsController.openTab('repos'),
                   ),
                 ]);
 
@@ -442,8 +489,9 @@ class HomeScreenState extends State<HomeScreen>
                     label: context.l10n.t('App Settings'),
                     category: 'Account',
                     visibilityState: ActionButtonVisibilityState.expandedOnly,
+                    actionType: ActionButtonActionType.navigation,
                     onTap: () {
-                      // Navigate to settings
+                      AutoRouter.of(context).push(const SettingsRoute());
                     },
                   ),
                   MinorActionButton(
@@ -451,8 +499,11 @@ class HomeScreenState extends State<HomeScreen>
                     label: context.l10n.t('Notifications'),
                     category: 'Account',
                     visibilityState: ActionButtonVisibilityState.expandedOnly,
+                    actionType: ActionButtonActionType.navigation,
                     onTap: () {
-                      // Navigate to notifications
+                      AutoRouter.of(
+                        context,
+                      ).push(const NotificationsRoute());
                     },
                   ),
                 ]);
