@@ -263,5 +263,10 @@
   "Unable to load contribution data": "無法載入貢獻資料",
   "Verification": "驗證",
   "Verified": "已驗證",
-  "View Code": "檢視程式碼"
+  "View Code": "檢視程式碼",
+  "Menu": "選單",
+  "Primary": "主要",
+  "Content": "內容",
+  "Account": "帳戶",
+  "Inbox": "收件匣"
 }

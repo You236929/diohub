@@ -32,6 +32,7 @@ import 'package:diohub/utils/utils.dart';
 import 'package:diohub/utils/string_compare.dart';
 import 'package:diohub/view/home/widgets/issues_tab.dart';
 import 'package:diohub/view/home/widgets/pulls_tab.dart';
+import 'package:diohub/view/home/widgets/home_menu_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dynamic_tabs/flutter_dynamic_tabs.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
@@ -635,9 +636,18 @@ class HomeScreenState extends State<HomeScreen>
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            context.provider<CurrentUserProvider>().data.login,
-            style: context.textTheme.bodyMedium?.asBold(),
+          Flexible(
+            child: Text(
+              context.provider<CurrentUserProvider>().data.login,
+              style: context.textTheme.bodyMedium?.asBold(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const Spacer(),
+          IconButton(
+            icon: const Icon(Icons.menu_rounded),
+            tooltip: context.l10n.t('Menu'),
+            onPressed: () => showHomeMenu(context, tabsController),
           ),
         ],
       );

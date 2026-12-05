@@ -263,5 +263,10 @@
   "Unable to load contribution data": "无法加载贡献数据",
   "Verification": "验证",
   "Verified": "已验证",
-  "View Code": "查看代码"
+  "View Code": "查看代码",
+  "Menu": "菜单",
+  "Primary": "主要",
+  "Content": "内容",
+  "Account": "账户",
+  "Inbox": "收件箱"
 }

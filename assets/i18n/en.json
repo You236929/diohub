@@ -263,5 +263,10 @@
   "Unable to load contribution data": "Unable to load contribution data",
   "Verification": "Verification",
   "Verified": "Verified",
-  "View Code": "View Code"
+  "View Code": "View Code",
+  "Menu": "Menu",
+  "Primary": "Primary",
+  "Content": "Content",
+  "Account": "Account",
+  "Inbox": "Inbox"
 }
