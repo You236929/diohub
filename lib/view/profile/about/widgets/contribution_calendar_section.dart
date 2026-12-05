@@ -8,6 +8,7 @@ import 'package:diohub/models/contributions/contribution_query_models.dart';
 import 'package:diohub/view/profile/about/widgets/day_activity_bottom_sheet.dart';
 import 'package:diohub/style/surface_style_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// A section widget that displays the contribution calendar with statistics.
 ///
@@ -156,14 +157,14 @@ class ContributionCalendarSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Contribution Graph',
+              context.l10n.t('Contribution Graph'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 12),
             Text(
-              'Unable to load contribution colors',
+              context.l10n.t('Unable to load contribution colors'),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.error,
               ),

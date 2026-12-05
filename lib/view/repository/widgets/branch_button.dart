@@ -13,6 +13,7 @@ import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class BranchButton extends StatelessWidget {
   const BranchButton({super.key});
@@ -181,7 +182,7 @@ class BranchButton extends StatelessWidget {
                   visible: isDefault,
                   replacement: Container(),
                   child: Text(
-                    'Default',
+                    context.l10n.t('Default'),
                     style: context.textTheme.bodySmall,
                   ),
                 );

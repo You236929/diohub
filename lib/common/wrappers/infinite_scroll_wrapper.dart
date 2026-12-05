@@ -516,12 +516,12 @@ class _InfinitePaginationState<T> extends State<_InfinitePagination<T>> {
                   SizedBox(
                     height: widget.padding.top,
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Padding(
                         padding: EdgeInsets.all(16),
                         child: Text(
-                          'Nothing to see here.',
+                          context.l10n.t('Nothing to see here.'),
                           style: TextStyle(
                               // color: Provider.of<PaletteSettings>(context)
                               //     .currentSetting
@@ -621,8 +621,8 @@ class _FirstPageExceptionIndicator extends StatelessWidget {
         ),
         child: Button(
           onTap: onTryAgain,
-          child: const Text(
-            'Retry',
+          child: Text(
+            context.l10n.t('Retry'),
           ),
         ),
       ),

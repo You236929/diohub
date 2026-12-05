@@ -189,7 +189,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              'Verified',
+                              context.l10n.t('Verified'),
                               style: context.textTheme.labelSmall?.copyWith(
                                 color: Colors.green.shade900,
                                 fontWeight: FontWeight.w600,
@@ -598,7 +598,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Full Message',
+                              context.l10n.t('Full Message'),
                               style: context.textTheme.labelMedium?.copyWith(
                                 color: context.colorScheme.onSurfaceVariant,
                                 fontWeight: FontWeight.w600,
@@ -652,7 +652,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Changes',
+                  context.l10n.t('Changes'),
                   style: context.textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: context.colorScheme.onSurfaceVariant,
@@ -770,7 +770,7 @@ class CommitInfoScreenState extends State<CommitInfoScreen>
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Associated Pull Requests',
+                  context.l10n.t('Associated Pull Requests'),
                   style: context.textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: context.colorScheme.onSurfaceVariant,

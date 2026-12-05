@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// A reusable radar (spider) chart widget for visualizing multivariate data.
 ///
@@ -233,7 +234,7 @@ class ContributionRadarChart extends StatelessWidget {
         width: width,
         child: Center(
           child: Text(
-            'No contributions yet',
+            context.l10n.t('No contributions yet'),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

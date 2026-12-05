@@ -5,6 +5,7 @@ import 'package:diohub/services/repositories/repo_services.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class BranchSelectSheet extends StatelessWidget {
   const BranchSelectSheet(
@@ -86,7 +87,7 @@ class BranchSelectSheet extends StatelessWidget {
                       visible: defaultBranch == data.item.name,
                       replacement: Container(),
                       child: Text(
-                        'Default',
+                        context.l10n.t('Default'),
                         style: context.textTheme.bodySmall,
                       ),
                     ),

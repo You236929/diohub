@@ -8,6 +8,7 @@ import 'package:diohub/view/profile/about/widgets/tabbed_contribution_section.da
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// About screen that includes user details, contribution graph, and pinned repos
 class UserAboutScreen extends ConsumerStatefulWidget {
@@ -130,7 +131,7 @@ class _UserAboutScreenState extends ConsumerState<UserAboutScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Unable to load contribution data',
+                  context.l10n.t('Unable to load contribution data'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: Theme.of(context).colorScheme.error,
                         fontWeight: FontWeight.w600,

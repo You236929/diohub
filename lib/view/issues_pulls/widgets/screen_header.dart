@@ -9,6 +9,7 @@ import 'package:diohub/utils/utils.dart';
 import 'package:diohub/view/issues_pulls/issue_pull_info_template.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
@@ -55,7 +56,7 @@ class ScreenHeader extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            'Pinned',
+                            context.l10n.t('Pinned'),
                             style: context.textTheme.labelSmall?.copyWith(
                               color: context.colorScheme.onTertiaryContainer,
                               fontWeight: FontWeight.w600,
@@ -97,7 +98,7 @@ class ScreenHeader extends StatelessWidget {
               children: <Widget>[
                 if (data.editingController.currentValue.isEmpty)
                   Text(
-                    'No Labels',
+                    context.l10n.t('No Labels'),
                     style: context.textTheme.bodySmall?.copyWith(
                       color: context.colorScheme.onSurfaceVariant,
                       fontStyle: FontStyle.italic,

@@ -2,6 +2,7 @@ import 'package:diohub/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:diohub/common/animations/scale_expanded_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class ErrorPopup extends StatelessWidget {
   const ErrorPopup(this.error, {super.key});
@@ -15,7 +16,7 @@ class ErrorPopup extends StatelessWidget {
               height: 32,
             ),
             Text(
-              'Error'.toUpperCase(),
+              context.l10n.t('Error').toUpperCase(),
               style: Theme.of(context)
                   .textTheme
                   .headlineSmall!
@@ -37,8 +38,8 @@ class ErrorPopup extends StatelessWidget {
                   BlocProvider.of<AuthenticationBloc>(context)
                       .add(ResetStates());
                 },
-                child: const Text(
-                  'Retry',
+                child: Text(
+                  context.l10n.t('Retry'),
                   style: TextStyle(
                       // color: Provider.of<PaletteSettings>(context)
                       //     .currentSetting

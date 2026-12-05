@@ -236,7 +236,8 @@ class SearchOverlayScreenState extends State<SearchOverlayScreen> {
                                     child: Padding(
                                       padding: const EdgeInsets.all(8),
                                       child: Text(
-                                        'How to format your filters',
+                                        context.l10n
+                                            .t('How to format your filters'),
                                         style: context.textTheme.bodyLarge
                                             ?.asBold(),
                                       ),
@@ -583,8 +584,8 @@ class _SearchBarState extends State<_SearchBar> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: CustomExpandTile(
-                title: const Text(
-                  'All Filters',
+                title: Text(
+                  context.l10n.t('All Filters'),
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 onTap: () {

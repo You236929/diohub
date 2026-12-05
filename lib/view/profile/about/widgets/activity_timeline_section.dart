@@ -242,7 +242,7 @@ class ActivityTimelineSection extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
       child: Center(
         child: Text(
-          'No activity',
+          context.l10n.t('No activity'),
           style: theme.textTheme.bodyLarge?.copyWith(
             color: theme.colorScheme.onSurfaceVariant.withOpacity(0.6),
           ),
@@ -296,7 +296,7 @@ class ActivityTimelineSection extends ConsumerWidget {
           if (showNoActivity) ...[
             const SizedBox(width: 8),
             Text(
-              'No activity',
+              context.l10n.t('No activity'),
               style: theme.textTheme.bodySmall?.copyWith(
                 fontWeight: FontWeight.w400,
                 color: theme.colorScheme.onSurfaceVariant.withOpacity(0.6),

@@ -235,14 +235,15 @@ class _ChipDetailBottomSheetState extends ConsumerState<ChipDetailBottomSheet> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Private Contributions',
+              context.l10n.t('Private Contributions'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
             ),
             const SizedBox(height: 8),
             Text(
-              'Details for private contributions are not available.',
+              context.l10n
+                  .t('Details for private contributions are not available.'),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -490,7 +491,7 @@ class _ChipDetailBottomSheetState extends ConsumerState<ChipDetailBottomSheet> {
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'No items found',
+          context.l10n.t('No items found'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -513,7 +514,7 @@ class _ChipDetailBottomSheetState extends ConsumerState<ChipDetailBottomSheet> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Error loading data',
+              context.l10n.t('Error loading data'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Theme.of(context).colorScheme.error,
                     fontWeight: FontWeight.w600,

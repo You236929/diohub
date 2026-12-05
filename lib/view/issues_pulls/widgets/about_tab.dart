@@ -7,6 +7,7 @@ import 'package:diohub/graphql/queries/issues_pulls/__generated__/timeline.data.
 import 'package:diohub/utils/markdown_to_html.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class AboutTab extends StatelessWidget {
   const AboutTab({
@@ -61,7 +62,7 @@ class AboutTab extends StatelessWidget {
                             children: [
                               if (data.editingController.currentValue.isEmpty)
                                 Text(
-                                  'No Labels',
+                                  context.l10n.t('No Labels'),
                                   style: context.textTheme.bodySmall?.copyWith(
                                     color: context.colorScheme.onSurfaceVariant,
                                     fontStyle: FontStyle.italic,

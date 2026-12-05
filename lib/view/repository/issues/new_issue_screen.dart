@@ -80,8 +80,8 @@ class NewIssueScreenState extends State<NewIssueScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const Text(
-                'New Issue',
+              Text(
+                context.l10n.t('New Issue'),
                 // style: TextStyle(12),
               ),
               Text(

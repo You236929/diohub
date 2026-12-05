@@ -260,7 +260,7 @@ class AppSearchBarState extends State<AppSearchBar> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Filters',
+                    context.l10n.t('Filters'),
                     style: context.textTheme.labelMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: context.colorScheme.onSurface,

@@ -908,7 +908,7 @@ class _ConversationButtonWidgetState extends State<_ConversationButtonWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Thread',
+                            context.l10n.t('Thread'),
                             style: context.textTheme.labelMedium?.copyWith(
                               color: context.colorScheme.onPrimaryContainer,
                               fontWeight: FontWeight.w600,

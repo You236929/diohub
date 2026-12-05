@@ -45,7 +45,7 @@ class ContributionHighlightsSection extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
             child: Text(
-              'Highlights by year',
+              context.l10n.t('Highlights by year'),
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.5,
@@ -143,7 +143,7 @@ class _YearHighlightItem extends StatelessWidget {
               highlight.joinedGitHub == null &&
               highlight.restrictedContributionsCount == 0)
             Text(
-              'No activity',
+              context.l10n.t('No activity'),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant.withOpacity(0.6),
                 fontStyle: FontStyle.italic,
@@ -387,7 +387,7 @@ class _YearHighlightItem extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Private contribution',
+                      context.l10n.t('Private contribution'),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                         fontStyle: FontStyle.italic,
@@ -595,7 +595,7 @@ class _YearHighlightItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Joined GitHub',
+                    context.l10n.t('Joined GitHub'),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w600,

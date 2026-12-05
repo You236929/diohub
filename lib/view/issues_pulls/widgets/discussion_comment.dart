@@ -348,7 +348,7 @@ class _SelectAndCopyState extends State<SelectAndCopy> {
   @override
   Widget build(final BuildContext context) => AlertDialog(
         title: Text(
-          'Select and copy',
+          context.l10n.t('Select and copy'),
           style: Theme.of(context).textTheme.titleLarge,
         ),
         content: SingleChildScrollView(

@@ -3,6 +3,7 @@ import 'package:diohub/services/users/user_activity_service.dart';
 import 'package:diohub/view/profile/about/widgets/activity_timeline_event.dart';
 import 'package:diohub/view/profile/about/widgets/activity_timeline_item.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 /// Bottom sheet displaying activity for a specific day
 class DayActivityBottomSheet extends StatelessWidget {
@@ -64,7 +65,7 @@ class DayActivityBottomSheet extends StatelessWidget {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'Failed to load activity',
+                              context.l10n.t('Failed to load activity'),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: theme.colorScheme.error,
                                 fontWeight: FontWeight.w600,
@@ -112,7 +113,7 @@ class DayActivityBottomSheet extends StatelessWidget {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'No activity for this day',
+                              context.l10n.t('No activity for this day'),
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                                 fontWeight: FontWeight.w600,
@@ -164,7 +165,7 @@ class DayActivityBottomSheet extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              'Activity on ${formatDateOnly(from)}',
+              context.l10n.t('Activity on ${formatDateOnly(from)}'),
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

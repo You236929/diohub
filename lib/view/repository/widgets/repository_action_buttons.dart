@@ -77,7 +77,7 @@ List<ActionButtonData> buildAllActions(
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             child: Text(
-              'No headings available',
+              context.l10n.t('No headings available'),
               style: context.textTheme.bodySmall?.copyWith(
                 color: context.colorScheme.onSurfaceVariant,
                 fontSize: 12,
@@ -191,7 +191,7 @@ List<ActionButtonData> buildAllActions(
                     vertical: 12,
                   ),
                   child: Text(
-                    'No pinned issues available',
+                    context.l10n.t('No pinned issues available'),
                     style: context.textTheme.bodySmall?.copyWith(
                       color: context.colorScheme.onSurfaceVariant,
                       fontSize: 12,
@@ -472,7 +472,7 @@ List<ActionButtonData> buildAllActions(
                             const SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                'Blank Issue',
+                                context.l10n.t('Blank Issue'),
                                 style: context.textTheme.bodyMedium?.copyWith(
                                   color: context.colorScheme.onSurface,
                                   fontWeight: FontWeight.w500,
@@ -799,7 +799,7 @@ Widget _buildBranchListItem(
                         Theme.of(context).surfaceStyle.borderRadiusSmall(),
                   ),
                   child: Text(
-                    'Default',
+                    context.l10n.t('Default'),
                     style: context.textTheme.bodySmall?.copyWith(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
@@ -855,7 +855,7 @@ Widget _buildBranchListItemForSheet(
           visible: isDefault,
           replacement: Container(),
           child: Text(
-            'Default',
+            context.l10n.t('Default'),
             style: context.textTheme.bodySmall,
           ),
         ),
@@ -1078,7 +1078,7 @@ class _BranchListExpandedWidgetState extends State<_BranchListExpandedWidget> {
                                                     .borderRadiusMedium(),
                                               ),
                                               child: Text(
-                                                'Default',
+                                                context.l10n.t('Default'),
                                                 style: context
                                                     .textTheme.labelSmall
                                                     ?.copyWith(
@@ -1142,7 +1142,7 @@ class _BranchListExpandedWidgetState extends State<_BranchListExpandedWidget> {
                   minimumSize: const Size(0, 36),
                 ),
                 child: Text(
-                  'Show all',
+                  context.l10n.t('Show all'),
                   style: context.textTheme.bodyMedium?.copyWith(
                     color: context.colorScheme.primary,
                   ),
@@ -1197,7 +1197,7 @@ class _BranchesBottomSheetHeaderState
             children: [
               Expanded(
                 child: Text(
-                  'Branches',
+                  context.l10n.t('Branches'),
                   style: context.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: context.colorScheme.onSurface,
@@ -1493,7 +1493,7 @@ class _BranchesBottomSheetBodyState extends State<_BranchesBottomSheetBody> {
                                       .borderRadiusMedium(),
                                 ),
                                 child: Text(
-                                  'Default',
+                                  context.l10n.t('Default'),
                                   style: context.textTheme.labelSmall?.copyWith(
                                     color: context
                                         .colorScheme.onSecondaryContainer,

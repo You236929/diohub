@@ -8,6 +8,7 @@ import 'package:diohub/graphql/queries/issues_pulls/__generated__/issue_pull_inf
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:image_stack/image_stack.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class AssigneeInfoCard extends StatelessWidget {
   const AssigneeInfoCard({
@@ -47,12 +48,13 @@ class AssigneeInfoCard extends StatelessWidget {
               },
         trailing: _getIcon(availableList.totalCount),
         title: titleBuilder.call(availableList),
-        child: _buildChild(),
+        child: _buildChild(context),
       );
 
-  Widget _buildChild() => switch (availableList.totalCount) {
+  Widget _buildChild(final BuildContext context) =>
+      switch (availableList.totalCount) {
         0 => Text(
-            'None assigned',
+            context.l10n.t('None assigned'),
             style: TextStyle(
               color: Colors.grey[600],
               fontStyle: FontStyle.italic,

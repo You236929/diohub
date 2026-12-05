@@ -11,6 +11,7 @@ import 'package:diohub/view/notifications/widgets/notification_cards/issue_notif
 import 'package:diohub/view/notifications/widgets/notification_cards/pull_request_notification_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -154,7 +155,7 @@ class NotificationsScreenState extends State<NotificationsScreen>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             Text(
-                              'Mark all as read',
+                              context.l10n.t('Mark all as read'),
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                             const Icon(
@@ -182,7 +183,7 @@ class NotificationsScreenState extends State<NotificationsScreen>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             Text(
-                              'Filter Inbox',
+                              context.l10n.t('Filter Inbox'),
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                             const Icon(

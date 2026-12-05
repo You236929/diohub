@@ -249,7 +249,7 @@ class CodeInfoBoxState extends State<CodeInfoBox> {
                   BlocProvider.of<AuthenticationBloc>(context)
                       .add(ResetStates());
                 },
-                child: const Padding(
+                child: Padding(
                   padding: EdgeInsets.all(8),
                   child: Text(
                     'Tap here to cancel',

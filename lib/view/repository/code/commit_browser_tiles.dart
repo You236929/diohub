@@ -226,13 +226,13 @@ class _CommitTilesState extends State<_CommitTiles> {
                           );
                         }
                       },
-                      child: const Padding(
+                      child: Padding(
                         padding: EdgeInsets.all(16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             Text(
-                              'View Code',
+                              context.l10n.t('View Code'),
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                             SizedBox(
@@ -251,13 +251,13 @@ class _CommitTilesState extends State<_CommitTiles> {
                         await AutoRouter.of(context)
                             .push(CommitInfoRoute(commitURL: widget.url));
                       },
-                      child: const Padding(
+                      child: Padding(
                         padding: EdgeInsets.all(16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             Text(
-                              'Commit Details',
+                              context.l10n.t('Commit Details'),
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                             SizedBox(
@@ -273,13 +273,13 @@ class _CommitTilesState extends State<_CommitTiles> {
                     ),
                     InkPot(
                       onTap: copySha,
-                      child: const Padding(
-                        padding: EdgeInsets.all(16),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             Text(
-                              'Copy SHA',
+                              context.l10n.t('Copy SHA'),
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                             SizedBox(

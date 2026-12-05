@@ -614,7 +614,7 @@ class UserProfileScreenState extends State<UserProfileScreen>
                     vertical: 12,
                   ),
                   child: Text(
-                    'No pinned repositories available',
+                    context.l10n.t('No pinned repositories available'),
                     style: context.textTheme.bodySmall?.copyWith(
                       color: context.colorScheme.onSurfaceVariant,
                       fontSize: 12,

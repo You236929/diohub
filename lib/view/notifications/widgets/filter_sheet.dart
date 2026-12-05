@@ -91,7 +91,7 @@ class FilterSheetState extends State<FilterSheet> {
                       value: !apiFilters['all'],
                       activeColor: context.colorScheme.primary,
                       title: Text(
-                        'Only unread notifications',
+                        context.l10n.t('Only unread notifications'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool value) {},
@@ -118,7 +118,7 @@ class FilterSheetState extends State<FilterSheet> {
                       // activeColor: context.colorScheme
                       //     .primary,
                       title: Text(
-                        'Assigned',
+                        context.l10n.t('Assigned'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -141,7 +141,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Author',
+                        context.l10n.t('Author'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -162,7 +162,7 @@ class FilterSheetState extends State<FilterSheet> {
                       value: clientFilters['show_only'].contains('comment'),
                       activeColor: context.colorScheme.primary,
                       title: Text(
-                        'Comment',
+                        context.l10n.t('Comment'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -183,7 +183,7 @@ class FilterSheetState extends State<FilterSheet> {
                       value: clientFilters['show_only'].contains('invitation'),
                       // activeColor:context.colorScheme.primary,
                       title: Text(
-                        'Invitation',
+                        context.l10n.t('Invitation'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -206,7 +206,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Following',
+                        context.l10n.t('Following'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -229,7 +229,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Mentioned',
+                        context.l10n.t('Mentioned'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -252,7 +252,7 @@ class FilterSheetState extends State<FilterSheet> {
                           .contains('review_requested'),
                       activeColor: context.colorScheme.primary,
                       title: Text(
-                        'Review Requested',
+                        context.l10n.t('Review Requested'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -277,7 +277,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Security Alert',
+                        context.l10n.t('Security Alert'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -301,7 +301,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Actions',
+                        context.l10n.t('Actions'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -324,7 +324,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Subscribed',
+                        context.l10n.t('Subscribed'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -348,7 +348,7 @@ class FilterSheetState extends State<FilterSheet> {
                       //     .currentSetting
                       //     .accent,
                       title: Text(
-                        'Team Mention',
+                        context.l10n.t('Team Mention'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onChanged: (final bool? value) {},
@@ -384,7 +384,7 @@ class FilterSheetState extends State<FilterSheet> {
                           //     .currentSetting
                           //     .secondary,
                           child: Text(
-                            'Apply Filters',
+                            context.l10n.t('Apply Filters'),
                             style: Theme.of(context).textTheme.bodyLarge,
                           ),
                         ),

@@ -103,7 +103,7 @@ class PRReviewScreen extends StatelessWidget {
                                     builder: (final BuildContext context) =>
                                         AlertDialog(
                                       title: Text(
-                                        'Cannot reply.',
+                                        context.l10n.t('Cannot reply.'),
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleLarge,

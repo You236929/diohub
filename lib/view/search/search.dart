@@ -13,6 +13,7 @@ import 'package:diohub/services/search/search_service.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 @RoutePage()
 class SearchScreen extends StatefulWidget {
@@ -46,7 +47,7 @@ class SearchScreenState extends State<SearchScreen>
                 Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    'Search GitHub',
+                    context.l10n.t('Search GitHub'),
                     style: Theme.of(context)
                         .textTheme
                         .headlineMedium!
@@ -116,7 +117,8 @@ class SearchScreenState extends State<SearchScreen>
                                             bottom: 8,
                                           ),
                                           child: Text(
-                                            'Trending Repositories',
+                                            context.l10n
+                                                .t('Trending Repositories'),
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .titleLarge,

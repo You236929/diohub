@@ -314,10 +314,10 @@ class _InfinitePaginationListViewState<T>
                 Center(
               child: Padding(
                 padding: EdgeInsets.only(top: widget.padding.top),
-                child: const Padding(
+                child: Padding(
                   padding: EdgeInsets.all(16),
                   child: Text(
-                    'Nothing to see here.',
+                    context.l10n.t('Nothing to see here.'),
                   ),
                 ),
               ),
@@ -409,8 +409,8 @@ class _FirstPageExceptionIndicator extends StatelessWidget {
         ),
         child: Button(
           onTap: onTryAgain,
-          child: const Text(
-            'Retry',
+          child: Text(
+            context.l10n.t('Retry'),
           ),
         ),
       ),

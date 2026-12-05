@@ -290,7 +290,7 @@ class _DayDetailsBody extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'No contributions on this day',
+                context.l10n.t('No contributions on this day'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -298,7 +298,7 @@ class _DayDetailsBody extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'This day had no recorded activity',
+                context.l10n.t('This day had no recorded activity'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant.withOpacity(0.7),
                 ),
@@ -324,7 +324,7 @@ class _DayDetailsBody extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Contribution details',
+              context.l10n.t('Contribution details'),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),

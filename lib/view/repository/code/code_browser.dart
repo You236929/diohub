@@ -18,6 +18,7 @@ import 'package:diohub/view/repository/code/commit_info_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class CodeBrowser extends StatefulWidget {
   const CodeBrowser({this.showCommitHistory = false, super.key});
@@ -320,7 +321,7 @@ class CodeBrowserState extends State<CodeBrowser>
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             Text(
-                              'Currently browsing commit',
+                              context.l10n.t('Currently browsing commit'),
                               style: context.textTheme.labelSmall?.copyWith(
                                 color: context.colorScheme.onSurfaceVariant,
                                 fontSize: 11,
@@ -352,7 +353,8 @@ class CodeBrowserState extends State<CodeBrowser>
                                 const SizedBox(width: 8),
                                 Flexible(
                                   child: Text(
-                                    'Tap to load latest commits',
+                                    context.l10n
+                                        .t('Tap to load latest commits'),
                                     style:
                                         context.textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.w500,
@@ -397,7 +399,7 @@ void showCommitHistory(final BuildContext context, final String? currentSHA) {
           Column(
         children: <Widget>[
           Text(
-            'Commit History',
+            context.l10n.t('Commit History'),
             style: context.textTheme.titleSmall,
           ),
           const SizedBox(

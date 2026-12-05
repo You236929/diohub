@@ -2,6 +2,7 @@ import 'package:diohub/models/repositories/repository_model.dart';
 import 'package:diohub/utils/markdown_emoji.dart';
 import 'package:diohub/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:diohub/l10n/app_localizations.dart';
 
 class AboutRepository extends StatefulWidget {
   const AboutRepository(this.repo, {required this.onTabOpened, super.key});
@@ -41,7 +42,7 @@ class AboutRepositoryState extends State<AboutRepository> {
                           )
                         else
                           Text(
-                            'No description provided.',
+                            context.l10n.t('No description provided.'),
                             style: context.textTheme.bodyMedium?.copyWith(
                               color: context.colorScheme.onSurfaceVariant,
                               fontStyle: FontStyle.italic,

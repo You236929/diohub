@@ -74,7 +74,7 @@ Widget buildRepositoryStats(
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Stats',
+                  context.l10n.t('Stats'),
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: Theme.of(context).colorScheme.onSurfaceVariant,

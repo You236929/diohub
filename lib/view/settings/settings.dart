@@ -107,7 +107,7 @@ class _GeneralSettings extends StatelessWidget {
                     context: context,
                     builder: (final BuildContext context) => AlertDialog(
                       title: Text(
-                        'Log Out?',
+                        context.l10n.t('Log Out?'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       actions: <Widget>[
@@ -123,8 +123,8 @@ class _GeneralSettings extends StatelessWidget {
                                 .add(LogOut());
                             Navigator.pop(context);
                           },
-                          child: const Text(
-                            'Confirm',
+                          child: Text(
+                            context.l10n.t('Confirm'),
                           ),
                         ),
                       ],
